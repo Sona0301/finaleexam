@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>summary</title>
+    <style>
+        * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  background: #f4f2ed;
+  color: #1f2421;
+  padding: 36px 20px;
+}
+
+.card {
+  max-width: 920px;
+  margin: 0 auto;
+  background: #fcfbf8;
+  border: 1px solid #e6e2d8;
+  border-radius: 16px;
+  padding: 32px 36px;
+}
+
+.title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  padding-bottom: 16px;
+  border-bottom: 2px solid #3c5a4b;
+  margin-bottom: 22px;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  font-size: 0.98rem;
+}
+
+.total {
+  margin-top: 10px;
+  padding-top: 14px;
+  border-top: 1px solid #d5d2ca;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.subtitle {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin: 22px 0 12px;
+}
+
+.ship-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.ship-box {
+  padding: 14px 16px;
+  border: 1px solid #d5d2ca;
+  border-radius: 10px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.ship-box.active {
+  border-color: #3c5a4b;
+  background: #eef4f0;
+}
+
+.ship-box strong {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.ship-box span {
+  font-size: 0.84rem;
+  color: #6b706c;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 28px;
+  gap: 12px;
+}
+
+.btn-outline {
+  padding: 11px 22px;
+  border: 1px solid #d5d2ca;
+  border-radius: 8px;
+  background: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-primary {
+  padding: 11px 24px;
+  border: none;
+  border-radius: 8px;
+  background: #3c5a4b;
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.msg {
+  margin-top: 14px;
+  font-weight: 600;
+  color: #3c5a4b;
+}
+
+@media (max-width: 600px) {
+  .ship-grid {
+    grid-template-columns: 1fr;
+  }
+}
+    </style>
+</head>
+<body>
+     <main class="card">
+    <h1 class="title">Order Summary</h1>
+
+    <div class="row"><span>Summary</span><span id="subtotal">100 NTD</span></div>
+    <div class="row"><span>Service</span><span id="service">10NTD</span></div>
+    <div class="row"><span>Shipping</span><span id="shipping">50NTD</span></div>
+    <div class="row total"><span>Total</span><span id="total">160 NTD</span></div>
+
+    <div class="subtitle">Shipping</div>
+    <div class="ship-grid">
+      <div class="ship-box active" data-cost="0" onclick="pickShip(this)"><strong>Standard</strong><span>3–5 days · Free</span></div>
+      <div class="ship-box" data-cost="30" onclick="pickShip(this)"><strong>Express</strong><span>1–2 days · 30 NTD</span></div>
+      <div class="ship-box" data-cost="15" onclick="pickShip(this)"><strong>Convenience Store</strong><span>7-Eleven / FamilyMart · 15 NTD</span></div>
+      <div class="ship-box" data-cost="50" onclick="pickShip(this)"><strong>Same Day</strong><span>Today · 50 NTD</span></div>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="btn-outline" onclick="window.location.href='checkout.html'">Back</button>
+      <button type="button" class="btn-primary" onclick="confirmOrder()">Check out Now</button>
+    </div>
+
+    <p class="msg" id="msg"></p>
+  </main>
+
+  <script>
+    const SERVICE_FEE = 10;
+    let shipCost = 0;
+
+    function calc() {
+      const cart = JSON.parse(localStorage.getItem("cici_cart")) || [];
+      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+      const service = subtotal > 0 ? SERVICE_FEE : 0;
+      const shipping = subtotal > 0 ? shipCost : 0;
+      const total = subtotal + service + shipping;
+
+      document.getElementById("subtotal").textContent = ${subtotal} NTD;
+      document.getElementById("service").textContent = ${service} NTD;
+      document.getElementById("shipping").textContent = ${shipping} NTD;
+      document.getElementById("total").textContent = ${total} NTD;
+      return total;
+    }
+
+    function pickShip(el) {
+      document.querySelectorAll(".ship-box").forEach((b) => b.classList.remove("active"));
+      el.classList.add("active");
+      shipCost = Number(el.dataset.cost) || 0;
+      calc();
+    }
+
+    function confirmOrder() {
+      const checkout = JSON.parse(localStorage.getItem("cici_checkout")) || {};
+      const total = calc();
+      const buyer = checkout.name || "Customer";
+      const pay = checkout.payment || "Visa";
+      document.getElementById("msg").textContent = Order confirmed for ${buyer} (${pay}) — Total: ${total} NTD;
+    }
+
+    calc();
+  </script>
+</body>
+</html>

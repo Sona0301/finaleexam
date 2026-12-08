@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section class="cart-card" aria-label="Cart">
+    <h2 class="cart-title">Cart</h2>
+
+    <div class="cart-list">
+     
+      <article class="cart-product" data-price="100">
+        <div class="product-details">
+          <div class="item-name">Candle</div>
+        </div>
+        <div class="qty-pill">
+          <button type="button" class="qty-btn" onclick="changeQty(this, -1)" aria-label="Decrease quantity">-</button>
+          <span class="qty-count">1</span>
+          <button type="button" class="qty-btn" onclick="changeQty(this, 1)" aria-label="Increase quantity">+</button>
+        </div>
+        <div class="item-price">100 NTD</div>
+      </article>
+
+      <article class="cart-product" data-price="100">
+        <div class="product-details">
+          <div class="product-name">Perfume</div>
+          <div class="product-desc">50 ml eau de parfum</div>
+        </div>
+        <div class="qty-pill">
+          <button type="button" class="qty-btn" onclick="changeQty(this, -1)" aria-label="Decrease quantity">-</button>
+          <span class="qty-count">1</span>
+          <button type="button" class="qty-btn" onclick="changeQty(this, 1)" aria-label="Increase quantity">+</button>
+        </div>
+        <div class="item-price">100 NTD</div>
+      </article>
+
+    
+      <article class="cart-product" data-price="100">
+        <div class="product-details">
+          <div class="product-name">Stone</div>
+          <div class="product-desc">Polished crystal</div>
+        </div>
+        <div class="qty-pill">
+          <button type="button" class="qty-btn" onclick="changeQty(this, -1)" aria-label="Decrease quantity">-</button>
+          <span class="qty-count">1</span>
+          <button type="button" class="qty-btn" onclick="changeQty(this, 1)" aria-label="Increase quantity">+</button>
+        </div>
+        <div class="item-price">100 NTD</div>
+      </article>
+    </div>
+
+    <div class="cart-actions">
+      <button type="button" class="btn-clear" onclick="clearCart()">Clear cart</button>
+      <button type="button" class="btn-next" onclick="goNext()">Next</button>
+    </div>
+  </section>
+
+  <script>
+    function changeQty(button, delta) {
+      const item = button.closest(".cart-product");
+      const countEl = item.querySelector(".qty-count");
+      const priceEl = item.querySelector(".product-price");
+      const unitPrice = Number(item.dataset.price) || 0;
+
+      const nextQty = Math.max(0, Number(countEl.textContent) + delta);
+      countEl.textContent = nextQty;
+      priceEl.textContent = `${nextQty * unitPrice} NTD`;
+    }
+
+    function clearCart() {
+      document.querySelectorAll(".cart-item").forEach((item) => {
+        item.querySelector(".qty-count").textContent = "0";
+        item.querySelector(".item-price").textContent = "0 NTD";
+      });
+    }
+
+    function goNext() {
+      alert("Lanjut ke tahap Checkout / Order Summary");
+    }
+  </script>
+
+</body>
+</html>
