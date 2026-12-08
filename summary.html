@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>summary</title>
     <style>
-        * {
+
+* {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -160,10 +161,10 @@ body {
       const shipping = subtotal > 0 ? shipCost : 0;
       const total = subtotal + service + shipping;
 
-      document.getElementById("subtotal").textContent = ${subtotal} NTD;
-      document.getElementById("service").textContent = ${service} NTD;
-      document.getElementById("shipping").textContent = ${shipping} NTD;
-      document.getElementById("total").textContent = ${total} NTD;
+      document.getElementById("subtotal").textContent = `${subtotal} NTD`;
+      document.getElementById("service").textContent = `${service} NTD`;
+      document.getElementById("shipping").textContent = `${shipping} NTD`;
+      document.getElementById("total").textContent = `${total} NTD`;
       return total;
     }
 
@@ -179,7 +180,7 @@ body {
       const total = calc();
       const buyer = checkout.name || "Customer";
       const pay = checkout.payment || "Visa";
-      document.getElementById("msg").textContent = Order confirmed for ${buyer} (${pay}) — Total: ${total} NTD;
+      document.getElementById("msg").textContent = `Order confirmed for ${buyer} (${pay}) — Total: ${total} NTD`;
     }
 
     calc();
