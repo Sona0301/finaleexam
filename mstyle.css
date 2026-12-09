@@ -16,6 +16,11 @@ header
     color:	#372C24;
     padding: 20px;
 }
+header a{
+     color:	#372C24;
+     text-decoration: none;
+}
+
 header h1
 {
     font-size: 40px;
