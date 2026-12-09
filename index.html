@@ -8,12 +8,12 @@
 </head>
 <body>
     <header>
-            <a href="mianpage.html"><h1>CHAPHANG</h1></a>
+         <a href="mianpage.html"><h1>CHAPHANG</h1></a>
          <div class="header-right">
             <a href="my-account.html"><h4>My Account</h4></a>
             <a href="cart.html"><h4>Cart</h4></a>
         </div>
-        <nav>
+        <nav class="main-nav">
             <div>
                 <a href="diy.html" title="Experience" alt="Experience">Experience</a>
                 <a href="fragrance.html" title="Fragrance" alt="Fragrance">Fragrance</a>
@@ -21,6 +21,29 @@
                 <a href="aromastone.html" title="Aroma Stone" alt="Aroma Stone">Aroma Stone</a>
                 <a href="home-fragrance.html" title="Home Fragrance" alt="Home Fragrance">Home Fragrance</a>
             </div>
+
+            <form class="search" action="search.html" method="get" role="search">
+               <input type="search" placeholder="搜尋商品" aria-label="搜尋商品">
+                <button type="submit" aria-label="search">
+                    <span class="s-glass" aria-hidden="true">搜尋</span>
+                </button>
+
+                <section class="search-panel" aria-label="搜尋">
+                <input type="search" name="q" placeholder="搜尋商品" aria-label="搜尋商品">
+                <button type="submit" aria-label="search">
+                    <span class="s-glass" aria-hidden="true">搜尋</span>
+                </button>
+
+                    <p>Styles</p>
+                    <button type="submit" name="style" value="Romantic">Soft & Romantic</button>
+                    <button type="submit" name="style" value="Fresh & Casual">Fresh & Casual</button>
+                    <button type="submit" name="style" value="Grounded & Intellectual">Grounded & Intellectual</button>
+                    <p>Scent intensity</p>
+                    <button type="submit" name="style" value="Body Mist">Body Mist（1% – 3%）</button>
+                    <button type="submit" name="style" value="Eau de Parfum">Eau de Parfum（15% – 20%）</button>
+                    <button type="submit" name="style" value="Parfum">Parfum（20% – 30%）</button>
+                </section>
+            </form>
         </nav>
     </header>
     <section class="main" aria-label="main">
