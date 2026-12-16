@@ -10,46 +10,7 @@
   <section class="cart-card" aria-label="Cart">
     <h2 class="cart-title">Cart</h2>
 
-    <div class="cart-list">
-     
-      <article class="cart-product" data-price="100">
-        <div class="product-details">
-          <div class="item-name">Candle</div>
-        </div>
-        <div class="qty-pill">
-          <button type="button" class="qty-btn" onclick="changeQty(this, -1)" aria-label="Decrease quantity">-</button>
-          <span class="qty-count">1</span>
-          <button type="button" class="qty-btn" onclick="changeQty(this, 1)" aria-label="Increase quantity">+</button>
-        </div>
-        <div class="item-price">100 NTD</div>
-      </article>
-
-      <article class="cart-product" data-price="100">
-        <div class="product-details">
-          <div class="product-name">Perfume</div>
-          <div class="product-desc">50 ml eau de parfum</div>
-        </div>
-        <div class="qty-pill">
-          <button type="button" class="qty-btn" onclick="changeQty(this, -1)" aria-label="Decrease quantity">-</button>
-          <span class="qty-count">1</span>
-          <button type="button" class="qty-btn" onclick="changeQty(this, 1)" aria-label="Increase quantity">+</button>
-        </div>
-        <div class="item-price">100 NTD</div>
-      </article>
-
-    
-      <article class="cart-product" data-price="100">
-        <div class="product-details">
-          <div class="product-name">Stone</div>
-          <div class="product-desc">Polished crystal</div>
-        </div>
-        <div class="qty-pill">
-          <button type="button" class="qty-btn" onclick="changeQty(this, -1)" aria-label="Decrease quantity">-</button>
-          <span class="qty-count">1</span>
-          <button type="button" class="qty-btn" onclick="changeQty(this, 1)" aria-label="Increase quantity">+</button>
-        </div>
-        <div class="item-price">100 NTD</div>
-      </article>
+    <div class="cart-list" id="cart-list">
     </div>
 
     <div class="cart-actions">
@@ -57,30 +18,65 @@
       <button type="button" class="btn-next" onclick="goNext()">Next</button>
     </div>
   </section>
-
   <script>
-    function changeQty(button, delta) {
-      const item = button.closest(".cart-product");
-      const countEl = item.querySelector(".qty-count");
-      const priceEl = item.querySelector(".product-price");
-      const unitPrice = Number(item.dataset.price) || 0;
+      function displayCart() {
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        const list = document.getElementById("cart-list");
 
-      const nextQty = Math.max(0, Number(countEl.textContent) + delta);
-      countEl.textContent = nextQty;
-      priceEl.textContent = `${nextQty * unitPrice} NTD`;
+        list.innerHTML = "";
+
+        cart.forEach((item, index) => {
+
+          list.innerHTML += `
+          <article class="cart-product" data-price="${item.price}">
+
+            <div class="product-details">
+                <div class="product-name">${item.name}</div>
+                <div class="product-desc">${item.size}</div>
+            </div>
+
+            <div class="qty-pill">
+                <button class="qty-btn"
+                    onclick="changeQty(${index}, -1)">-</button>
+                <span class="qty-count">${item.qty}</span>
+                <button class="qty-btn"
+                    onclick="changeQty(${index}, 1)">+</button>
+            </div>
+
+            <div class="item-price">
+                ${item.price * item.qty} NTD
+            </div>
+
+        </article>
+        `;
+    });
+}
+
+function changeQty(index, delta) {
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    cart[index].qty += delta;
+
+    if (cart[index].qty <= 0) {
+        cart.splice(index, 1);
     }
 
-    function clearCart() {
-      document.querySelectorAll(".cart-item").forEach((item) => {
-        item.querySelector(".qty-count").textContent = "0";
-        item.querySelector(".item-price").textContent = "0 NTD";
-      });
-    }
+    localStorage.setItem("cart", JSON.stringify(cart));
+    displayCart();
+}
 
-    function goNext() {
-      alert("Lanjut ke tahap Checkout / Order Summary");
-    }
-  </script>
+function clearCart() {
+    localStorage.removeItem("cart");
+    displayCart();
+}
+
+function goNext() {
+    alert("Go to Checkout!");
+}
+
+displayCart();
+
+</script>
+
 
 </body>
 </html>

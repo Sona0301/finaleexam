@@ -11,11 +11,92 @@
             width:400px;
             height:400px;
         }
+
+
+        .product{
+            display:flex;
+            align-items:center;
+            gap:50px;
+        }
+
+        .layout{
+            display:flex;
+            align-items:center;
+            gap:15px;
+        }
+
+        .style-button{
+            background-color:#E8BD59;
+            color:#654321;
+            border:1px solid #654321;
+            border-radius:50px;
+            padding:10px 25px;
+            font-size:15px;
+            font-weight:bold;
+        }
+
+        body{
+            background-color:#FAF5E9;
+            color:#372C24
+        }
+ 
+
+
     </style>
 </head>
 <body>
-    <img src="fragrance.png" alt="fragrance"></img>
-   <a href="index.html">Home</a>
-   
+    <div class="product">
+        <img src="fragrance.png" alt="fragrance"></img>
+        <div>
+          <h1><u>SLOW MOMENT</u></h1>
+          <div class="layout">
+              <h3>&#9792; WOMENS</h3>
+              <button>Relaxing</button>
+          </div>
+          <h3>Ingredients</h3>
+          <h3>・Rose  ・Peony  ・Vanila</h3>
+          <h3>Scent Profile</h3>
+          <div class="layout">
+            <button class="style-button">Soft</button>
+            <button class="style-button">Romantic</button>
+          </div>
+          <h3>choose your size</h3>
+          <div class="layout">
+            <label>
+              <input type="radio" name="size" value="30ml" data-price="400">30ml $400
+            </label>
+            <label>
+              <input type="radio" name="size" value="50ml" data-price="600">50ml $600</radio>
+            </label>
+          </div>
+          <button onclick="addToCart()">Add to Cart</button>
+        </div>
+    </div>
+    <a href="review.html">Review</a>
+    <a href="index.html">Home</a>
+    
+    <script>
+        function addToCart(){
+            const selected = document.querySelector('input[name="size"]:checked');
+
+            if (!selected) {
+              alert("Please choose your size!");
+              return;
+            }       
+            const name = "SLOW MOMENT";
+            const size = selected.value;
+            const price = Number(selected.dataset.price);
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            cart.push({
+              name: name,
+              size: size,
+              price: price,
+              qty: 1
+            });
+            localStorage.setItem("cart", JSON.stringify(cart));
+            alert("Added to Cart!");
+        }
+    </script>
+
 </body>
 </html>
