@@ -3,6 +3,11 @@
     box-sizing: border-box;
 }
 
+html, body {
+    margin: 0;
+    overflow-x: clip;
+}
+
 :root{
     --primary-color: #E8BD59;
     --secondary-color: #372C24;
@@ -237,7 +242,7 @@ nav a:hover
 }
 
 .p2{
-    background-image:url(p2.png);
+    background-image:url(image/p2.png);
     background-size: cover;
     min-height:100vh;
     display: grid;
@@ -385,7 +390,194 @@ nav a:hover
     height: 400px;
 }
 .fra{
+    position: relative;
+    bottom: 90px;
+    left: 170px; 
+    object-fit: cover;
+    transition: 0.8s ease-in;
     width: 200px;
-    height: 200px;
+    height: 250px;
+    border-top-left-radius: 90px;
+    border-top-right-radius: 90px;
+    
+}
+.name{
+    position: relative;
+    bottom: 80px;
+    left: 1080px;
+    color: #372C24;
+}
+.d{
+    position: relative;
+    bottom: 70px;
+    left:1135px;
+    color: #FAF5E9;
+    background-color:#566044;
+    text-decoration: none;
+    border: 8px solid #566044;
 }
 
+.border1:hover .d {
+    color: #C9C0B2;
+}
+
+footer {
+    grid-column: 1/3;
+    grid-row: 3/4;
+    background-color: #372C24;
+    color: #FAF5E9;
+}
+
+footer{
+    grid-column: 1/3;
+    padding-top: 20px;
+    padding-left: 50px;
+    padding-right: 10px;
+    min-height: 400px;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr ;
+    grid-template-rows: auto auto auto;
+    align-content: start;
+    
+}
+footer h1{
+    font-size: 50px;
+    grid-column: 1/5;
+    
+
+}
+footer h4{
+    grid-column: 1/2;
+    padding-left: 30px;
+    font-size: 20px;
+    padding-top: 35px;
+}
+.line{
+    grid-column: 1/2;
+    padding-top: 3px;
+}
+.f1{
+    grid-column: 1/1;
+    padding-left: 30px;
+    font-size: 16px;
+    line-height: 30px;
+    padding-top: 20px;
+   
+}
+.f2{
+    text-decoration: none;
+    color: #FAF5E9;
+}
+.f2:hover{
+    color: #c9c0b2dc;
+}
+
+footer h2{
+    grid-column: 2/3;
+    grid-row: 2/4;
+    font-size: 20px;
+    padding-top: 35px;
+}
+
+.f3{
+    grid-column: 2/3;
+    grid-row: 2/4;
+    font-size: 25px;
+    gap:4px;
+}
+
+.line2{
+    grid-column: 2/3;
+    grid-row: 2/4;
+    position: relative;
+    top:30px;
+    padding-left: 0;
+}
+
+.logo{
+    width: 50px;
+    height: auto;
+    scale: 1.15;
+    position: relative;
+    top:120px;
+    left: 8px;
+}
+.logo1{
+    width: 43px;
+    height: auto;
+    scale: 1.15;
+    position: relative;
+    top:120px;
+    left: 10px;
+}
+.logo2{
+    width: 40px;
+    height: auto;
+    scale: 1.15;
+    position: relative;
+    top:120px;
+    left: 12px;
+}
+
+.follow{
+    grid-column: 3/4;
+    grid-row: 2/4;
+    font-size: 20px;
+    top:0px;
+    left: 11px;
+}
+
+.line3{
+    grid-column: 3/4;
+    grid-row: 2/4;
+    position: relative;
+    top:30px;
+    padding-left: 0;
+}
+
+.f4{
+    grid-column: 3/4;
+    grid-row: 2/4;
+}
+
+.ig{
+    width: 40px;
+    height: auto;
+    scale: 1.15;
+    position: relative;
+    top:116px;
+    left: 10px;
+}
+.fb{
+    width: 40px;
+    height: auto;
+    scale: 1.15;
+    position: relative;
+    top:116px;
+    left: 20px;
+}
+
+.contact{
+    grid-column: 4/5;
+    grid-row: 2/4;
+    font-size: 20px;
+    position: relative;
+    top:30px;
+    left: 8px;
+}
+.f5{
+    grid-column: 4/5;
+    grid-row: 2/4;
+    font-size: 15px;
+    position: relative;
+    top:116px;
+    left: 5px;
+}
+
+.line4{
+    grid-column: 4/5;
+    grid-row: 2/4;
+    position: relative;
+    top:30px;
+    padding-left: 0;
+}
