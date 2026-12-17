@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        function book(bookid,title,author,price){
+            this.bookid=bookid;
+            this.title=title;
+            this.author=author;
+            this.price=price;
+            this.print=showBook;
+        }
+
+        function showBook(){
+            document.write("Book ID:"+this.bookid+"<br>");
+            document.write("Book Name:"+this.title+"<br>");
+            document.write("Book Authour:"+this.author+"<br>");
+            document.write("Book Price:$"+this.price+"<br>");
+            document.write("Amount:" + this.amount + "<br><hr>");
+            
+        }
+        book.prototype.amount = 1;
+
+        book.prototype.showTotal = function(){
+          document.write("Total: $" + (this.price * this.amount) + "<br><hr>");
+        }
+    </script>
+</head>
+<body>
+    <script>
+        var book1=new book('A12345',"小王子","price",350);
+        var book2=new book('B12255',"飢餓游戲","David",490);
+        book1.amount = 2;
+        book2.amount = 3;
+        book1.print();
+        book1.showTotal();
+
+        book2.print();
+        book2.showTotal();
+    </script>
+    
+</body>
+</html>
