@@ -8,8 +8,8 @@
         img{
             padding-top:80px;
             padding-left:80px;
-            width:500px;
-            height:500px;
+            width:450px;
+            height:450px;
         }
 
         .nav{
@@ -49,12 +49,65 @@
          background-color: #566044;
          color: #FAF5E9;
          border: 1px solid #654321;
-         padding: 15px 55px;
+         padding: 15px 90px;
          font-size: 18px;
          font-weight: bold;
          letter-spacing: 2px;
         }
+
+        .pickup-review {
+          margin: 60px;
+          color: #372C24;
+        }
+
+        .review-card {
+          border: 1px solid #C9C0B2;
+          padding: 25px;
+          margin: 20px 0;
+          background-color: #FAF5E9;
+        }
+
+        .review-card h3 {
+          border-bottom: 1px solid #C9C0B2;
+          padding-bottom: 12px;
+          margin-bottom: 15px;
+         
+        }
+
+        .review-card p {
+          line-height: 1.8;
+        }
+
+        .recommend-product{
+            margin:60px auto;
+            max-width:1000px;
+            color:#372C24;
+        }
         
+        .recommend-list{
+            display:flex;
+            justify-content:space-between;
+            gap:30px;
+            margin-top:25px;
+        }
+
+        .recommend-item {
+            flex:1;
+            min-width: 0;
+            text-align: center;
+        }
+
+        .recommend-item img {
+            width: 100%;
+            aspect-ratio:1/1;
+            height:auto;
+            object-fit:contain;
+            display:block;
+        }
+
+        .recommend-item h3 {
+           margin-top: 15px;
+        }
 
     </style>
 </head>
@@ -70,11 +123,10 @@
         <img src="fragrance.png" alt="fragrance"></img>
         <div>
           <h1><u>SLOW MOMENT</u></h1>
-          <p>以柔和、浪漫的氛圍為靈感，打造一款溫柔且優雅的香水。淡淡的花香搭配清新的茶香與柔軟的甜香，營造出如同午後陽光般溫暖、寧靜的感覺。
-             整體香氣不過於濃烈，而是以細緻、輕柔的氣息呈現浪漫感，讓人感受到自然、舒適又優雅的氛圍。
-             本款香水特別選用白茶作為主要特色。白茶具有淡雅、清新且細緻的香氣，帶有自然的柔和感，能與花香及甜香相互融合，讓整體香氣更加輕盈、溫柔，也展現茶文化獨有的細膩與純粹。</p>
+          <p>以柔和、浪漫為靈感，結合淡淡的花香、清新的茶香與溫暖的甜香，營造出優雅又放鬆的氛圍。
+             整體香氣輕柔不濃烈，帶來自然舒適的感受。特別選用白茶作為主要特色，利用白茶淡雅、細緻的茶香，平衡花香與甜味，展現茶文化獨有的純粹與優雅。</p>
           <h2><u>Ingredients</u></h2>
-          <h3>・白茶  ・牡丹  ・香草</h3>
+          <h3>・白茶 White Tea ・牡丹 Peony ・香草 Vanilla ・白麝香 White Musk</h3>
           <h2><u>Scent Profile</u></h2>
           <div class="layout">
             <button class="style-button">Soft</button>
@@ -92,8 +144,20 @@
           <button onclick="addToCart()" class="addtocart">Add to Cart</button>
         </div>
     </div>
-    <a href="review.html">Review</a>
-    
+    <section class="pickup-review">
+
+      <h2>Pick Up Reviews</h2>
+      <div class="review-card">
+        <h3>A peaceful tea scent</h3>
+        <p>The fragrance is soft and relaxing.
+        I really love the gentle tea scent!</p>
+      </div>
+
+      <a href="review.html" class="review-button">
+        View All Reviews →
+      </a>
+
+    </section>
     
     <script>
         function addToCart(){
@@ -118,5 +182,22 @@
         }
     </script>
 
+    <section class="recommend-products">
+        <h2>Recommend Products</h2>
+        <div class="recommend-list">
+            <div class="recommend-item">
+                <img src="fragrance.png" alt="fragrance2">
+                <h3>MORNING DEW</h3>
+            </div>
+            <div class="recommend-item">
+                <img src="fragrance.png" alt="fragrance2">
+                <h3>STILL LEAF</h3>
+            </div>
+             <div class="recommend-item">
+                <img src="fragrance.png" alt="fragrance2">
+                <h3>STILL LEAF</h3>
+            </div>
+        </div>
+    </section>
 </body>
 </html>
