@@ -3,8 +3,58 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
     <title>fragrance</title>
     <style>
+        
+       h1{
+         font-family: "Fraunces", serif;
+         font-optical-sizing: auto;
+         font-weight: 350;
+         font-style: normal;
+         font-size:60px;
+         font-variation-settings:"SOFT" 0, "WONK" 0;
+         letter-spacing: 5px;
+       }
+       header{
+         background-color: #FAF5E9;
+         color: #372C24;
+         padding: 10px 20px;
+       }
+
+       header a{
+         color: #372C24;
+         text-decoration: none;
+       }
+
+       header nav{
+         margin-top: 0;
+         text-align: center;
+       }
+
+       nav{
+         display: flex;
+         justify-content: center;
+         flex-direction: row;
+         margin:0;
+         padding:0;
+       }
+
+        nav a{
+            display: flex;
+            flex-direction: column;
+            color: #372C24;
+            margin: 0 10px;
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+        nav a:hover{
+            color: #E8BD59;
+        }
+      
         img{
             padding-top:80px;
             padding-left:80px;
@@ -12,9 +62,9 @@
             height:450px;
         }
 
-        .nav{
+        .navigater{
             margin:30px 50px;
-            fon-size:15px;
+            font-size:15px;
             color:#372C24;
         }
 
@@ -25,28 +75,13 @@
             gap:50px;
         }
 
-        .layout{
-            display:flex;
-            align-items:center;
-            gap:15px;
-        }
-
-        .style-button{
-            background-color:#E8BD59;
-            color:#654321;
-            border:1px solid #654321;
-            border-radius:50px;
-            padding:10px 25px;
-            font-size:15px;
-            font-weight:bold;
-        }
 
         body{
-            background-color:#FAF5E9;
-            color:#372C24
+            background-color:#abc874;
+            color:#372C24;
         }
        .addtocart {
-         background-color: #566044;
+         background-color: #E8BD59;
          color: #FAF5E9;
          border: 1px solid #654321;
          padding: 15px 90px;
@@ -109,10 +144,62 @@
            margin-top: 15px;
         }
 
+        html, body{
+           margin: 0;
+           padding: 0;
+        }
+
+        header{
+           margin: 0;
+           padding: 15px 20px;
+           background-color: #FAF5E9;
+        }
+
+        header nav{
+          margin: 0;
+          padding: 0;
+        }
+        
+        .cart-actions{
+          display:flex;
+          align-items:center;
+          gap:15px;
+          margin-top:30px;
+        }
+        .quantity{
+          display: flex;
+          align-items: center;
+          justify-content: space-around;
+          width: 120px;
+          height: 50px;
+          border: 1px solid #372C24;
+        }
+
+        .quantity button{
+          border: none;
+          background: none;
+          font-size: 20px;
+          cursor: pointer;
+          color: #372C24;
+          padding: 10px;
+        }
+
+        .quantity span{
+          font-size: 18px;
+        }
+
     </style>
 </head>
 <body>
-    <div class="nav">
+    <header>
+      <nav>
+        <a href="diy.html" title="Experience" alt="Experience">Experience</a>
+        <a href="fragrance.html" title="Fragrance" alt="Fragrance">Fragrance</a>
+        <a href="candles.html" title="Candles" alt="Candles">Candles</a>
+        <a href="home-fragrance.html" title="Home Fragrance" alt="Home Fragrance">Home Fragrance</a>
+      </nav>
+    </header>
+    <div class="navigater">
       <a href="index.html">Home</a>
       <span> &gt; </span>
       <a href="fragranceHome.html">fragrance</a>
@@ -122,17 +209,14 @@
     <div class="product">
         <img src="fragrance.png" alt="fragrance"></img>
         <div>
-          <h1><u>SLOW MOMENT</u></h1>
+          <h1>SLOW MOMENT<hr></h1>
           <p>以柔和、浪漫為靈感，結合淡淡的花香、清新的茶香與溫暖的甜香，營造出優雅又放鬆的氛圍。
              整體香氣輕柔不濃烈，帶來自然舒適的感受。特別選用白茶作為主要特色，利用白茶淡雅、細緻的茶香，平衡花香與甜味，展現茶文化獨有的純粹與優雅。</p>
-          <h2><u>Ingredients</u></h2>
-          <h3>・白茶 White Tea ・牡丹 Peony ・香草 Vanilla ・白麝香 White Musk</h3>
-          <h2><u>Scent Profile</u></h2>
-          <div class="layout">
-            <button class="style-button">Soft</button>
-            <button class="style-button">Romantic</button>
-          </div>
-          <h2><u>Size</u></h2>
+          <p>Ingredients/</p>
+          <p>#白茶 White Tea&nbsp;&nbsp;&nbsp;&nbsp;#牡丹 Peony&nbsp;&nbsp;&nbsp;&nbsp;#香草 Vanilla&nbsp;&nbsp;&nbsp;&nbsp;#白麝香 White Musk</p>
+          <p>Scent Profile/</p>
+          <p> &nbsp;&nbsp;Soft  &nbsp;&nbsp;|&nbsp;&nbsp;Romantic</p>
+          <p>Size/</p>
           <div class="layout">
             <label>
               <input type="radio" name="size" value="30ml" data-price="400">30ml $400
@@ -141,7 +225,14 @@
               <input type="radio" name="size" value="50ml" data-price="600">50ml $600
             </label>
           </div>
-          <button onclick="addToCart()" class="addtocart">Add to Cart</button>
+          <div class="cart-actions">
+            <div class="quantity">
+              <button type="button" onclick="changeQuantity(-1)">-</button>
+              <span id="quantity">1</span>
+              <button type="button" onclick="changeQuantity(1)">+</button>
+            </div>
+            <button onclick="addToCart()" class="addtocart">Add to Cart</button>
+          </div>
         </div>
     </div>
     <section class="pickup-review">
@@ -160,6 +251,16 @@
     </section>
     
     <script>
+        let quantity = 1;
+        function changeQuantity(number){
+        quantity += number;
+
+         if(quantity < 1){
+             quantity = 1;
+         }
+
+        document.getElementById("quantity").textContent = quantity;
+        }
         function addToCart(){
             const selected = document.querySelector('input[name="size"]:checked');
 
@@ -175,10 +276,13 @@
               name: name,
               size: size,
               price: price,
-              qty: 1
+              qty: quantity
             });
             localStorage.setItem("cart", JSON.stringify(cart));
             alert("Added to Cart!");
+
+            quantity = 1;
+            document.getElementById("quantity").textContent = quantity;
         }
     </script>
 
