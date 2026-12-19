@@ -18,6 +18,36 @@
          font-variation-settings:"SOFT" 0, "WONK" 0;
          letter-spacing: 5px;
        }
+
+       h2{
+         font-family: "Fraunces", serif;
+         font-optical-sizing: auto;
+         font-weight: 350;
+         font-style: normal;
+         font-size:20px;
+         font-variation-settings:"SOFT" 0, "WONK" 0;
+         letter-spacing: 5px;
+         color:#FAF5E9;
+       }
+       hr{
+        border:none;
+        border-top:2px solid #FAF5E9;
+       }
+
+       
+        
+        .hightlight{
+          color:#E8BD59;
+        }
+        .exp{
+           font-family: "Fraunces", serif;
+           font-optical-sizing: auto;
+           font-weight: 400;
+           font-style: normal;
+           font-size:17px;
+           font-variation-settings:"SOFT" 0, "WONK" 0;
+           letter-spacing: 5px;
+        }
        header{
          background-color: #FAF5E9;
          color: #372C24;
@@ -65,7 +95,12 @@
         .navigater{
             margin:30px 50px;
             font-size:15px;
-            color:#372C24;
+            color:#FAF5E9;
+        }
+
+        .navigater a {
+            color: #FAF5E9;
+            text-decoration: none;
         }
 
 
@@ -77,13 +112,17 @@
 
 
         body{
-            background-color:#abc874;
-            color:#372C24;
+            background-color:#200e02;
+            color:#FAF5E9;
+        }
+
+        input[type="radio"]{
+          accent-color:#E8BD59;
         }
        .addtocart {
          background-color: #E8BD59;
          color: #FAF5E9;
-         border: 1px solid #654321;
+         border: 1px solid #FAF5E9;
          padding: 15px 90px;
          font-size: 18px;
          font-weight: bold;
@@ -172,7 +211,7 @@
           justify-content: space-around;
           width: 120px;
           height: 50px;
-          border: 1px solid #372C24;
+          border: 1px solid #FAF5E9;
         }
 
         .quantity button{
@@ -180,7 +219,7 @@
           background: none;
           font-size: 20px;
           cursor: pointer;
-          color: #372C24;
+          color: #FAF5E9;
           padding: 10px;
         }
 
@@ -213,16 +252,16 @@
           <p>以柔和、浪漫為靈感，結合淡淡的花香、清新的茶香與溫暖的甜香，營造出優雅又放鬆的氛圍。
              整體香氣輕柔不濃烈，帶來自然舒適的感受。特別選用白茶作為主要特色，利用白茶淡雅、細緻的茶香，平衡花香與甜味，展現茶文化獨有的純粹與優雅。</p>
           <p>Ingredients/</p>
-          <p>#白茶 White Tea&nbsp;&nbsp;&nbsp;&nbsp;#牡丹 Peony&nbsp;&nbsp;&nbsp;&nbsp;#香草 Vanilla&nbsp;&nbsp;&nbsp;&nbsp;#白麝香 White Musk</p>
+          <p class="exp"><span class="hightlight">#</span>白茶 White Tea&nbsp;&nbsp;&nbsp;&nbsp;<span class="hightlight">#</span>牡丹 Peony&nbsp;&nbsp;&nbsp;&nbsp;<span class="hightlight">#</span>香草 Vanilla&nbsp;&nbsp;&nbsp;&nbsp;<span class="hightlight">#</span>白麝香 White Musk</p>
           <p>Scent Profile/</p>
-          <p> &nbsp;&nbsp;Soft  &nbsp;&nbsp;|&nbsp;&nbsp;Romantic</p>
+          <p class="exp"><span class="hightlight">✧</span>Soft  &nbsp;&nbsp;/&nbsp;&nbsp;<span class="hightlight">✧</span>Romantic</p>
           <p>Size/</p>
-          <div class="layout">
+          <div class="layout exp">
             <label>
-              <input type="radio" name="size" value="30ml" data-price="400">30ml $400
+              <input type="radio" name="size" value="30ml" data-price="400">&nbsp;&nbsp;30ml $400&nbsp;&nbsp;
             </label>
             <label>
-              <input type="radio" name="size" value="50ml" data-price="600">50ml $600
+              <input type="radio" name="size" value="50ml" data-price="600">&nbsp;&nbsp;50ml $600
             </label>
           </div>
           <div class="cart-actions">
