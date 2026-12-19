@@ -48,6 +48,15 @@
            font-variation-settings:"SOFT" 0, "WONK" 0;
            letter-spacing: 5px;
         }
+        .exp2{
+           font-family: "Fraunces", serif;
+           font-optical-sizing: auto;
+           font-weight: 350;
+           font-style: normal;
+           font-size:14px;
+           font-variation-settings:"SOFT" 0, "WONK" 0;
+           letter-spacing: 3px;
+        }
        header{
          background-color: #FAF5E9;
          color: #372C24;
@@ -103,6 +112,14 @@
             text-decoration: none;
         }
 
+        .review-navigater{
+            display:block;
+            margin:30px 50px;
+            font-size:15px;
+            color:#FAF5E9;
+            text-decoration: none;
+            text-align:right;
+        }
 
         .product{
             display:flex;
@@ -152,35 +169,40 @@
           line-height: 1.8;
         }
 
-        .recommend-product{
-            margin:60px auto;
-            max-width:1000px;
-            color:#372C24;
+        .recommend-products{
+            margin:60px ;
+            color:#FAF5E9;
+        }
+
+        .recommend-products h2 {
+            margin-bottom:20px;
         }
         
         .recommend-list{
             display:flex;
-            justify-content:space-between;
             gap:30px;
-            margin-top:25px;
         }
 
         .recommend-item {
             flex:1;
             min-width: 0;
             text-align: center;
+            padding:20px 10px 40px;
+            border:1px solid #FAF5E9;
         }
 
-        .recommend-item img {
-            width: 100%;
-            aspect-ratio:1/1;
-            height:auto;
+        .recommend-img {
+            width: 250px;
+            height:250px;
+            padding:0;
             object-fit:contain;
             display:block;
+            margin:0 auto;
         }
 
         .recommend-item h3 {
-           margin-top: 15px;
+           margin-top: 10px;
+           letter-spacing: 2px;
         }
 
         html, body{
@@ -283,7 +305,7 @@
         I really love the gentle tea scent!</p>
       </div>
 
-      <a href="review.html" class="review-button">
+      <a href="review.html" class="review-navigater">
         View All Reviews →
       </a>
 
@@ -326,19 +348,25 @@
     </script>
 
     <section class="recommend-products">
-        <h2>Recommend Products</h2>
-        <div class="recommend-list">
+      <h2>Recommend Products</h2>
+      <div class="recommend-list">
             <div class="recommend-item">
-                <img src="fragrance.png" alt="fragrance2">
-                <h3>MORNING DEW</h3>
+                <img class="recommend-img" src="fragrance.png" alt="fragrance2">
+                <a href="fragrance2.html" class="exp navigater">MORNING DEW</a>
+                <p class="exp2"><span class="hightlight">✧</span>Soft  &nbsp;&nbsp;/&nbsp;&nbsp;<span class="hightlight">✧</span>Romantic</p>
+                <p class="exp2">30ml $400&nbsp;&nbsp;/&nbsp;&nbsp;50ml $600</p>
             </div>
             <div class="recommend-item">
-                <img src="fragrance.png" alt="fragrance2">
-                <h3>STILL LEAF</h3>
+                <img class="recommend-img" src="fragrance.png" alt="fragrance2">
+                <a href="fragrance2.html" class="exp navigater">MORNING DEW</a>
+                <p class="exp2"><span class="hightlight">✧</span>Soft  &nbsp;&nbsp;/&nbsp;&nbsp;<span class="hightlight">✧</span>Romantic</p>
+                <p class="exp2">30ml $400&nbsp;&nbsp;/&nbsp;&nbsp;50ml $600</p>
             </div>
              <div class="recommend-item">
-                <img src="fragrance.png" alt="fragrance2">
-                <h3>STILL LEAF</h3>
+                <img class="recommend-img" src="fragrance.png" alt="fragrance2">
+                <a href="fragrance2.html" class="exp navigater">MORNING DEW</a>
+                <p class="exp2"><span class="hightlight">✧</span>Soft  &nbsp;&nbsp;/&nbsp;&nbsp;<span class="hightlight">✧</span>Romantic</p>
+                <p class="exp2">30ml $400&nbsp;&nbsp;/&nbsp;&nbsp;50ml $600</p>
             </div>
         </div>
     </section>
