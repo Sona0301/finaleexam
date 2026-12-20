@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>summary</title>
+    <title>Checkout</title>
+    
     <style>
         * {
   box-sizing: border-box;
@@ -35,19 +36,33 @@ body {
   margin-bottom: 22px;
 }
 
-.row {
-  display: flex;
-  justify-content: space-between;
-  padding: 8px 0;
-  font-size: 0.98rem;
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 20px;
 }
 
-.total {
-  margin-top: 10px;
-  padding-top: 14px;
-  border-top: 1px solid #d5d2ca;
-  font-size: 1.15rem;
-  font-weight: 700;
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.form-group input {
+  padding: 11px 14px;
+  border: 1px solid #d5d2ca;
+  border-radius: 8px;
+  background: #fff;
+  font-size: 0.95rem;
 }
 
 .subtitle {
@@ -56,33 +71,25 @@ body {
   margin: 22px 0 12px;
 }
 
-.ship-grid {
+.pay-grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
 }
 
-.ship-box {
-  padding: 14px 16px;
+.radio-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
   border: 1px solid #d5d2ca;
   border-radius: 10px;
   background: #fff;
   cursor: pointer;
 }
 
-.ship-box.active {
-  border-color: #3c5a4b;
-  background: #eef4f0;
-}
-
-.ship-box strong {
-  display: block;
-  margin-bottom: 2px;
-}
-
-.ship-box span {
-  font-size: 0.84rem;
-  color: #6b706c;
+.radio-card input {
+  accent-color: #3c5a4b;
 }
 
 .actions {
@@ -111,78 +118,49 @@ body {
   cursor: pointer;
 }
 
-.msg {
-  margin-top: 14px;
-  font-weight: 600;
-  color: #3c5a4b;
-}
-
 @media (max-width: 600px) {
-  .ship-grid {
+  .form-grid,
+  .pay-grid {
     grid-template-columns: 1fr;
   }
 }
     </style>
+
+
 </head>
 <body>
-     <main class="card">
-    <h1 class="title">Order Summary</h1>
+    <main class="card">
+        <h1 class="Checkout">Checkout</h1>
 
-    <div class="row"><span>Summary</span><span id="subtotal">100 NTD</span></div>
-    <div class="row"><span>Service</span><span id="service">10NTD</span></div>
-    <div class="row"><span>Shipping</span><span id="shipping">50NTD</span></div>
-    <div class="row total"><span>Total</span><span id="total">160 NTD</span></div>
-
-    <div class="subtitle">Shipping</div>
-    <div class="ship-grid">
-      <div class="ship-box active" data-cost="0" onclick="pickShip(this)"><strong>Standard</strong><span>3–5 days · Free</span></div>
-      <div class="ship-box" data-cost="30" onclick="pickShip(this)"><strong>Express</strong><span>1–2 days · 30 NTD</span></div>
-      <div class="ship-box" data-cost="15" onclick="pickShip(this)"><strong>Convenience Store</strong><span>7-Eleven / FamilyMart · 15 NTD</span></div>
-      <div class="ship-box" data-cost="50" onclick="pickShip(this)"><strong>Same Day</strong><span>Today · 50 NTD</span></div>
-    </div>
-
-    <div class="actions">
-      <button type="button" class="btn-outline" onclick="window.location.href='checkout.html'">Back</button>
-      <button type="button" class="btn-primary" onclick="confirmOrder()">Check out Now</button>
-    </div>
-
-    <p class="msg" id="msg"></p>
-  </main>
-
-  <script>
-    const SERVICE_FEE = 10;
-    let shipCost = 0;
-
-    function calc() {
-      const cart = JSON.parse(localStorage.getItem("cici_cart")) || [];
-      const subtotal = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
-      const service = subtotal > 0 ? SERVICE_FEE : 0;
-      const shipping = subtotal > 0 ? shipCost : 0;
-      const total = subtotal + service + shipping;
-
-      document.getElementById("subtotal").textContent = ${subtotal} NTD;
-      document.getElementById("service").textContent = ${service} NTD;
-      document.getElementById("shipping").textContent = ${shipping} NTD;
-      document.getElementById("total").textContent = ${total} NTD;
-      return total;
-    }
-
-    function pickShip(el) {
-      document.querySelectorAll(".ship-box").forEach((b) => b.classList.remove("active"));
-      el.classList.add("active");
-      shipCost = Number(el.dataset.cost) || 0;
-      calc();
-    }
-
-    function confirmOrder() {
-      const checkout = JSON.parse(localStorage.getItem("cici_checkout")) || {};
-      const total = calc();
-      const buyer = checkout.name || "Customer";
-      const pay = checkout.payment || "Visa";
-      document.getElementById("msg").textContent = Order confirmed for ${buyer} (${pay}) — Total: ${total} NTD;
-    }
-
-    calc();
-  </script>
+        <div class="form-grid"> 
+            <div class="form-group">
+                <label for="name">name</label>
+                <input type="text" id="name" placeholder="enter your name" />
+            </div>
+            <div class="form-group">
+                <label for="phone">no. telp</label>
+                <input type="tel" id="phone" placeholder="enter your phone number" />
+            </div>
+            <div class="form-group">
+                <label for="email">email</label>
+                <input type="email" id="email" placeholder="enter your email" />
+            </div>
+            <div class="form-group">
+                <label for="address">address</label>
+                <input type="text" id="address" placeholder="enter your address" />
+            </div>
+        </div>
+        <div class="subtitle">payment</div>
+        <div class="pay-grid">
+            <label class="radio-card"><input type="radio" name="payment" value="credit-card" checked />Credit Card</label>
+            <label class="radio-card"><input type="radio" name="payment" value="bank-transfer" />Bank Transfer</label>
+            <label class="radio-card"><input type="radio" name="payment" value="linepay" />linepay</label>
+            <label class="radio-card"><input type="radio" name="payment" value="COD" />Cash on Delivery</label>
+        </div>
+        <div class="form-actions">
+            <button type="button" class="btn-outline" onclick="window.location.href='cart.html'">Back</button>
+            <button type="button" class="btn-primary" onclick="gosummary()">next</button>
+        </div>
+    </main>
 </body>
 </html>
