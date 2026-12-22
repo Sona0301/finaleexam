@@ -86,26 +86,31 @@
         </nav>
     </header>
     <section class="main" aria-label="main">
-        <div class="hero-track">
-            <video autoplay loop poster="image/4.png" preload="auto">
-                <source src="1 (1).mp4" type="video/mp4">
+        <div class="d1">
+            <video autoplay muted poster="image/3.png" preload="auto">
+                <source src="image/1 (1).mp4" type="video/mp4">
             </video>
-            <img src="image/4.png" alt="茶芳香氛系列" data-series="香水系列">
-            <img src="image/5.png" alt="茶芳香氛系列" data-series="擴香石系列">
-            <img src="image/3.png" alt="茶芳香氛系列" data-series="香氛蠟燭">
+            <a href="fragrance.html"><img src="image/4.png" alt="茶芳香氛系列" data-series="香水系列"></a>
+            <a href="diy.html"><img src="image/5.png" alt="茶芳香氛系列" data-series="擴香石系列"></a>
+            <a href="candles.html"><img src="image/3.png" alt="茶芳香氛系列" data-series="香氛蠟燭"></a>
         </div>
 
-        <button class="arrow-back" type="button" aria-label="back" disabled> < </button>
-        <button class="arrow" type="button" aria-label="Next"> > </button>
+        <button id="back">&lt;</button>
+        <button id="next">&gt;</button>
 
-        <div class="indicators" role="group" aria-label="選擇商品系列"></div>
+        <div class="play">
+            <button onclick="change(0)" aria-label="video"></button>
+            <button onclick="change(1)" aria-label="frafrance"></button>
+            <button onclick="change(2)" aria-label="diy"></button>
+            <button onclick="change(3)" aria-label="candles"></button>
+        </div>
     </section>
 
     <section class="p2">
         <div>
             <a href="#mainpage" class="p2-t1">CHAPHANG</a>
             <a href="#collection" class="p2-t2">COLLECTIONS</a>
-            <a href="#news" class="p2-t3">NEWS</a>
+            <a href="news.html" class="p2-t3">NEWS</a>
             <a href="#footer" class="p2-t4">CONTACTS</a>
         </div>
         <h1 class="slogan">一葉一方土 一香一世界</h1>
@@ -158,7 +163,7 @@
         <div class="f1">
             <a href="process.html" class="f2"><h5>訂單查詢</h5></a>
             <a href="shipping.html" class="f2"><h5>退換貨與商品條款</h5></a>
-            <a href="problem.html" class="f2"><h5>常見問題</h5></a>
+            <a href="im.html" class="f2"><h5>前端心得</h5></a>
             <a href="email.html" class="f2"><h5>聯絡方式</h5></a>
         </div>
 
@@ -173,8 +178,8 @@
         <h2 class="follow">FOLLOW US</h2>
         <h4 class="line3">__________________</h4>
         <div class="f4">
-           <a href="#ig"><img src="image/ig.png" class="ig"></a>
-           <a href="#fb"><img src="image/fb.png" class="fb"></a>
+            <a href="https://www.instagram.com/cha_phang?fqnt=NXJnZHo5OTVpMnVo&utm_source=qr"><img src="image/ig.png" class="ig"></a>
+            <a href="https://www.facebook.com/share/1AU2W6LvJ8/?mibextid=wwXIfr"><img src="image/fb.png" class="fb"></a>
         </div>
 
         <h3 class="contact">CONTACT US</h3>
@@ -186,53 +191,44 @@
 
     </footer>
 
-    
-
     <script>
-        const hero = document.querySelector('.main');
-        const track = document.querySelector('.hero-track');
-        const slides = Array.from(track.children);
-        const video = track.querySelector('video');
-        const backButton = document.querySelector('.arrow-back');
-        const nextButton = document.querySelector('.arrow');
-        const indicators = document.querySelector('.indicators');
+        const d1=document.querySelector(".d1");
+        const back =document.querySelector("#back");
+        const next =document.querySelector("#next");
+        const ad1=document.querySelector(".d1 video");
+        const all=d1.children.length;
+        let index=0;
 
-        let currentIndex = 0;
+        function move(){
+            d1.style.transform ="translateX("+(-index*100)+"%)";
+            back.disabled = index ===0;
+            next.disabled = index === all -1;
 
-        const indicatorButtons = slides.map((slide, index) => {
-            const button = document.createElement('button');
-            button.type = 'button';
-            button.textContent = slide.dataset.series;
-            button.addEventListener('click', () => showSlide(index));
-            indicators.appendChild(button);
-            return button;
-        });
-
-        function showSlide(index) {
-            track.style.transform = `translateX(-${index * 100}%)`;
-            currentIndex = index;
-            backButton.disabled = index === 0;
-            nextButton.disabled = index === slides.length - 1;
-
-            indicatorButtons.forEach((button, buttonIndex) => {
-                const isCurrent = buttonIndex === index;
-                button.setAttribute('aria-current', String(isCurrent));
-                slides[buttonIndex].setAttribute('aria-hidden', String(!isCurrent));
-            });
-
-            if(slides[index]===video) {
-                video.play().catch(error => {
-                    console.warn('Error playing video:', error);
-                });
-            } else {
-                video.pause();
+            if(index===0){
+                ad1.play();
+            }else{
+                ad1.pause();
             }
         }
+        next.addEventListener("click",function(){
+            if(index<all-1){
+                index++;
+                move();
+            }
+        });
+        back.addEventListener("click",function(){
+            if(index>0){
+                index--;
+                move();
+            }
+        });
+        move();
 
-            backButton.addEventListener('click', () => showSlide(currentIndex - 1));
-            nextButton.addEventListener('click', () => showSlide(currentIndex + 1));
+        function change(n){
+            index=n;
+            move();
+        }
 
-            showSlide(0);
     </script>
     
 </body>
