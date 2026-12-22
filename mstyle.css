@@ -81,122 +81,103 @@ nav a:hover
 
 }
 
-.main video{
-    display: block;
-    height: auto;
-    width: 100%;
-}
+/* 試學廣告*/
+
 .main{
-    display:grid;
-    grid-template-columns: minmax(0, 1fr);
-    overflow: hidden;
+    width:100%;
+    height: 100%;
+    position:relative;
+    overflow:hidden;
 }
 
-.hero-track{
-    grid-area:1/1;
+.d1{
     display: flex;
     width: 100%;
-    transition: transform 0.45s ease-in;
+    height: 100%;
+    transition: transform 0.43s ease;
 }
 
-.main .hero-track > img,
-.main .hero-track > video{
-    display: block;
-    flex: 0 0 100%;
+.d1> video,
+.d1> a{
+    display:block;
+    object-fit: cover;
     width: 100%;
-    min-width: 0;
+    flex-shrink: 0;
+    aspect-ratio: 16/9;
+}
+
+.d1 img{
+    width: 100%;
+    flex-shrink: 0;
     aspect-ratio: 16/9;
     object-fit: cover;
+    display:block;
 }
 
-.main > .arrow,
-.main > .arrow-back{
-    grid-area: 1/1;
-    z-index: 1;
-    align-self: center;
-    display: grid;
-    place-items: center;
-    width: 44px;
-    height: 44px;
-    padding: 0;
-    border:0;
+.main > button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
     background: transparent;
+    border: none;
     color: #E8BD59;
     font-size: 40px;
-    line-height: 1;
     cursor: pointer;
 }
 
-.main > .arrow{
-    justify-self: end;
-    margin-right: 12px;
-}
-.main > .arrow-back{
-    justify-self: start;
-    margin-left: 12px;
-} 
-.main> .arrow:disabled,
-.main> .arrow-back:disabled{
-    cursor: default;
-    color: var(--line-muted);
+#back {
+    left: 20px;
 }
 
-.indicators{
-    grid-area: 1/1;
+#next {
+    right: 20px;
+}
+
+.main button:disabled {
+    color: #C9C0B2;
+    cursor: default;
+}
+
+.play{
+    position:absolute;
+    bottom: 25px;
+    left:50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 15px;
     z-index: 2;
+}
+
+.play button{
+    width: 60px;
+    height: 40px;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
     display: flex;
     justify-content: center;
-    align-items: end;
-    gap: clamp(4px, 1.5vw, 12px);
-    padding: 12px 6px 16px;
-    background:transparent;
-    margin-bottom: 16px;
-    pointer-events: none;
-}
-
-.indicators button{
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-end;
     align-items: center;
-    width: clamp(64px, 20vw, 90px);
-    min-height: 44px;
-    border: 0;
-    padding: 0;
-    gap: 8px;
-    background: transparent;
-    color:transparent;
-    font:inherit;
-    font-size: 13px;
-    cursor: pointer;
-    pointer-events: auto;
 }
 
-.indicators button::after{
-    content: "";
-    width: 50%;
-    height: 2px;
-    background: var(--line-muted);
-    transition: width 0.25s ease ,transform 0.25s ease,
-                background-color 0.25s ease;
+.play button::after{
+    content:"";
+    width:60px;
+    height: 3px;
+    transform: scaleX(0.65);
+    transition:transform 0.18s ease-out,background-color 0.18s ease-out;
 }
 
-.indicators button[aria-current="true"]{
-    color:#566044;
-    font-size:15px;
-    font-weight: bold;
+.play button:hover::after{
+    transform: scaleX(0.85);
+    background-color: #FAF5E9;
 }
 
-.indicators button[aria-current="true"]::after{
-    width: 80%;
-    background: var(--primary-color);
-    transform: translateY(-4px);
+.play button.active::after {
+    transform: scaleX(1);
+    background-color: #E8BD59;
 }
 
-.indicators button:focus-visible{
-    outline: 2px solid var(--primary-color);
-    outline-offset: 2px;
-}
 
 .search-panel{
     display: none;
