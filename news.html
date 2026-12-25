@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="about.css">
+    <link rel="stylesheet" href="news.css">
 </head>
 <body>
     <header>
@@ -19,7 +19,21 @@
         <img src="image/p5.jpg" width="700px" height="697px">
     </section>
     <aside>
-            
+        <div class="arrow">
+            <a href="index.html">Home</a>
+            <span> &gt; </span>
+            <a href="news.html">Track</a>
+        </div>
+        <img src="image/p6.png" width="250px" height="200px">
+        <div class="a1">
+            <h1>訂閱茶芳最新消息</h1>
+            <pre>                                          </pre>
+        </div>
+        <form>
+            <input type="email" placeholder="G-mail" required>
+            <p id="success"> ✓ 感謝您的訂閱！</p>
+            <button type="submit" >SUBMIT</button>
+        </form>
     </aside>
 
     <footer id="footer">
@@ -56,5 +70,18 @@
         </div>
 
     </footer>
+    
+    <script>
+        const form = document.querySelector("form");
+        const success = document.querySelector("#success");
+
+        form.addEventListener("submit", function(event){
+            event.preventDefault();
+
+            success.style.display = "block";
+
+            form.reset();
+        });
+    </script>
 </body>
 </html>
