@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
+    <title>Experience</title>
+    <style>
+        
+       h1{
+         font-family: "Fraunces", serif;
+         font-optical-sizing: auto;
+         font-weight: 350;
+         font-style: normal;
+         font-size:60px;
+         font-variation-settings:"SOFT" 0, "WONK" 0;
+         letter-spacing: 5px;
+       }
+
+       h2{
+         font-family: "Fraunces", serif;
+         font-optical-sizing: auto;
+         font-weight: 350;
+         font-style: normal;
+         font-size:20px;
+         font-variation-settings:"SOFT" 0, "WONK" 0;
+         letter-spacing: 5px;
+         color:#FAF5E9;
+       }
+       hr{
+        border:none;
+        border-top:2px solid #FAF5E9;
+       }
+
+        .hightlight{
+          color:#E8BD59;
+        }
+        .exp{
+           font-family: "Fraunces", serif;
+           font-optical-sizing: auto;
+           font-weight: 400;
+           font-style: normal;
+           font-size:17px;
+           font-variation-settings:"SOFT" 0, "WONK" 0;
+           letter-spacing: 5px;
+        }
+        .exp2{
+           font-family: "Fraunces", serif;
+           font-optical-sizing: auto;
+           font-weight: 350;
+           font-style: normal;
+           font-size:14px;
+           font-variation-settings:"SOFT" 0, "WONK" 0;
+           letter-spacing: 3px;
+        }
+       header{
+         background-color: #FAF5E9;
+         color: #372C24;
+         padding: 10px 20px;
+         position: relative;
+       }
+
+       header a{
+         color: #372C24;
+         text-decoration: none;
+       }
+
+       header nav{
+         text-align:center;
+         margin-top: 0;
+       }
+
+       nav{
+         display: flex;
+         justify-content: center;
+         flex-direction: row;
+         margin:0;
+         padding:0;
+       }
+
+       .cart-icon {
+        position:absolute;
+        right:40px;
+        top: 50%;
+        transform: translateY(-50%);
+       }
+
+       .cart-icon a {
+        text-decoration: none;
+        color: #372C24;
+        font-size: 18px;
+       }
+
+
+        nav a{
+            display: flex;
+            flex-direction: column;
+            color: #372C24;
+            margin: 0 10px;
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+        nav a:hover{
+            color: #E8BD59;
+        }
+      
+        img{
+            padding-top:80px;
+            padding-left:80px;
+            width:450px;
+            height:450px;
+        }
+
+        .navigater{
+            margin:30px 50px;
+            font-size:15px;
+            color:#FAF5E9;
+        }
+
+        .navigater a {
+            color: #FAF5E9;
+            text-decoration: none;
+        }
+
+        .review-navigater{
+            display:block;
+            margin:30px 50px;
+            font-size:15px;
+            color:#FAF5E9;
+            text-decoration: none;
+            text-align:right;
+        }
+
+        .product{
+            display:flex;
+            align-items:center;
+            gap:50px;
+        }
+
+
+        body{
+            background-color:#200e02;
+            color:#FAF5E9;
+        }
+
+        input[type="radio"]{
+          accent-color:#E8BD59;
+        }
+       .addtocart {
+         background-color: #E8BD59;
+         color: #FAF5E9;
+         border: 1px solid #FAF5E9;
+         padding: 15px 90px;
+         font-size: 18px;
+         font-weight: bold;
+         letter-spacing: 2px;
+        }
+
+        .recommend{
+          margin:80px 60px;
+          color:FAF5E9;
+        }
+
+        .customization-list{
+          display:flex;
+          flex-wrap:wrap;
+          justify-content:center;
+          gap:30px;
+        }
+
+        .customization-item{
+          width:30%;
+          border:1px solid #C9C0B2;
+          padding:20px;
+          text-align:center;
+          background-color:#FAF5E9;
+        }
+
+        .pickup-review {
+          margin: 60px;
+          color: #372C24;
+        }
+
+        .review-card {
+          border: 1px solid #C9C0B2;
+          padding: 25px;
+          margin: 20px 0;
+          background-color: #FAF5E9;
+        }
+
+        .review-card h3 {
+          border-bottom: 1px solid #C9C0B2;
+          padding-bottom: 12px;
+          margin-bottom: 15px;
+         
+        }
+
+        .review-card p {
+          line-height: 1.8;
+        }
+
+        .recommend-products{
+            margin:60px ;
+            color:#FAF5E9;
+        }
+
+        .recommend-products h2 {
+            margin-bottom:20px;
+        }
+        
+        .recommend-list{
+            display:flex;
+            gap:30px;
+        }
+
+        .recommend-item {
+            flex:1;
+            min-width: 0;
+            text-align: center;
+            padding:20px 10px 40px;
+            border:1px solid #FAF5E9;
+        }
+
+        .recommend-img {
+            width: 250px;
+            height:250px;
+            padding:0;
+            object-fit:contain;
+            display:block;
+            margin:0 auto;
+        }
+
+        .recommend-item h3 {
+           margin-top: 10px;
+           letter-spacing: 2px;
+        }
+
+        html, body{
+           margin: 0;
+           padding: 0;
+        }
+
+        header{
+           margin: 0;
+           padding: 15px 20px;
+           background-color: #FAF5E9;
+        }
+
+        header nav{
+          margin: 0;
+          padding: 0;
+        }
+        
+        .purchase-area {
+          display: flex;
+          align-items: center;
+          gap: 15px;
+          margin-top: 5px;
+        }
+        
+        .product-price{
+          display: flex;
+          flex-direction: column;
+          gap: 0;
+        }  
+
+        .product-price p{
+          margin: 0;
+          padding: 0;
+          line-height: 1.2;
+        }
+
+        .cart-actions{
+          display:flex;
+          align-items:center;
+          gap:15px;
+          margin-top:30px;
+        }
+        .quantity{
+          display: flex;
+          align-items: center;
+          justify-content: space-around;
+          width: 120px;
+          height: 50px;
+          border: 1px solid #FAF5E9;
+        }
+
+        .quantity button{
+          border: none;
+          background: none;
+          font-size: 20px;
+          cursor: pointer;
+          color: #FAF5E9;
+          padding: 10px;
+        }
+
+        .quantity span{
+          font-size: 18px;
+        }
+
+    </style>
+</head>
+<body>
+    <header>
+      <nav>
+        <a href="diy.html" title="Experience" alt="Experience">Experience</a>
+        <a href="fragrance.html" title="Fragrance" alt="Fragrance">Fragrance</a>
+        <a href="candles.html" title="Candles" alt="Candles">Candles</a>
+        <a href="home-fragrance.html" title="Home Fragrance" alt="Home Fragrance">Home Fragrance</a>
+        <a href="cart.html" class="cart-icon" title="Home Fragrance" alt="cart">Cart</a>
+        
+      </nav>
+    </header>
+    <div class="navigater">
+      <a href="index.html">Home</a>
+      <span> &gt; </span>
+      <a href="experience.html">Experience</a>
+    </div>
+    <div class="product">
+        <img src="experience.png" alt="experience"></img>
+        <div>
+          <h1>Personal Aroma Kit<hr></h1>
+          <p>創造專屬於自己的自然香氣。以茶文化為靈感，結合茶香與大自然的氣息，讓你透過不同香氛的搭配，調製出獨一無二的個人香氣。
+             從溫柔淡雅的白茶、清新明亮的佛手柑，到沉穩溫暖的雪松木，都可以自由嘗試不同的組合。感受陽光、柑橘、花朵與綠葉帶來的自然氣息，將喜歡的香味滴在香氛石上，讓生活空間充滿自己喜愛的香氣。
+             **以茶為靈感，調出屬於你的自然香氣。**</p>
+          <p>Scent Palette/</p>
+          <p class="exp"><span class="hightlight">#</span>烏龍茶 Oolong Tea&nbsp;&nbsp;<span class="hightlight">#</span>伯爵茶 Earl Grey&nbsp;&nbsp;<span class="hightlight">#</span>桂花茶 Osmanthus Tea&nbsp;&nbsp;<span class="hightlight">#</span>白茶 White Tea&nbsp;&nbsp;<span class="hightlight">#</span>陽光柑橘 Sunny Citrus&nbsp;&nbsp;<span class="hightlight">#</span>佛手柑 Bergamot&nbsp;&nbsp;<span class="hightlight">#</span>綠野 Green Meadow&nbsp;&nbsp;</p>
+          <p>Inside the Box/</p>
+          <p class="exp">
+            <span class="hightlight">✧</span>7 x Tea & Botanical Fragrance Oils (5ml each)<br>
+            <span class="hightlight">✧</span>1 × Handmade Aroma Stone<br>
+            <span class="hightlight">✧</span>1 × Scent Mixing Guide<br>
+          </p>
+          <div class="purchase-area">
+            <div class="product-price">
+              <p>Price/</p>
+              <p class="exp">$ 1,280</p>
+            </div>
+            <div class="cart-actions">
+              <div class="quantity">
+                <button type="button" onclick="changeQuantity(-1)">-</button>
+                <span id="quantity">1</span>
+                <button type="button" onclick="changeQuantity(1)">+</button>
+              </div>
+              <button onclick="addToCart()" class="addtocart">Add to Cart</button>
+            </div>
+          </div>
+        </div> 
+    </div>
+
+    
+    
+    <section class="recommend">
+      <h2>Recommended Customization</h2>
+      <div class="customization-list">
+        <div class="customization-item">
+          
+        </div>
+       
+        
+      </div>
+    </section>
+    <section class="pickup-review">
+
+      <h2>Pick Up Reviews</h2>
+      <div class="review-card">
+        <h3>A peaceful tea scent</h3>
+        <p>The fragrance is soft and relaxing.
+        I really love the gentle tea scent!</p>
+      </div>
+
+      <a href="review.html" class="review-navigater">
+        View All Reviews →
+      </a>
+
+    </section>
+    
+    <script>
+        let quantity = 1;
+        function changeQuantity(number){
+        quantity += number;
+
+         if(quantity < 1){
+             quantity = 1;
+         }
+
+        document.getElementById("quantity").textContent = quantity;
+        }
+        function addToCart(){
+            const name = "Personal Aroma Kit";
+            const price = 1280;
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            cart.push({
+              name: name,
+              price: price,
+              qty: quantity
+            });
+            localStorage.setItem("cart", JSON.stringify(cart));
+            alert("Added to Cart!");
+
+            quantity = 1;
+            document.getElementById("quantity").textContent = quantity;
+        }
+    </script>
+
+    <section class="recommend-products">
+      <h2>Recommend Products</h2>
+      <div class="recommend-list">
+            <div class="recommend-item">
+                <img class="recommend-img" src="fragrance.png" alt="fragrance2">
+                <a href="fragrance2.html" class="exp navigater">MORNING DEW</a>
+                <p class="exp2"><span class="hightlight">✧</span>Soft  &nbsp;&nbsp;/&nbsp;&nbsp;<span class="hightlight">✧</span>Romantic</p>
+                <p class="exp2">30ml $400&nbsp;&nbsp;/&nbsp;&nbsp;50ml $600</p>
+            </div>
+            <div class="recommend-item">
+                <img class="recommend-img" src="fragrance.png" alt="fragrance2">
+                <a href="fragrance2.html" class="exp navigater">MORNING DEW</a>
+                <p class="exp2"><span class="hightlight">✧</span>Soft  &nbsp;&nbsp;/&nbsp;&nbsp;<span class="hightlight">✧</span>Romantic</p>
+                <p class="exp2">30ml $400&nbsp;&nbsp;/&nbsp;&nbsp;50ml $600</p>
+            </div>
+             <div class="recommend-item">
+                <img class="recommend-img" src="fragrance.png" alt="fragrance2">
+                <a href="fragrance2.html" class="exp navigater">MORNING DEW</a>
+                <p class="exp2"><span class="hightlight">✧</span>Soft  &nbsp;&nbsp;/&nbsp;&nbsp;<span class="hightlight">✧</span>Romantic</p>
+                <p class="exp2">30ml $400&nbsp;&nbsp;/&nbsp;&nbsp;50ml $600</p>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
