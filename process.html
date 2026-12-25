@@ -25,18 +25,12 @@
             <a href="process.html">Track</a>
         </div>
         <img src="image/p6.png" width="250px" height="200px">
-        <div class="a1">
-            <h1>訂 單 查 詢</h1>
-            <pre>                                          </pre>
-            <h5>請輸入訂單編號以及訂購所使用的電子信箱</h5>
-            <pre>                                          </pre>
+        <div>
+            <h1>訂單查詢</h1>
+            <p>請登入會員，查看您的訂單與配送進度</p>
+            <a href="my-account.html" class="login">LOGIN</a>
+            <p class="regis">還不是會員？<a href="register.html">立即註冊</a></p>
         </div>
-        <form>
-            <input type="text" placeholder="訂單編號" required>
-            <input type="email" placeholder="G-mail" required>
-            <pre>                                          </pre>
-            <button type="submit" >SUBMIT</button>
-        </form>
     </aside>
     
 
@@ -74,13 +68,5 @@
         </div>
 
     </footer>
-    <script>
-        const form = document.querySelector("form");
-
-        form.addEventListener("submit", function(event){
-            event.preventDefault();
-            window.location.href = "submit.html";
-        });
-    </script>
 </body>
 </html>
