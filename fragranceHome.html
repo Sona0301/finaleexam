@@ -1,45 +1,146 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <script>
-        function book(bookid,title,author,price){
-            this.bookid=bookid;
-            this.title=title;
-            this.author=author;
-            this.price=price;
-            this.print=showBook;
-        }
-
-        function showBook(){
-            document.write("Book ID:"+this.bookid+"<br>");
-            document.write("Book Name:"+this.title+"<br>");
-            document.write("Book Authour:"+this.author+"<br>");
-            document.write("Book Price:$"+this.price+"<br>");
-            document.write("Amount:" + this.amount + "<br><hr>");
-            
-        }
-        book.prototype.amount = 1;
-
-        book.prototype.showTotal = function(){
-          document.write("Total: $" + (this.price * this.amount) + "<br><hr>");
-        }
-    </script>
+  <meta charset="UTF-8">
+  <title>Home Fragrance - CHAPHANG</title>
+  <link rel="stylesheet" href="candle.css">
 </head>
 <body>
-    <script>
-        var book1=new book('A12345',"小王子","price",350);
-        var book2=new book('B12255',"飢餓游戲","David",490);
-        book1.amount = 2;
-        book2.amount = 3;
-        book1.print();
-        book1.showTotal();
 
-        book2.print();
-        book2.showTotal();
-    </script>
+  <header>
+    <h1><a href="index.html">CHAPHANG</a></h1>
+    <div class="nav-bar">
+      <nav>
+        <a href="experience.html">Experience</a>
+        <a href="fragranceHome.html" class="active">Fragrance</a>
+        <a href="candle.html">Candles</a>
+        <a href="home-fragrance.html" class="active">Home Fragrance</a>
+      </nav>
+      <div class="icons">
+        <a href="#">👤</a>
+        <a href="#">🛒</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="banner">
+    <h2>Fragrance</h2>
+    <p>Home / fragrance</p>
+  </div>
+
+  <main class="container">
     
+    <!-- Left Filter -->
+    <aside class="sidebar">
+      <h3>Filter</h3>
+
+      <div class="filter-box">
+        <h4>Categories</h4>
+        <label><input type="checkbox"> Reed Diffusers</label>
+        <label><input type="checkbox"> Room &amp; Linen Sprays</label>
+        <label><input type="checkbox"> Incense &amp; Cones</label>
+        <label><input type="checkbox"> Fragrance Oils</label>
+        <label><input type="checkbox"> Scented Sachets</label>
+      </div>
+
+      <div class="filter-box">
+        <h4>Aroma Styles</h4>
+        <label><input type="checkbox"> Soft &amp; Romantic</label>
+        <label><input type="checkbox"> Fresh &amp; Casual</label>
+        <label><input type="checkbox"> Grounded &amp; Intellectual</label>
+        <label><input type="checkbox"> Elegance</label>
+      </div>
+
+      <div class="filter-box">
+        <h4>Price</h4>
+        <label><input type="radio" name="price"> Low - High</label>
+        <label><input type="radio" name="price"> High - Low</label>
+        <label><input type="radio" name="price"> Custom</label>
+        <div class="min-max">
+          <input type="number" placeholder="min">
+          <input type="number" placeholder="max">
+        </div>
+        <button class="apply-btn">Apply</button>
+      </div>
+    </aside>
+
+    <!-- Right Products -->
+    <section class="products">
+      <div class="search-box">
+        <input type="text" placeholder="Search">
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <img src="5.png" alt="White Tea & Cedar Reed Diffuser">
+          <div class="card-info">
+            <div>
+              <h4>White Tea &amp; Cedar Reed Diffuser</h4>
+              <p>NT$ 880.00</p>
+            </div>
+            <button>+🛒</button>
+          </div>
+        </div>
+
+        <div class="card" onclick="location.href='fragrance.html'">
+          <img src="fragrance.png" alt="Slow Monent">
+          <div class="card-info">
+            <div>
+              <h4>Slow Moment</h4>
+              <p>30ml NT$ 400.00</p>
+              <p>50ml NT$ 600.00</p>
+            </div>
+            <button>View Product</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="5.png" alt="Sandalwood Incense Sticks">
+          <div class="card-info">
+            <div>
+              <h4>Sandalwood Incense Sticks</h4>
+              <p>NT$ 450.00</p>
+            </div>
+            <button>+🛒</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="5.png" alt="Hinoki & Cypress Linen Spray">
+          <div class="card-info">
+            <div>
+              <h4>Hinoki &amp; Cypress Linen Spray</h4>
+              <p>NT$ 550.00</p>
+            </div>
+            <button>+🛒</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="5.png" alt="Bergamot & Sage Fragrance Oil">
+          <div class="card-info">
+            <div>
+              <h4>Bergamot &amp; Sage Fragrance Oil</h4>
+              <p>NT$ 380.00</p>
+            </div>
+            <button>+🛒</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <img src="5.png" alt="Cedarwood Scented Sachet">
+          <div class="card-info">
+            <div>
+              <h4>Cedarwood Scented Sachet</h4>
+              <p>NT$ 280.00</p>
+            </div>
+            <button>+🛒</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
 </body>
 </html>
