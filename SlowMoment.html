@@ -60,7 +60,8 @@
        header{
          background-color: #FAF5E9;
          color: #372C24;
-         padding: 10px 20px;
+         padding: 15px 20px;
+         position: relative;
        }
 
        header a{
@@ -69,20 +70,32 @@
        }
 
        header nav{
-         margin-top: 0;
+         margin: 0;
          text-align: center;
        }
-       .cart-icon {
-        position:absolute;
-        right:40px;
-        top: 50%;
-        transform: translateY(-50%);
+       
+       .header-right{
+         display: flex;
+         gap: 19px;
+         position: absolute;
+         right: 30px;
+         top: 50%;
+         transform: translateY(-50%);
+         align-items: center;
+      }
+
+      .logo {
+         text-align: center;
+         font-family: "Fraunces", serif;
+         font-size: 30px;
+         font-weight: 350;
+         letter-spacing: 3px;
+         margin-bottom: 15px;
        }
 
-       .cart-icon a {
-        text-decoration: none;
-        color: #372C24;
-        font-size: 18px;
+       .logo a {
+         color: #372C24;
+         text-decoration: none;
        }
 
        nav{
@@ -265,12 +278,18 @@
 </head>
 <body>
     <header>
+      <div class="logo">
+        <a href="index.html">CHAPHANG</a>
+      </div>
       <nav>
         <a href="diy.html" title="Experience" alt="Experience">Experience</a>
-        <a href="fragrance.html" title="Fragrance" alt="Fragrance">Fragrance</a>
+        <a href="fragranceHome.html" title="Fragrance" alt="Fragrance">Fragrance</a>
         <a href="candles.html" title="Candles" alt="Candles">Candles</a>
         <a href="home-fragrance.html" title="Home Fragrance" alt="Home Fragrance">Home Fragrance</a>
-        <a href="cart.html" class="cart-icon" title="Home Fragrance" alt="cart">Cart</a>
+        <div class="header-right">
+          <a href="my-account.html">👤 LOGIN</a>
+          <a href="cart.html" aria-label="Cart">🛒</a>
+        </div>
       </nav>
     </header>
     <div class="navigater">
@@ -293,10 +312,10 @@
           <p>Size/</p>
           <div class="layout exp">
             <label>
-              <input type="radio" name="size" value="30ml" data-price="400">&nbsp;&nbsp;30ml $400&nbsp;&nbsp;
+              <input type="radio" name="size" value="30ml" data-price="400">&nbsp;&nbsp;30ml NTD 400&nbsp;&nbsp;
             </label>
             <label>
-              <input type="radio" name="size" value="50ml" data-price="600">&nbsp;&nbsp;50ml $600
+              <input type="radio" name="size" value="50ml" data-price="600">&nbsp;&nbsp;50ml NTD 600
             </label>
           </div>
           <div class="cart-actions">
@@ -365,21 +384,21 @@
       <div class="recommend-list">
             <div class="recommend-item">
                 <img class="recommend-img" src="fragrance.png" alt="fragrance2">
-                <a href="fragrance2.html" class="exp navigater">MORNING DEW</a>
+                <a href="MorningDew.html" class="exp navigater">MORNING DEW</a>
                 <p class="exp2"><span class="hightlight">✧</span>Soft  &nbsp;&nbsp;/&nbsp;&nbsp;<span class="hightlight">✧</span>Romantic</p>
-                <p class="exp2">30ml $400&nbsp;&nbsp;/&nbsp;&nbsp;50ml $600</p>
+                <p class="exp2">30ml NTD 350&nbsp;&nbsp;/&nbsp;&nbsp;50ml NTD 550</p>
             </div>
             <div class="recommend-item">
                 <img class="recommend-img" src="fragrance.png" alt="fragrance2">
-                <a href="fragrance2.html" class="exp navigater">MORNING DEW</a>
+                <a href="QuietWoods.html" class="exp navigater">QUIET WOOD</a>
                 <p class="exp2"><span class="hightlight">✧</span>Soft  &nbsp;&nbsp;/&nbsp;&nbsp;<span class="hightlight">✧</span>Romantic</p>
-                <p class="exp2">30ml $400&nbsp;&nbsp;/&nbsp;&nbsp;50ml $600</p>
+                <p class="exp2">30ml NTD 450&nbsp;&nbsp;/&nbsp;&nbsp;50ml NTD 650</p>
             </div>
              <div class="recommend-item">
                 <img class="recommend-img" src="fragrance.png" alt="fragrance2">
-                <a href="fragrance2.html" class="exp navigater">MORNING DEW</a>
-                <p class="exp2"><span class="hightlight">✧</span>Soft  &nbsp;&nbsp;/&nbsp;&nbsp;<span class="hightlight">✧</span>Romantic</p>
-                <p class="exp2">30ml $400&nbsp;&nbsp;/&nbsp;&nbsp;50ml $600</p>
+                <a href="experience.html" class="exp navigater">PERSONAL AROMA KIT</a>
+                <p class="exp2">7× Botanical Fragrance Oils (5ml each) + porous diffuser stone</p>
+                <p class="exp2">NTD 1,280</p>
             </div>
         </div>
     </section>

@@ -55,6 +55,10 @@
            font-variation-settings:"SOFT" 0, "WONK" 0;
            letter-spacing: 3px;
         }
+
+        h3.exp{
+           font-size:25px;
+        }
        header{
          background-color: #FAF5E9;
          color: #372C24;
@@ -80,17 +84,28 @@
          padding:0;
        }
 
-       .cart-icon {
-        position:absolute;
-        right:40px;
-        top: 50%;
-        transform: translateY(-50%);
+       .logo {
+         text-align: center;
+         font-family: "Fraunces", serif;
+         font-size: 30px;
+         font-weight: 350;
+         letter-spacing: 3px;
+         margin-bottom: 15px;
        }
 
-       .cart-icon a {
-        text-decoration: none;
-        color: #372C24;
-        font-size: 18px;
+       .logo a {
+         color: #372C24;
+         text-decoration: none;
+       }
+       
+       .header-right{
+          display: flex;
+          gap: 19px;
+          position: absolute;
+          right: 30px;
+          top: 50%;
+          transform: translateY(-50%);
+          align-items: center;
        }
 
 
@@ -192,6 +207,8 @@
         .customization-item h3 {
            margin-top: 10px;
            letter-spacing: 2px;
+           color:#E8BD59;
+           text-decoration: underline;
         }
 
         .customization-item:nth-child(4) {
@@ -330,12 +347,18 @@
 </head>
 <body>
     <header>
+      <div class="logo">
+        <a href="index.html">CHAPHANG</a>
+      </div>
       <nav>
         <a href="experience.html" title="Experience" alt="Experience">Experience</a>
-        <a href="fragrance.html" title="Fragrance" alt="Fragrance">Fragrance</a>
+        <a href="fragranceHome.html" title="Fragrance" alt="Fragrance">Fragrance</a>
         <a href="candles.html" title="Candles" alt="Candles">Candles</a>
         <a href="home-fragrance.html" title="Home Fragrance" alt="Home Fragrance">Home Fragrance</a>
-        <a href="cart.html" class="cart-icon" title="Home Fragrance" alt="cart">Cart</a>
+        <div class="header-right">
+          <a href="my-account.html">👤 LOGIN</a>
+          <a href="cart.html" aria-label="Cart">🛒</a>
+        </div>
         
       </nav>
     </header>
@@ -347,7 +370,7 @@
     <div class="product">
         <img src="experience.png" alt="experience"></img>
         <div>
-          <h1>Personal Aroma Kit<hr></h1>
+          <h1>PERSONAL AROMA KIT<hr></h1>
           <p>創造專屬於自己的自然香氣。以茶文化為靈感，結合茶香與大自然的氣息，讓你透過不同香氛的搭配，調製出獨一無二的個人香氣。
              從溫柔淡雅的白茶、清新明亮的佛手柑，到沉穩溫暖的雪松木，都可以自由嘗試不同的組合。感受陽光、柑橘、花朵與綠葉帶來的自然氣息，將喜歡的香味滴在香氛石上，讓生活空間充滿自己喜愛的香氣。
              **以茶為靈感，調出屬於你的自然香氣。**</p>
@@ -382,31 +405,31 @@
       <h2>Recommended Customization</h2>
       <div class="customization-list">
         <div class="customization-item">
-          <h3>Oriental Tea</h3>
+          <h3 class="exp">Oriental Tea</h3>
           <p>#烏龍茶 Oolong Tea</p>
           <p>#桂花茶 Osmanthus Tea</p>
           <p>結合烏龍茶沉穩的茶香與桂花淡雅的花香，呈現優雅的東方氣息。</p>
         </div>
         <div class="customization-item">
-          <h3>Elegant Afternoon</h3>
+          <h3 class="exp">Elegant Afternoon</h3>
           <p>#伯爵茶 Earl Grey</p>
           <p>#佛手柑 Bergamot</p>
           <p>以伯爵茶濃郁的茶香搭配佛手柑清新的柑橘香，營造優雅的午後氛圍。</p>
         </div>
         <div class="customization-item">
-          <h3>Sunny Garden</h3>
+          <h3 class="exp">Sunny Garden</h3>
           <p>#陽光柑橘 Sunny Citrus</p>
           <p>#綠野 Green Meadow</p>
           <p>結合明亮的柑橘香與清新的草木氣息，帶來自然又清爽的感受。</p>
         </div>
         <div class="customization-item">
-          <h3>White Serenity</h3>
+          <h3 class="exp">White Serenity</h3>
           <p>#白茶 White Tea</p>
           <p>#桂花茶 Osmanthus Tea</p>
           <p>以白茶溫柔細緻的茶香搭配桂花淡淡的甜香，呈現柔和寧靜的氣息。</p>
         </div>
          <div class="customization-item">
-          <h3>Fresh Tea Moment</h3>
+          <h3 class="exp">Fresh Tea Moment</h3>
           <p>#烏龍茶 Oolong Tea</p>
           <p>#陽光柑橘 Sunny Citrus</p>
           <p>#綠野 Green Meadow</p>
@@ -480,22 +503,22 @@
       <div class="recommend-list">
             <div class="recommend-item">
                 <img class="recommend-img" src="fragrance.png" alt="fragrance2">
-                <a href="fragrance.html" class="exp navigater">MORNING DEW</a>
-                <p class="exp2"><span class="hightlight">✧</span>Soft  &nbsp;&nbsp;/&nbsp;&nbsp;<span class="hightlight">✧</span>Romantic</p>
-                <p class="exp2">30ml $400&nbsp;&nbsp;/&nbsp;&nbsp;50ml $600</p>
+                <a href="MorningDew.html" class="exp navigater">MORNING DEW</a>
+                <p class="exp2"><span class="hightlight">✧</span>Fresh  &nbsp;&nbsp;/&nbsp;&nbsp;<span class="hightlight">✧</span>Casual</p>
+                <p class="exp2">30ml NTD 350&nbsp;&nbsp;/&nbsp;&nbsp;50ml NTD 550</p>
                 
             </div>
             <div class="recommend-item">
                 <img class="recommend-img" src="fragrance.png" alt="fragrance2">
-                <a href="fragrance2.html" class="exp navigater">MORNING DEW</a>
+                <a href="SlowMoment.html" class="exp navigater">SLOW MOMENT</a>
                 <p class="exp2"><span class="hightlight">✧</span>Soft  &nbsp;&nbsp;/&nbsp;&nbsp;<span class="hightlight">✧</span>Romantic</p>
-                <p class="exp2">30ml $400&nbsp;&nbsp;/&nbsp;&nbsp;50ml $600</p>
+                <p class="exp2">30ml NTD 400&nbsp;&nbsp;/&nbsp;&nbsp;50ml NTD 600</p>
             </div>
              <div class="recommend-item">
                 <img class="recommend-img" src="fragrance.png" alt="fragrance2">
-                <a href="fragrance2.html" class="exp navigater">MORNING DEW</a>
-                <p class="exp2"><span class="hightlight">✧</span>Soft  &nbsp;&nbsp;/&nbsp;&nbsp;<span class="hightlight">✧</span>Romantic</p>
-                <p class="exp2">30ml $400&nbsp;&nbsp;/&nbsp;&nbsp;50ml $600</p>
+                <a href="QuietWoods.html" class="exp navigater">QUIET WOODS</a>
+                <p class="exp2"><span class="hightlight">✧</span>Grounded  &nbsp;&nbsp;/&nbsp;&nbsp;<span class="hightlight">✧</span>Intellectual</p>
+                <p class="exp2">30ml NTD 450&nbsp;&nbsp;/&nbsp;&nbsp;50ml NTD 650</p>
             </div>
         </div>
     </section>
