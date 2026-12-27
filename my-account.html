@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Account</title>
+<link rel="stylesheet" href="member.css">
+</head>
+<body>
+<nav><a href="cart.html">Cart</a> <a href="my-account.html">My Account</a> <a href="process.html">My Orders</a></nav>
+<main class="card">
+<h1>My Account</h1>
+<form id="f">
+<label>Name<input id="name" required></label>
+<label>Phone<input id="phone" type="tel"></label>
+<label>Address<input id="address"></label>
+<button>Save changes</button>
+</form>
+<p><button type="button" id="out">Log out</button></p>
+<p id="msg" role="status"></p>
+</main>
+<script src="member.js"></script>
+<script>
+const u = requireLogin();
+const keys = ["name", "phone", "address"];
+if (u) keys.forEach((k) => { $(k).value = u[k]; });
+$("f").onsubmit = (e) => {
+  e.preventDefault();
+  const users = read("chapang_users", {});
+  keys.forEach((k) => { users[u.email][k] = $(k).value.trim(); });
+  write("chapang_users", users);
+  fillCheckout(users[u.email]);
+  say("Changes saved.");
+};
+$("out").onclick = () => {
+  localStorage.removeItem("chapang_session");
+  localStorage.removeItem("chapang_checkout");
+  location.href = "login.html";
+};
+</script>
+</body>
+</html>
