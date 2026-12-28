@@ -8,9 +8,11 @@
 
 ## B 的連線及管理員權限
 
-WEB-INF/products-db.jsp 的 openProductConnection() 每次回傳可由呼叫端關閉的新 JDBC 連線。請換成組內共用連線方法，或在 Tomcat 伺服器環境設定 SHOP_DB_USER、SHOP_DB_PASSWORD，選填 SHOP_DB_URL。預設連至本機 shopping。請用具必要權限的專案帳號，憑證勿放進程式碼。資料庫需支援交易，MySQL 驅動由 Tomcat 提供。
+將 shopping_B 內的 JSP 與 WEB-INF 合併至 A 所在的網站根目錄。WEB-INF 要合併內容，保留雙方檔案。不可直接在兩個 Tomcat 應用之間共用 Session。B 提供的快照中只有 db.properties.example，請在各自的本機設定 WEB-INF/db.properties，使用 url、username、password 三個鍵，不要提交此設定檔。這次檢查的快照尚未在登入時存 role，請以 B 更新後的登入及會員資料表為準。A 的查詢使用 JDBC 連線指定的資料庫。
 
-本版預設伺服器驗證管理員登入後，Session 的 isAdmin 為 Boolean.TRUE。請依實際權限欄位調整 adminProducts.jsp 的檢查。未登入及一般會員的 GET 和 POST 都應回傳 403，登出時須清除權限。管理員可新增、修改、上下架、刪除單一規格。若已有訂單明細，請下架保留歷史。
+商品頁和管理頁會經由 WEB-INF/products-db.jsp 引用 B 的 /WEB-INF/jspf/db.jspf。openDB() 應提供可由呼叫端自行關閉的 JDBC Connection。這份更新沒有附上 B 的連線檔，整合前請先確認檔案存在，且不含可公開讀取的真實帳密。
+
+建議會員表 members.role 預設為 member。B 驗證登入成功後，將資料庫讀出的 member_id、username、role 寫入 Session。一般使用者不能透過註冊或個人資料設定自己的權限。每次登入都要重新設定角色，登出時清除 Session。管理員帳號由團隊指定。商品後台檢查 member_id 存在且 role 為小寫字串 admin。未登入及一般會員的 GET 和 POST 都應回傳 403，登出時須清除權限。管理員可新增、修改、上下架、刪除單一規格。若已有訂單明細，請下架保留歷史。
 
 ## JO 的首頁及商品
 

@@ -24,7 +24,7 @@ request.setCharacterEncoding("UTF-8");
 response.setHeader("Cache-Control","no-store");
 String nonce=UUID.randomUUID().toString().replace("-","");
 response.setHeader("Content-Security-Policy","default-src 'none'; style-src 'unsafe-inline'; script-src 'nonce-"+nonce+"'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'");
-if(!productAdmin(session.getAttribute("isAdmin"))){response.sendError(403);return;}
+if(!productAdmin(session.getAttribute("member_id"),session.getAttribute("role"))){response.sendError(403);return;}
 String token=(String)session.getAttribute("adminAToken");
 String msg="";
 boolean login=false,err=false;

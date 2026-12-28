@@ -12,10 +12,10 @@ if(request.getParameter("id")!=null){
  catch(NumberFormatException ex){response.sendError(400);return;}
 }
 boolean detail=selected>0;
-String sql="SELECT product_group,product_name,capacity,price,stock,product_id,category,scent,concentration,image,description FROM shopping.products p WHERE is_active=1 ";
+String sql="SELECT product_group,product_name,capacity,price,stock,product_id,category,scent,concentration,image,description FROM products p WHERE is_active=1 ";
 List<String> params=new ArrayList<>();
 if(detail){
- sql+="AND EXISTS (SELECT 1 FROM shopping.products d WHERE d.product_id=? AND d.is_active=1 AND (p.product_id=d.product_id OR (d.product_group<>'' AND p.product_group=d.product_group))) ";
+ sql+="AND EXISTS (SELECT 1 FROM products d WHERE d.product_id=? AND d.is_active=1 AND (p.product_id=d.product_id OR (d.product_group<>'' AND p.product_group=d.product_group))) ";
  params.add(String.valueOf(selected));
 }else{
  if(!q.isEmpty()){
@@ -77,7 +77,7 @@ input,select,button{padding:8px;width:100%;background:#fffcf8;color:#342e26;bord
 <div class="actions"><a href="index.html">首頁</a><a href="products.jsp">全部商品</a>
 <a href="products.jsp?category=Fragrance">Fragrance</a><a href="products.jsp?category=Candles">Candles</a>
 <a href="products.jsp?category=Home%20Fragrance">Home Fragrance</a><a href="products.jsp?category=Experience">Experience</a>
-<a href="cart.html">購物車</a></div>
+<a href="cart.html">購物車</a><a href="member.jsp">會員中心</a></div>
 <div class="top"><h2><%=detail?"Product":category==null||category.isEmpty()?"Collections":esc(category)%></h2>
 <form action="products.jsp" method="get"><input name="q" value="<%=esc(q)%>" placeholder="搜尋全站商品，按 Enter" maxlength="100" aria-label="全站商品搜尋"></form></div>
 <main class="container <%=detail?"single":""%>"><aside class="sidebar" <%=detail?"hidden":""%>>
