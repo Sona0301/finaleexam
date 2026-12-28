@@ -94,8 +94,8 @@ nav a:hover
 .search{
     display: flex;
     position: absolute;
-    left: 1260px;
-
+    left: auto;
+    right: 30px;
 }
 
 /* 試學廣告*/
