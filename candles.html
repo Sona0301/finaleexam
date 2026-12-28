@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Candles - CHAPHANG</title>
+  <link rel="stylesheet" href="candle.css">
+</head>
+<body>
+
+  <header>
+    <h1><a href="index.html">CHAPHANG</a></h1>
+    <div class="nav-bar">
+      <nav>
+        <a href="#">Experience</a>
+        <a href="#">Fragrance</a>
+        <a href="candles.html" class="active">Candles</a>
+        <a href="home-fragrance.html">Home Fragrance</a>
+      </nav>
+      <div class="icons">
+        <a href="#">👤</a>
+        <a href="#">🛒</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="banner">
+    <h2>Candles</h2>
+    <p><a href="index.html">Home</a> / candles</p>
+  </div>
+
+  <main class="container">
+
+
+    <aside class="sidebar">
+      <h3>Filter</h3>
+
+      <div class="filter-box">
+        <h4>Aroma Styles</h4>
+        <label><input type="radio" name="style" value="all" checked> All Styles</label>
+        <label><input type="radio" name="style" value="Soft & Romantic"> Soft & Romantic</label>
+        <label><input type="radio" name="style" value="Fresh & Casual"> Fresh & Casual</label>
+        <label><input type="radio" name="style" value="Grounded & Intellectual"> Grounded & Intellectual</label>
+        <label><input type="radio" name="style" value="Elegance"> Elegance</label>
+      </div>
+
+      <div class="filter-box">
+        <h4>Price</h4>
+        <label><input type="radio" name="price" value="low-high"> Low - High</label>
+        <label><input type="radio" name="price" value="high-low"> High - Low</label>
+        <label><input type="radio" name="price" value="custom"> Custom</label>
+        <div class="min-max">
+          <input type="number" id="minPrice" placeholder="min">
+          <input type="number" id="maxPrice" placeholder="max">
+        </div>
+        <button class="apply-btn" onclick="applyFilters()">Apply</button>
+        <button onclick="resetFilters()" style="width: 100%; padding: 8px; margin-top: 8px; background: none; border: 1px solid #DFD8CE; cursor: pointer;">Reset</button>
+      </div>
+    </aside>
+
+
+    <section class="products">
+
+
+      <div class="rec-section" id="recSection">
+        <div class="rec-header">
+          <div class="rec-title">
+            <h3>Recommended Candles</h3>
+            <button class="arrow-btn" onclick="moveSlide(-1)">&lt;</button>
+            <button class="arrow-btn" onclick="moveSlide(1)">&gt;</button>
+          </div>
+          <div class="dots">
+            <span class="dot active" onclick="goToSlide(0)"></span>
+            <span class="dot" onclick="goToSlide(1)"></span>
+            <span class="dot" onclick="goToSlide(2)"></span>
+          </div>
+        </div>
+
+        <div class="rec-track" id="recTrack">
+          <div class="slide">
+            <a href="velvet-rose.html" class="slide-img-link">
+              <img src="c1.jpg" alt="Velvet Rose & Lychee">
+              <span class="view-label">View Details</span>
+            </a>
+            <div class="slide-info">
+              <h4><a href="velvet-rose.html" class="product-link">Velvet Rose & Lychee — Staff Pick</a></h4>
+              <p class="desc">Soft & Romantic · Warm rose, sweet lychee, and soft musk</p>
+              <p class="slide-price">NT$ 650.00</p>
+              <button onclick="addToCart('Velvet Rose & Lychee', 650)">+ Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="slide">
+            <a href="fresh-linen.html" class="slide-img-link">
+              <img src="c2.jpg" alt="Fresh Linen & White Tea">
+              <span class="view-label">View Details</span>
+            </a>
+            <div class="slide-info">
+              <h4><a href="fresh-linen.html" class="product-link">Fresh Linen & White Tea</a></h4>
+              <p class="desc">Fresh & Casual · Crisp cotton, white tea, and light neroli</p>
+              <p class="slide-price">NT$ 600.00</p>
+              <button onclick="addToCart('Fresh Linen & White Tea', 600)">+ Add to Cart</button>
+            </div>
+          </div>
+
+          <div class="slide">
+            <a href="sandalwood-vetiver.html" class="slide-img-link">
+              <img src="c3.jpg" alt="Sandalwood & Vetiver">
+              <span class="view-label">View Details</span>
+            </a>
+            <div class="slide-info">
+              <h4><a href="sandalwood-vetiver.html" class="product-link">Sandalwood & Vetiver</a></h4>
+              <p class="desc">Grounded & Intellectual · Earthy sandalwood, dry vetiver, and cedar bark</p>
+              <p class="slide-price">NT$ 680.00</p>
+              <button onclick="addToCart('Sandalwood & Vetiver', 680)">+ Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search" oninput="applyFilters()">
+      </div>
+
+      <div class="grid" id="productGrid">
+
+        <div class="card" data-style="Fresh & Casual" data-price="520">
+          <a href="morning-citrus.html" class="card-img-link">
+            <img src="c1.jpg" alt="Morning Citrus & Hinoki">
+            <span class="view-label">View Details</span>
+          </a>
+          <div class="card-info">
+            <div>
+              <h4><a href="morning-citrus.html" class="product-link">Morning Citrus & Hinoki</a></h4>
+              <p style="font-size: 12px; color: #888;">Fresh & Casual · Yuzu, bergamot, hinoki</p>
+              <p>NT$ 520.00</p>
+            </div>
+            <button onclick="addToCart('Morning Citrus & Hinoki', 520)">+🛒</button>
+          </div>
+        </div>
+
+        <div class="card" data-style="Fresh & Casual" data-price="600">
+          <a href="fresh-linen.html" class="card-img-link">
+            <img src="c2.jpg" alt="Fresh Linen & White Tea">
+            <span class="view-label">View Details</span>
+          </a>
+          <div class="card-info">
+            <div>
+              <h4><a href="fresh-linen.html" class="product-link">Fresh Linen & White Tea</a></h4>
+              <p style="font-size: 12px; color: #888;">Fresh & Casual · Cotton, white tea, neroli</p>
+              <p>NT$ 600.00</p>
+            </div>
+            <button onclick="addToCart('Fresh Linen & White Tea', 600)">+🛒</button>
+          </div>
+        </div>
+
+
+        <div class="card" data-style="Soft & Romantic" data-price="650">
+          <a href="velvet-rose.html" class="card-img-link">
+            <img src="c1.jpg" alt="Velvet Rose & Lychee">
+            <span class="view-label">View Details</span>
+          </a>
+          <div class="card-info">
+            <div>
+              <h4><a href="velvet-rose.html" class="product-link">Velvet Rose & Lychee</a></h4>
+              <p style="font-size: 12px; color: #888;">Soft & Romantic · Rose, lychee, soft musk</p>
+              <p>NT$ 650.00</p>
+            </div>
+            <button onclick="addToCart('Velvet Rose & Lychee', 650)">+🛒</button>
+          </div>
+        </div>
+
+        <div class="card" data-style="Soft & Romantic" data-price="750">
+          <a href="peony-vanilla.html" class="card-img-link">
+            <img src="c2.jpg" alt="Peony & Warm Vanilla">
+            <span class="view-label">View Details</span>
+          </a>
+          <div class="card-info">
+            <div>
+              <h4><a href="peony-vanilla.html" class="product-link">Peony & Warm Vanilla</a></h4>
+              <p style="font-size: 12px; color: #888;">Soft & Romantic · Peony, fig, warm vanilla</p>
+              <p>NT$ 750.00</p>
+            </div>
+            <button onclick="addToCart('Peony & Warm Vanilla', 750)">+🛒</button>
+          </div>
+        </div>
+
+
+        <div class="card" data-style="Grounded & Intellectual" data-price="680">
+          <a href="sandalwood-vetiver.html" class="card-img-link">
+            <img src="c3.jpg" alt="Sandalwood & Vetiver">
+            <span class="view-label">View Details</span>
+          </a>
+          <div class="card-info">
+            <div>
+              <h4><a href="sandalwood-vetiver.html" class="product-link">Sandalwood & Vetiver</a></h4>
+              <p style="font-size: 12px; color: #888;">Grounded & Intellectual · Sandalwood, vetiver, cedar</p>
+              <p>NT$ 680.00</p>
+            </div>
+            <button onclick="addToCart('Sandalwood & Vetiver', 680)">+🛒</button>
+          </div>
+        </div>
+
+
+        <div class="card" data-style="Elegance" data-price="850">
+          <a href="oolong-amber.html" class="card-img-link">
+            <img src="c1.jpg" alt="Oolong & Amber">
+            <span class="view-label">View Details</span>
+          </a>
+          <div class="card-info">
+            <div>
+              <h4><a href="oolong-amber.html" class="product-link">Oolong & Amber</a></h4>
+              <p style="font-size: 12px; color: #888;">Elegance · Roasted oolong, warm amber, iris</p>
+              <p>NT$ 850.00</p>
+            </div>
+            <button onclick="addToCart('Oolong & Amber', 850)">+🛒</button>
+          </div>
+        </div>
+      </div>
+
+      <p id="noResults" style="display: none; margin-top: 20px;">No products found.</p>
+
+    </section>
+
+  </main>
+
+    <footer id="footer">
+        <h1>Contact us</h1>
+        <h4>顧客服務</h4>
+        <h4 class="line">__________________</h4>
+        <div class="f1">
+            <a href="process.html" class="f2"><h5>訂單查詢</h5></a>
+            <a href="shipping.html" class="f2"><h5>退換貨與商品條款</h5></a>
+            <a href="im.html" class="f2"><h5>前端心得</h5></a>
+            <a href="email.html" class="f2"><h5>聯絡方式</h5></a>
+        </div>
+
+        <h2>PAYMENT</h2>
+        <h4 class="line2">__________________</h4>
+        <div class="f3">
+           <img src="image/linepay-logo-tw.png" class="logo">
+           <img src="image/visa.jpg" class="logo1">
+            <img src="image/visa2.jpg" class="logo2">
+        </div>
+
+        <h2 class="follow">FOLLOW US</h2>
+        <h4 class="line3">__________________</h4>
+        <div class="f4">
+            <a href="https://www.instagram.com/cha_phang?fqnt=NXJnZHo5OTVpMnVo&utm_source=qr"><img src="image/ig.png" class="ig"></a>
+            <a href="https://www.facebook.com/share/1AU2W6LvJ8/?mibextid=wwXIfr"><img src="image/fb.png" class="fb"></a>
+        </div>
+
+        <h3 class="contact">CONTACT US</h3>
+        <h4 class="line4">__________________</h4>
+        <div class="f5">
+            <p>聯繫我們：chaphang@gmail.com</p>
+            <p>電話號碼：abcdefghijkl</p>
+        </div>
+
+    </footer>
+
+  <script>
+
+    var current = 0;
+
+    function moveSlide(step) {
+      goToSlide(current + step);
+    }
+
+    function goToSlide(n) {
+      var slides = document.querySelectorAll(".slide");
+      var dots = document.querySelectorAll(".dot");
+      current = n;
+
+
+      if (current >= slides.length) {
+        current = 0;
+      }
+      if (current < 0) {
+        current = slides.length - 1;
+      }
+
+
+      document.getElementById("recTrack").scrollLeft = current * (slides[0].offsetWidth + 20);
+
+
+      for (var i = 0; i < dots.length; i++) {
+        dots[i].className = "dot";
+      }
+      dots[current].className = "dot active";
+    }
+
+
+    var allCards = document.querySelectorAll(".card");
+
+
+    function applyFilters() {
+      var style = document.querySelector("input[name='style']:checked").value;
+      var min = document.getElementById("minPrice").value;
+      var max = document.getElementById("maxPrice").value;
+      var search = document.getElementById("searchInput").value.toLowerCase().trim();
+
+
+      var slider = document.getElementById("recSection");
+      if (style == "all" && min == "" && max == "" && search == "") {
+        slider.style.display = "";
+      } else {
+        slider.style.display = "none";
+      }
+
+
+      var cards = [];
+      for (var i = 0; i < allCards.length; i++) {
+        cards.push(allCards[i]);
+      }
+
+
+      if (document.querySelector("input[value='low-high']").checked) {
+        cards.sort(function(a, b) {
+          return a.getAttribute("data-price") - b.getAttribute("data-price");
+        });
+      }
+      if (document.querySelector("input[value='high-low']").checked) {
+        cards.sort(function(a, b) {
+          return b.getAttribute("data-price") - a.getAttribute("data-price");
+        });
+      }
+
+
+      var count = 0;
+      for (var i = 0; i < cards.length; i++) {
+        var cardStyle = cards[i].getAttribute("data-style");
+        var cardPrice = Number(cards[i].getAttribute("data-price"));
+        var cardName = cards[i].querySelector("h4").textContent.toLowerCase();
+        var show = true;
+
+        if (style != "all" && cardStyle != style) {
+          show = false;
+        }
+        if (!cardName.includes(search)) {
+          show = false;
+        }
+        if (min != "" && cardPrice < min) {
+          show = false;
+        }
+        if (max != "" && cardPrice > max) {
+          show = false;
+        }
+
+        if (show) {
+          cards[i].style.display = "";
+          count++;
+        } else {
+          cards[i].style.display = "none";
+        }
+
+
+        document.getElementById("productGrid").appendChild(cards[i]);
+      }
+
+      if (count == 0) {
+        document.getElementById("noResults").style.display = "block";
+      } else {
+        document.getElementById("noResults").style.display = "none";
+      }
+    }
+
+
+    function resetFilters() {
+      document.querySelector("input[value='all']").checked = true;
+
+      var priceButtons = document.getElementsByName("price");
+      for (var i = 0; i < priceButtons.length; i++) {
+        priceButtons[i].checked = false;
+      }
+
+      document.getElementById("minPrice").value = "";
+      document.getElementById("maxPrice").value = "";
+      document.getElementById("searchInput").value = "";
+      applyFilters();
+    }
+
+
+    function addToCart(name, price) {
+      alert(name + " (NT$ " + price + ") has been added to your cart!");
+    }
+  </script>
+
+</body>
+</html>
