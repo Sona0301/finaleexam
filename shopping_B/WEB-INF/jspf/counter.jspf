@@ -1,0 +1,64 @@
+<%@ page pageEncoding="UTF-8" %>
+
+<%
+    long visitorCount = 0;
+    boolean counterOK = false;
+
+    synchronized (application) {
+
+        try (Connection conn = openDB()) {
+
+            if (session.getAttribute("visitCounted") == null) {
+
+                String updateSql =
+                    "UPDATE counter SET views = views + 1 "
+                    + "WHERE id = ?";
+
+                try (PreparedStatement ps =
+                        conn.prepareStatement(updateSql)) {
+
+                    ps.setInt(1, 1);
+
+                    if (ps.executeUpdate() != 1) {
+                        throw new SQLException(
+                            "計數器資料不存在"
+                        );
+                    }
+                }
+
+                session.setAttribute("visitCounted", true);
+            }
+
+            String selectSql =
+                "SELECT views FROM counter WHERE id = ?";
+
+            try (PreparedStatement ps =
+                    conn.prepareStatement(selectSql)) {
+
+                ps.setInt(1, 1);
+
+                try (ResultSet rs = ps.executeQuery()) {
+
+                    if (rs.next()) {
+                        visitorCount = rs.getLong("views");
+                        counterOK = true;
+                    }
+                }
+            }
+
+        } catch (Exception e) {
+
+            application.log("訪客計數器錯誤", e);
+        }
+    }
+%>
+
+<% if (counterOK) { %>
+
+    <p>網站累計訪客人次：<%= visitorCount %></p>
+
+<% } else { %>
+
+    <p>訪客計數器暫時無法使用</p>
+
+<% } %>
