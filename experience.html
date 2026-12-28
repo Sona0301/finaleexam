@@ -385,7 +385,7 @@
           <div class="purchase-area">
             <div class="product-price">
               <p>Price/</p>
-              <p class="exp">$ 1,280</p>
+              <p class="exp">NTD 1,280</p>
             </div>
             <div class="cart-actions">
               <div class="quantity">
@@ -457,44 +457,44 @@
     <script>
      
     let quantity = 1;
-
-    function changeQuantity(number) {
+        function changeQuantity(number){
         quantity += number;
 
-        if (quantity < 1) {
+         if(quantity < 1){
+             quantity = 1;
+         }
+
+        document.getElementById("quantity").textContent = quantity;
+        }
+        function addToCart(){
+            const selected = document.querySelector('input[name="size"]:checked');
+
+            const name = "PERSONAL AOMA KIT";
+            const size = "";
+            const price = 1280;
+            let cart = JSON.parse(localStorage.getItem("chapang_cart")) || [];
+
+            const existingItem = cart.find(
+                 item => item.name === name && item.size === size
+            );
+            if (existingItem) {
+                 existingItem.qty += quantity;
+            }
+            else{ 
+               cart.push({
+                  name: name,
+                  size: size,
+                  price: price,
+                  qty: quantity
+               });
+            }
+            
+            localStorage.setItem("chapang_cart", JSON.stringify(cart));
+            alert("Added to Cart!");
+
             quantity = 1;
+            document.getElementById("quantity").textContent = quantity;
         }
-
-        document.getElementById("quantity").textContent = quantity;
-    }
-
-    function addToCart() {
-        const name = "Personal Aroma Kit";
-        const price = 1280;
-
-        let cart = JSON.parse(localStorage.getItem("chapang_cart")) || [];
-
-        const existingItem = cart.find(item => item.name === name);
-
-        if (existingItem) {
-            existingItem.qty += quantity;
-            existingItem.selected = true;
-        } else {
-            cart.push({
-                name: name,
-                price: price,
-                qty: quantity,
-                selected: true
-            });
-        }
-
-        localStorage.setItem("chapang_cart", JSON.stringify(cart));
-
-        alert("Added to Cart!");
-
-        quantity = 1;
-        document.getElementById("quantity").textContent = quantity;
-    }
 
     </script>
 

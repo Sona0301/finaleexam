@@ -170,6 +170,7 @@
       font-weight: 600;
       min-width: 16px;
       text-align: center;
+      color: #372C24;
     }
 
     .checkout-bar {
@@ -303,54 +304,7 @@
         <span class="cart-count-label" id="selected-count-label">Selected: 0 items</span>
       </div>
 
-      <div class="cart-list">
-        <article class="cart-product" data-name="Candle" data-price="100">
-          <input type="checkbox" class="item-check" checked onchange="syncCart()" aria-label="Select Candle for checkout">
-          <img src="cart1.jpeg" alt="Candle" class="product-thumb">
-          <div class="product-details">
-            <div class="item-name">Candle</div>
-            <div class="product-desc">Aromatherapy wax</div>
-            <span class="product-tag">Ready to CO</span>
-            <div class="item-price">100 NTD</div>
-          </div>
-          <div class="qty-pill">
-            <button type="button" class="qty-btn" onclick="changeQty(this, -1)" aria-label="Decrease quantity">-</button>
-            <span class="qty-count">1</span>
-            <button type="button" class="qty-btn" onclick="changeQty(this, 1)" aria-label="Increase quantity">+</button>
-          </div>
-        </article>
-
-        <article class="cart-product" data-name="Personal Aroma Kit" data-price="1280">
-          <input type="checkbox" class="item-check" checked onchange="syncCart()" aria-label="Select Perfume for checkout">
-          <img src="cart2.jpeg" alt="Perfume" class="product-thumb">
-          <div class="product-details">
-            <div class="product-name">Personal Aroma Kit</div>
-            <div class="product-desc">7× Botanical Fragrance Oils (5ml each) + porous diffuser stone</div>
-            <span class="product-tag">Ready to CO</span>
-            <div class="item-price">1280 NTD</div>
-          </div>
-          <div class="qty-pill">
-            <button type="button" class="qty-btn" onclick="changeQty(this, -1)" aria-label="Decrease quantity">-</button>
-            <span class="qty-count">1</span>
-            <button type="button" class="qty-btn" onclick="changeQty(this, 1)" aria-label="Increase quantity">+</button>
-          </div>
-        </article>
-
-        <article class="cart-product" data-name="Stone" data-price="100">
-          <input type="checkbox" class="item-check" checked onchange="syncCart()" aria-label="Select Stone for checkout">
-          <img src="cart3 parfume.jpeg" alt="Parfume" class="product-thumb">
-          <div class="product-details">
-            <div class="product-name">parfume</div>
-            <div class="product-desc">50 ml eau de parfum</div>
-            <span class="product-tag">Ready to CO</span>
-            <div class="item-price">100 NTD</div>
-          </div>
-          <div class="qty-pill">
-            <button type="button" class="qty-btn" onclick="changeQty(this, -1)" aria-label="Decrease quantity">-</button>
-            <span class="qty-count">1</span>
-            <button type="button" class="qty-btn" onclick="changeQty(this, 1)" aria-label="Increase quantity">+</button>
-          </div>
-        </article>
+      <div class="cart-list" id="cart-list">
       </div>
     </section>
   </div>
@@ -366,100 +320,134 @@
         <button type="button" class="btn-clear" onclick="clearCart()">Clear cart</button>
         <div class="total-box">
           <span class="total-label">Selected Total</span>
-          <span class="total-amount" id="selected-total">300 NTD</span>
+          <span class="total-amount" id="selected-total">0 NTD</span>
         </div>
-        <button type="button" class="btn-next" id="btn-checkout" onclick="goNext()">Checkout (3)</button>
+        <button type="button" class="btn-next" id="btn-checkout" onclick="goNext()">Checkout (0)</button>
       </div>
     </div>
   </div>
 
   <script>
-    function changeQty(button, delta) {
-      const item = button.closest(".cart-product");
-      const countEl = item.querySelector(".qty-count");
-      const nextQty = Math.max(0, Number(countEl.textContent) + delta);
-      countEl.textContent = nextQty;
-      syncCart();
-    }
-
-    function toggleSelectAll(master) {
-      document.querySelectorAll(".item-check").forEach((cb) => {
-        cb.checked = master.checked;
-      });
-      syncCart();
-    }
-
-    function clearCart() {
-      document.querySelectorAll(".cart-product").forEach((item) => {
-        item.querySelector(".qty-count").textContent = "0";
-        item.querySelector(".item-check").checked = false;
-      });
-      syncCart();
-    }
-
-    function syncCart() {
-      const products = Array.from(document.querySelectorAll(".cart-product"));
-      let selectedQty = 0;
-      let selectedTotal = 0;
-      let checkedCount = 0;
-
-      const fullCart = products.map((item) => {
-        const name = item.dataset.name;
-        const unitPrice = Number(item.dataset.price) || 0;
-        const qty = Number(item.querySelector(".qty-count").textContent) || 0;
-        const checked = item.querySelector(".item-check").checked;
-
-        item.querySelector(".item-price").textContent = `${qty * unitPrice} NTD`;
-
-        if (checked) {
-          checkedCount += 1;
-          selectedQty += qty;
-          selectedTotal += qty * unitPrice;
-        }
-
-        return { name, price: unitPrice, qty, selected: checked };
-      });
-
-      const selectAll = document.getElementById("select-all");
-      selectAll.checked = products.length > 0 && checkedCount === products.length;
-
-      document.getElementById("selected-count-label").textContent = `Selected: ${selectedQty} items`;
-      document.getElementById("selected-total").textContent = `${selectedTotal} NTD`;
-
-      const btnCheckout = document.getElementById("btn-checkout");
-      btnCheckout.textContent = `Checkout (${selectedQty})`;
-      btnCheckout.disabled = selectedQty === 0;
-
-      const selectedOnly = fullCart.filter((i) => i.selected && i.qty > 0);
-      localStorage.setItem("chapang_cart", JSON.stringify(selectedOnly));
-    }
-
+    let cart = [];
+    
     function loadCart() {
-      const saved = JSON.parse(localStorage.getItem("chapang_cart"));
-      if (!Array.isArray(saved) || saved.length === 0) {
-        syncCart();
-        return;
-      }
+      cart = JSON.parse(localStorage.getItem("chapang_cart")) || [];
+      renderCart();
+    }
 
-      document.querySelectorAll(".cart-product").forEach((item) => {
-        const match = saved.find((s) => s.name === item.dataset.name);
-        if (match) {
-          item.querySelector(".qty-count").textContent = Math.max(0, Number(match.qty) || 0);
-          item.querySelector(".item-check").checked = Boolean(match.selected ?? true);
-        } else {
-          item.querySelector(".item-check").checked = false;
-        }
+    function saveCart() {
+      localStorage.setItem("chapang_cart", JSON.stringify(cart));
+    }
+
+    function renderCart() {
+      const list = document.getElementById("cart-list");
+      list.innerHTML = "";
+
+      cart.forEach((item, index) => {
+        const product = document.createElement("article");
+        product.className = "cart-product";
+
+        const name = item.name || "Product";
+        const price = Number(item.price) || 0;
+        const qty = Number(item.qty) || 1;
+        const size = item.size ? ` - ${item.size}` : "";
+
+        product.innerHTML = `
+          <input type="checkbox" class="item-check"
+            ${item.selected !== false ? "checked" : ""}
+            onchange="toggleItem(${index}, this.checked)">
+
+          <img src="${item.image || "cart1.jpeg"}"
+            alt="${name}" class="product-thumb">
+
+          <div class="product-details">
+            <div class="item-name">${name}${size}</div>
+            <div class="item-price">${price * qty} NTD</div>
+          </div>
+
+          <div class="qty-pill">
+            <button type="button" class="qty-btn"
+              onclick="changeQty(${index}, -1)">-</button>
+            <span class="qty-count">${qty}</span>
+            <button type="button" class="qty-btn"
+              onclick="changeQty(${index}, 1)">+</button>
+          </div>
+        `;
+
+        list.appendChild(product);
       });
 
-      syncCart();
+      updateSummary();
+}
+
+  function changeQty(index, delta) {
+    cart[index].qty = Math.max(0, Number(cart[index].qty) + delta);
+    saveCart();
+    renderCart();
+  }
+
+  function toggleItem(index, checked) {
+    cart[index].selected = checked;
+    saveCart();
+    updateSummary();
+  }
+
+  function toggleSelectAll(master) {
+    cart.forEach(item => {
+      item.selected = master.checked;
+    });
+
+    saveCart();
+    renderCart();
+  }
+
+  function clearCart() {
+    cart = [];
+    saveCart();
+    renderCart();
+  }
+
+  function updateSummary() {
+    let selectedQty = 0;
+    let selectedTotal = 0;
+
+    cart.forEach(item => {
+      if (item.selected !== false) {
+        selectedQty += Number(item.qty) || 0;
+        selectedTotal += (Number(item.price) || 0) * (Number(item.qty) || 0);
+      }
+    });
+
+    document.getElementById("selected-count-label").textContent =
+      `Selected: ${selectedQty} items`;
+
+    document.getElementById("selected-total").textContent =
+      `${selectedTotal} NTD`;
+
+    const selectAll = document.getElementById("select-all");
+    selectAll.checked =
+      cart.length > 0 && cart.every(item => item.selected !== false);
+
+    const button = document.getElementById("btn-checkout");
+    button.textContent = `Checkout (${selectedQty})`;
+    button.disabled = selectedQty === 0;
+  }
+
+  function goNext() {
+    const selectedItems = cart.filter(
+      item => item.selected !== false && Number(item.qty) > 0
+    );
+
+    if (selectedItems.length === 0) {
+      alert("Please select an item first!");
+      return;
     }
 
-    function goNext() {
-      syncCart();
-      window.location.href = "checkout.html";
-    }
+    localStorage.setItem("chapang_checkout", JSON.stringify(selectedItems));
+    window.location.href = "checkout.html";
+  }
 
-    loadCart();
+  loadCart();
   </script>
 </body>
 </html>

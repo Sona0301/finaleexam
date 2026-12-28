@@ -361,17 +361,27 @@
               alert("Please choose your size!");
               return;
             }       
-            const name = "SLOW MOMENT";
+            const name = "MORNING DEW";
             const size = selected.value;
             const price = Number(selected.dataset.price);
-            let cart = JSON.parse(localStorage.getItem("cart")) || [];
-            cart.push({
-              name: name,
-              size: size,
-              price: price,
-              qty: quantity
-            });
-            localStorage.setItem("cart", JSON.stringify(cart));
+            let cart = JSON.parse(localStorage.getItem("chapang_cart")) || [];
+
+            const existingItem = cart.find(
+                 item => item.name === name && item.size === size
+            );
+            if (existingItem) {
+                 existingItem.qty += quantity;
+            }
+            else{ 
+               cart.push({
+                  name: name,
+                  size: size,
+                  price: price,
+                  qty: quantity
+               });
+            }
+            
+            localStorage.setItem("chapang_cart", JSON.stringify(cart));
             alert("Added to Cart!");
 
             quantity = 1;
