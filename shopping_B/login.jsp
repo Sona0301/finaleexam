@@ -38,8 +38,8 @@
         } else {
 
             String sql = "SELECT member_id, username, "
-                       + "password_hash FROM members "
-                       + "WHERE username = ?";
+           + "password_hash, role FROM members "
+           + "WHERE username = ?";
 
             try (Connection conn = openDB();
                  PreparedStatement ps =
@@ -66,6 +66,11 @@
                             "username",
                             rs.getString("username")
                         );
+						
+						session.setAttribute(
+							"role",
+							rs.getString("role")
+						);
 
                         response.sendRedirect("member.jsp");
                         return;

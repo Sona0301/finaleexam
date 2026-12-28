@@ -1,0 +1,6 @@
+USE shopping;
+
+ALTER TABLE members
+ADD COLUMN full_name VARCHAR(100),
+ADD COLUMN phone VARCHAR(30),
+ADD COLUMN address VARCHAR(255);
