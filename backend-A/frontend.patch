@@ -1,0 +1,107 @@
+--- a/index.html
++++ b/index.html
+@@ -20,12 +20,12 @@
+             <nav class="main-nav">
+                 <div>
+-                    <a href="experience.html" title="Experience" alt="Experience">Experience</a>
+-                    <a href="fragranceHome.html" title="Fragrance" alt="Fragrance">Fragrance</a>
+-                    <a href="candle.html" title="Candles" alt="Candles">Candles</a>
+-                    <a href="home-fragrance.html" title="Home Fragrance" alt="Home Fragrance">Home Fragrance</a>
++                    <a href="products.jsp?category=Experience" title="Experience" alt="Experience">Experience</a>
++                    <a href="products.jsp?category=Fragrance" title="Fragrance" alt="Fragrance">Fragrance</a>
++                    <a href="products.jsp?category=Candles" title="Candles" alt="Candles">Candles</a>
++                    <a href="products.jsp?category=Home%20Fragrance" title="Home Fragrance" alt="Home Fragrance">Home Fragrance</a>
+                 </div>
+ 
+-                <form class="search" action="search.html" method="get" role="search">
+-                <input type="search" placeholder="搜尋商品" aria-label="搜尋商品">
++                <form class="search" action="products.jsp" method="get" role="search">
++                <input type="search" name="q" placeholder="搜尋商品" aria-label="搜尋商品">
+                     <button type="submit" aria-label="search">
+                         <span class="s-glass" aria-hidden="true">搜尋</span>
+@@ -53,9 +53,9 @@
+             <div class="d1">
+                 <video autoplay muted poster="image/3.png" preload="auto">
+-                    <source src="1(1).mp4" type="video/mp4">
++                    <source src="1 (1).mp4" type="video/mp4">
+                 </video>
+-                <a href="fragrance.html"><img src="image/4.png" alt="茶芳香氛系列" data-series="香水系列"></a>
+-                <a href="diy.html"><img src="image/5.png" alt="茶芳香氛系列" data-series="擴香石系列"></a>
+-                <a href="candles.html"><img src="image/3.png" alt="茶芳香氛系列" data-series="香氛蠟燭"></a>
++                <a href="products.jsp?category=Fragrance"><img src="image/4.png" alt="茶芳香氛系列" data-series="香水系列"></a>
++                <a href="products.jsp?category=Experience"><img src="image/5.png" alt="茶芳香氛系列" data-series="擴香石系列"></a>
++                <a href="products.jsp?category=Candles"><img src="image/3.png" alt="茶芳香氛系列" data-series="香氛蠟燭"></a>
+             </div>
+ 
+@@ -87,5 +87,5 @@
+     <section class="s1" id="collection">
+         <h2>CHAPHANG 源於茶，凝於香</h2>
+-        <a href="diy.html" class="product">
++        <a href="products.jsp?category=Experience" class="product">
+             <div class="imgb">
+                 <img src="image/p7.png" alt="香氛體驗" class="s1img">
+@@ -94,5 +94,5 @@
+         </a>
+ 
+-        <a href="fragrance.html" class="product">
++        <a href="products.jsp?category=Fragrance" class="product">
+             <div class="imgb">
+                 <img src="image/p8.png" alt="香水系列" class="s1img">
+@@ -101,5 +101,5 @@
+         </a>
+ 
+-        <a href="home-fragrance.html" class="product">
++        <a href="products.jsp?category=Home%20Fragrance" class="product">
+             <div class="imgb">
+                 <img src="image/p9.png" alt="居家香氛" class="s1img">
+@@ -108,5 +108,5 @@
+         </a>
+ 
+-        <a href="candles.html" class="product">
++        <a href="products.jsp?category=Candles" class="product">
+             <div class="imgb">
+                 <img src="image/p10.png" alt="香氛蠟燭" class="s1img">
+@@ -117,8 +117,8 @@
+     <section class="p3">
+         <img src="image/p3.jpg" class="p3img">
+-        <a href="fragrence.html"><img src="image/p11.png" class="fra"></a>
++        <a href="products.jsp?category=Fragrance"><img src="image/p11.png" class="fra"></a>
+         <p class="name">葉露相遇-清晨茶葉的清香</p>
+         <div class="border1">
+-            <a href="fragrence.html" class="d">香水選購</a>
++            <a href="products.jsp?category=Fragrance" class="d">香水選購</a>
+         </div>
+     </section>
+--- a/cart.html
++++ b/cart.html
+@@ -301,5 +301,5 @@
+     <section class="cart-card" aria-label="Cart">
+       <div class="cart-header">
+-        <h2 class="cart-title">Cart</h2>
++        <h2 class="cart-title">Cart</h2><a href="products.jsp">繼續選購</a>
+         <span class="cart-count-label" id="selected-count-label">Selected: 0 items</span>
+       </div>
+@@ -330,4 +330,5 @@
+   <script>
+     let cart = [];
++    function safe(v){const d=document.createElement('div');d.textContent=String(v);return d.innerHTML.replaceAll('"','&quot;');}
+     
+     function loadCart() {
+@@ -348,8 +349,8 @@
+         product.className = "cart-product";
+ 
+-        const name = item.name || "Product";
++        const name = safe(item.name || "Product");
+         const price = Number(item.price) || 0;
+         const qty = Number(item.qty) || 1;
+-        const size = item.size ? ` - ${item.size}` : "";
++        const size = item.size ? ` - ${safe(item.size)}` : "";
+ 
+         product.innerHTML = `
+@@ -358,5 +359,5 @@
+             onchange="toggleItem(${index}, this.checked)">
+ 
+-          <img src="${item.image || "cart1.jpeg"}"
++          <img src="${safe(/^[a-zA-Z0-9_ ./-]+[.](png|jpg|jpeg|webp|gif)$/.test(item.image||"")?item.image:"cart1.jpeg")}"
+             alt="${name}" class="product-thumb">
+ 
