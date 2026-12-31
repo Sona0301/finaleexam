@@ -591,3 +591,138 @@ footer h2{
 .f5 a:hover{
     color: #C9C0B2;
 }
+@media screen and (max-width: 768px){
+
+    header{
+        padding: 15px;
+    }
+
+    header h1{
+        font-size: 28px;
+    }
+
+    .header-right{
+        font-size: 15px;
+    }
+
+    nav{
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    nav div{
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    nav a{
+        font-size: 14px;
+        margin: 0;
+    }
+
+    .search{
+        position: relative;
+        left: auto;
+        z-index: 3;
+    }
+
+    .search-panel{
+        top: 100%;
+        padding: 10px;
+    }
+
+    .d1 > video,
+    .d1 > a{
+        min-width: 0;
+    }
+
+    .main > button{
+        font-size: 28px;
+    }
+
+    .play button,
+    .play button::after{
+        width: 35px;
+    }
+
+    .p2-t{
+        padding: 25px 15px;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .p2-t a{
+        font-size: 13px;
+    }
+
+    .slogan{
+        font-size: 22px;
+        letter-spacing: 3px;
+    }
+
+    .about{
+        font-size: 20px;
+    }
+
+    .s1{
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 50px 20px;
+        gap: 15px;
+    }
+
+    .s1 h2{
+        font-size: 20px;
+        letter-spacing: 2px;
+        text-align: center;
+    }
+
+    .s1img{
+        width: 100%;
+        height: 100%;
+    }
+
+    .p3{
+        text-align: center;
+        padding-bottom: 50px;
+    }
+
+    .p3img{
+        width: 100%;
+        height: auto;
+    }
+
+    .fra, .name, .d{
+        position: static;
+    }
+
+    .fra{
+        margin-top: 30px;
+    }
+
+    .name{
+        margin: 20px 0;
+    }
+
+    footer{
+        display: block;
+        padding: 30px;
+    }
+
+    footer *{
+        position: static;
+        padding-left: 0;
+    }
+
+    footer h1{
+        font-size: 32px;
+    }
+
+    footer h2, footer h3, footer h4{
+        margin-bottom: 15px;
+    }
+
+    .line, .line2, .line3, .line4{
+        display: none;
+    }
+}
