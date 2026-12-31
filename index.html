@@ -25,12 +25,9 @@
                     <a href="home-fragrance.html" title="Home Fragrance" alt="Home Fragrance">Home Fragrance</a>
                 </div>
 
-                <form class="search" action="search.html" method="get" role="search">
-                <input type="search" name="q" placeholder="搜尋商品" aria-label="搜尋商品" required>
-                    <button type="submit" aria-label="search">
-                        <span class="s-glass" aria-hidden="true">搜尋</span>
-                    </button>
-
+                <form class="search" onsubmit="return searchProduct()">
+                <input type="search"  id="keyword" placeholder="搜尋商品" required>
+                    <button type="submit">搜尋</button>
                     <section class="search-panel" aria-label="搜尋">
                         <p>Styles</p>
                         <button type="button" onclick="location.href='SlowMoment.html'">Soft & Romantic</button>
@@ -200,13 +197,10 @@
             move();
         }
 
-        const search = document.querySelector(".search");
-
-        search.addEventListener("submit", function(event){
-            event.preventDefault();
+        function searchProduct(){
     
-            const keyword = search.querySelector('[name="q"]')
-                                  .value.trim().toLowerCase();
+            const keyword = document.getElementById("keyword")
+                                    .value.trim().toLowerCase();
     
             if(keyword === "morning dew" || keyword === "清晨"){
                 location.href = "MorningDew.html";
@@ -220,7 +214,10 @@
             else{
                 alert("找不到符合的商品");
             }
-        });
+    
+            return false;
+        }
+        
     </script>
     
 </body>
