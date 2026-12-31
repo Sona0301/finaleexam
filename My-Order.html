@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My-Order</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column;
+    font: 15px/1.5 "Segoe UI", system-ui, sans-serif; color: #3b332d; background: #f7f4ef; }
+  main { width: 100%; max-width: 1000px; margin: 0 auto; padding: 20px; flex: 1; }
+  a { color: #6f4e37; }
+  .tabs { display: flex; overflow-x: auto; margin-top: 16px; }
+  .tabs button { flex: 1; padding: 12px; white-space: nowrap; font: inherit; color: inherit;
+    background: #ece6dd; border: 1px solid #e0d8cd; cursor: pointer; }
+  .tabs button.active { background: #fff; border-bottom-color: #fff; font-weight: 600; }
+  .panel { background: #fff; border: 1px solid #e0d8cd; padding: 16px; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  th, td { padding: 10px; border-bottom: 1px solid #eee7de; }
+  .empty { text-align: center; padding: 32px; color: #85786d; }
+  footer { padding: 16px; text-align: center; color: #fff; background: #6f4e37; }
+</style>
+</head>
+<body>
+<main>
+  <a href="login.html" id="logout">Log out</a>
+  <h1>My Account</h1>
+  <div class="tabs">
+    <button data-tab="profile">Profile</button>
+    <button data-tab="credit">Store Credit</button>
+    <button data-tab="coupons">Coupons</button>
+    <button data-tab="messages">Messages</button>
+    <button data-tab="cart" class="active">Cart</button>
+    <button data-tab="wishlist">Wishlist</button>
+  </div>
+  <div class="panel" id="panel"></div>
+</main>
+<footer>Thank you for shopping with us</footer>
+
+<script>
+let user = null;
+try { user = JSON.parse(localStorage.getItem("chapang_session")); } catch {}
+if (!user) location.href = "login.html";
+
+const panel = document.getElementById("panel");
+const emptyText = {
+  credit: "You have no store credit.",
+  coupons: "You have no coupons.",
+  messages: "You have no messages.",
+  wishlist: "Your wishlist is empty."
+};
+
+function show(tab) {
+  if (tab === "cart") {
+    panel.innerHTML = `<table>
+      <tr><th>Order No.</th><th>Order Date</th><th>Total</th><th>Status</th></tr>
+      <tr><td colspan="4" class="empty">Your cart is empty.</td></tr>
+    </table>`;
+  } else if (tab === "profile") {
+    panel.innerHTML = "<table></table>";
+    const rows = { "Full Name": user?.name, "Date of Birth": user?.birthDate,
+      "Phone": user?.phone, "Email": user?.email, "Address": user?.address };
+    for (const [label, value] of Object.entries(rows)) {
+      const tr = panel.firstChild.insertRow();
+      tr.insertCell().textContent = label;
+      tr.insertCell().textContent = value || "-";
+    }
+  } else {
+    panel.innerHTML = `<p class="empty">${emptyText[tab]}</p>`;
+  }
+}
+
+document.querySelectorAll(".tabs button").forEach((b) => {
+  b.onclick = () => {
+    document.querySelector(".tabs .active").classList.remove("active");
+    b.classList.add("active");
+    show(b.dataset.tab);
+  };
+});
+
+document.getElementById("logout").onclick = () => localStorage.removeItem("chapang_session");
+
+show("cart");
+</script>
+</body>
+</html>
