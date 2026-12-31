@@ -200,6 +200,27 @@
             move();
         }
 
+        const search = document.querySelector(".search");
+
+        search.addEventListener("submit", function(event){
+            event.preventDefault();
+    
+            const keyword = search.querySelector('[name="q"]')
+                                  .value.trim().toLowerCase();
+    
+            if(keyword === "morning dew" || keyword === "清晨"){
+                location.href = "MorningDew.html";
+            }
+            else if(keyword === "slow moment" || keyword === "慢時光"){
+                location.href = "SlowMoment.html";
+            }
+            else if(keyword === "quiet woods" || keyword === "森林"){
+                location.href = "QuietWoods.html";
+            }
+            else{
+                alert("找不到符合的商品");
+            }
+        });
     </script>
     
 </body>
