@@ -284,3 +284,9 @@ footer h2{
 .f5 a:hover{
     color: #C9C0B2;
 }
+
+@media screen and (max-width: 768px){
+    body{
+        display: block;
+    }
+}
