@@ -5,44 +5,151 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My-account</title>
 <link rel="stylesheet" href="member.css">
+<style>
+    input,
+    textarea {
+      box-sizing: border-box;
+      width: 80%;
+      border: 1px solid #ccc3b8;
+      border-radius: 12px;
+      padding: 0 12px;
+      font: inherit;
+    }
+
+    input {
+      height: 37px;
+    }
+
+    textarea {
+      height: 40px;
+      padding-top: 12px;
+      resize: none;
+    }
+    footer {
+  text-align: center;
+  padding: 24px;
+  margin-top: 32px;
+  border-top: 1px solid #ccc3b8;
+}
+
+.next-button {
+  background-color: #6f4e37;
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  padding: 16px 64px;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.next-button:hover {
+  background-color: #4e3425;
+}
+footer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 32px;
+  padding: 24px;
+  border-top: 1px solid #ccc3b8;
+}
+
+footer .footer-btn {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 16px;
+  font: inherit;
+  font-weight: bold;
+  text-align: center;
+  text-decoration: none;
+  color: #fff;
+  background: #6f4e37;
+  border: 0;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+footer .footer-btn:hover { background: #4e3425; }
+  </style>
+
+</style>
 </head>
 <body>
 <main>
-  <h1>Welcome for a member</h1>
-  <form id="registerForm" action="member.html" method="get">
+  <h1>Welcome For a Member Registration</h1>
+  <form id="registerForm">
     <div>
-      <label for ="memberName">Full Name</label>
-      <input type="text" id="memberName" name="name" required/>
+      <label for="memberName">Full Name</label>
+      <input type="text" id="memberName" required>
     </div>
+    <div>
+      <label for="memberBirthDate">Date of Birth</label>
+      <input type="date" id="memberBirthDate" required>
+    </div>
+    <div>
+      <label for="memberPhone">Phone Number</label>
+      <input type="tel" id="memberPhone" required>
+    </div>
+    <div>
+      <label for="memberEmail">Email</label>
+      <input type="email" id="memberEmail" required>
+    </div>
+    <div>
+      <label for="memberAddress">Address</label>
+      <textarea id="memberAddress" rows="4" required></textarea>
+    </div>
+    <div>
+      <label for="memberPassword">Password</label>
+      <input type="password" id="memberPassword" required>
+    </div>
+  </form>
 
-    <div>
-      <label for ="memberEmail">Email</label>
-      <input type="email" id="memberEmail" name="email" required/>
-    </div>
+  <p id="success" role="status" style="text-align:center; font-weight:600;"></p>
 
-    <div>
-      <label for ="memberPassword">Password</label>
-      <input type="password" id="memberPassword" minlength="6" required/>
-    </div>
-    <p>Already a member? <a href="login.html">Login</a></p>
-    <p>Not a member yet? <a href="register.html">Register</a></p>
+  <footer>
+    <a href="login.html" class="footer-btn">Login</a>
+    <button type="submit" form="registerForm" class="next-button">Register</button>
+  </footer>
 </main>
+
 <script>
-  const registerForm=document.getElementById("registerForm");
+const $ = (id) => document.getElementById(id);
 
-  registerForm.addEventListener("submit",function(event){
-    event.preventDefault();
+$("registerForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
 
-    const memberData= {
-      name:document.getElementById("memberName").value.trim(),
-      email:document.getElementById("memberEmail").value.trim(),
-      registeredAt:new Date().toISOString()
-    };
-  
-  localStorage.setItem("currentMember",JSON.stringify(memberData));
-  window.location.href="member.html";
-  
-  });
+  const email = $("memberEmail").value.trim().toLowerCase();
+  const users = JSON.parse(localStorage.getItem("chapang_users")) || {};
+
+  if (users[email]) {
+    $("success").textContent = "This email is already registered.";
+    return;
+  }
+
+  const text = email + $("memberPassword").value;
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  const pass = [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+
+  const memberData = {
+    name: $("memberName").value.trim(),
+    birthDate: $("memberBirthDate").value,
+    phone: $("memberPhone").value.trim(),
+    email,
+    address: $("memberAddress").value.trim(),
+    registeredAt: new Date().toISOString()
+  };
+
+  users[email] = { ...memberData, pass };
+  localStorage.setItem("chapang_users", JSON.stringify(users));
+  localStorage.setItem("currentMember", JSON.stringify(memberData));
+
+  $("success").innerHTML = '✅ Registration successful! <a href="login.html">Log in</a>';
+  $("registerForm").reset();
+});
 </script>
 </body>
 </html>
+  
