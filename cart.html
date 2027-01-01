@@ -32,6 +32,7 @@ td img{width:44px;height:44px;object-fit:cover;margin-right:4px}
 <main>
 <div class="box">
   <h2>My Shopping Cart</h2>
+  <div class="actions" id="tabs"></div>
   <div class="scroll"><table>
     <thead><tr><th>Order No.</th><th>Date</th><th>Items</th><th>Total</th><th>Order</th><th>Payment</th><th>Shipping</th><th>Status</th></tr></thead>
     <tbody id="orders"></tbody>
@@ -59,7 +60,49 @@ const cartKey = 'cart_' + user;
 let cart = read(cartKey).filter(i => PRODUCTS.some(p => p.name === i.name))
   .map(i => ({ ...i, img: PRODUCTS.find(p => p.name === i.name).img }));
 if (!cart.length) cart = PRODUCTS.map(p => ({ ...p, qty: 1 }));
+const OLD = {
+  'morning-dew.jpg': 'image/4.png',
+  'quiet-woods.jpg': 'image/c3.jpg',
+  'slow-moment.jpg': 'cart2.jpeg',
+  'fragrance.jpg': 'image/4.png',
+  'candle.jpg': 'image/c3.jpg',
+  'home-fragrance.jpg': 'cart2.jpeg'
+};
+  const STATES = {
+  pay:    ['To Pay', 'Confirmed', 'Unpaid', 'Preparing', [['Pay', 'ship'], ['Cancel', 'cancel']]],
+  ship:   ['Shipping', 'Confirmed', 'Paid', 'Shipped', [['Received', 'done']]],
+  done:   ['Completed', 'Completed', 'Paid', 'Arrived', [['Return', 'return']]],
+  return: ['Return', 'Return requested', 'Paid', 'Returning', []],
+  cancel: ['Cancelled', 'Cancelled', 'Unpaid', '-', []]
+};
+let tab = 'pay';
 
+function renderOrders() {
+  const list = read('orders_' + user).filter(o => (o.state || 'pay') === tab);
+  const [, order, payment, shipping, buttons] = STATES[tab];
+  const fix = s => (typeof OLD !== 'undefined' && OLD[s]) || s;
+  $('tabs').innerHTML = Object.entries(STATES).map(([k, v]) =>
+    `<button data-tab="${k}" style="opacity:${k === tab ? 1 : .5}">${v[0]}</button>`).join('');
+  $('orders').innerHTML = list.map(o => `<tr>
+    <td>${o.no}</td><td>${o.date}</td>
+    <td>${o.imgs.map(s => `<img src="${fix(s)}" alt="">`).join('')}</td>
+    <td>NT$${o.total}</td><td>${order}</td><td>${payment}</td><td>${shipping}</td>
+    <td>${buttons.map(([label, to]) => `<button data-no="${o.no}" data-to="${to}">${label}</button>`).join(' ') || order}</td></tr>`).join('')
+    || '<tr><td colspan="8">No orders here.</td></tr>';
+}
+
+$('tabs').onclick = e => {
+  if (e.target.dataset.tab) { tab = e.target.dataset.tab; renderOrders(); }
+};
+$('orders').onclick = e => {
+  const { no, to } = e.target.dataset;
+  if (!no) return;
+  const orders = read('orders_' + user);
+  orders.find(o => o.no === no).state = to;
+  localStorage.setItem('orders_' + user, JSON.stringify(orders));
+  tab = to;
+  renderOrders();
+};
 function render() {
   localStorage.setItem(cartKey, JSON.stringify(cart));
   $('items').innerHTML = cart.map(i => `<div>
@@ -67,10 +110,7 @@ function render() {
     <p>${i.name}<br>${i.size} × ${i.qty}</p>
   </div>`).join('') || '<p>Your cart is empty.</p>';
   $('checkout').disabled = !cart.length;
-  $('orders').innerHTML = read('orders_' + user).map(o => `<tr>
-    <td>${o.no}</td><td>${o.date}</td><td>${o.imgs.map(s => `<img src="${s}" alt="">`).join('')}</td>
-    <td>NT$${o.total}</td><td>Confirmed</td><td>Unpaid</td><td>Preparing</td><td>Processing</td></tr>`).join('')
-    || '<tr><td colspan="8">No orders yet.</td></tr>';
+renderOrders();
 }
 $('clear').onclick = () => { cart = []; render(); };
 $('checkout').onclick = () => { location.href = 'checkout.html'; };
