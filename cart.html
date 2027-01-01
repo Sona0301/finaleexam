@@ -11,23 +11,22 @@ header{text-align:center;padding:18px;border-bottom:1px solid #d9c7a3;background
 header h1{margin:0;letter-spacing:6px;font-weight:400}
 nav a{margin:0 10px;color:#2b1a17;text-decoration:none}
 main{max-width:900px;margin:30px auto;padding:0 16px}
-.box{background:#fffaf0;padding:24px;margin-bottom:20px}
-input,select{width:100%;padding:10px;margin:6px 0 14px;border:1px solid #bba880;background:#fffdf7;font:inherit}
-button,.btn{background:#c9a233;border:0;border-radius:4px;padding:12px 22px;font:inherit;color:#2b1a17;cursor:pointer;text-decoration:none;display:inline-block}
+.box{background:#fffaf0;padding:24px}
+button,.btn{background:#c9a233;border:0;border-radius:4px;padding:12px 22px;font:inherit;color:#2b1a17;cursor:pointer;text-decoration:none}
+button:disabled{opacity:.5}
 .scroll{overflow-x:auto}
 table{width:100%;border-collapse:collapse;white-space:nowrap}
 th,td{padding:10px;border-bottom:1px solid #e6d8ba;text-align:left}
 td img{width:44px;height:44px;object-fit:cover;margin-right:4px}
-.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;text-align:center}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:18px;text-align:center;margin:24px 0}
 .items img{width:100%;aspect-ratio:1;object-fit:cover}
-.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
 .actions .right{margin-left:auto}
 </style>
 </head>
 <body>
 <header>
   <h1>CHAPHANG</h1>
-  
   <nav><a href="MorningDew.html">Fragrance</a><a href="my-account.html">👤 Login</a><a href="cart.html">🛒</a></nav>
 </header>
 <main>
@@ -37,61 +36,45 @@ td img{width:44px;height:44px;object-fit:cover;margin-right:4px}
     <thead><tr><th>Order No.</th><th>Date</th><th>Items</th><th>Total</th><th>Order</th><th>Payment</th><th>Shipping</th><th>Status</th></tr></thead>
     <tbody id="orders"></tbody>
   </table></div>
-
-  <div id="items" style="display:none"></div>
-      <h3 id="total" style="display:none"></h3>
-
-      <div class="actions">
-        <a class="btn" href="MorningDew.html">Back to shop</a>
-        <button id="clear">Clear cart</button>
-        <button class="right" id="checkout">Checkout</button>
-      </div>
+  <div class="items" id="items"></div>
+  <div class="actions">
+    <a class="btn" href="MorningDew.html">Back to shop</a>
+    <button id="clear">Clear cart</button>
+    <button class="right" id="checkout">Checkout</button>
+  </div>
 </div>
 </main>
 <script>
+// GANTI img dengan nama file atau alamat gambar Anda
+const PRODUCTS = [
+  { name: 'FRAGRANCE', img: 'fragrance.jpg', size: '30ml' },
+  { name: 'CANDLE', img: 'candle.jpg', size: '200g' },
+  { name: 'HOME FRAGRANCE', img: 'home-fragrance.jpg', size: '100ml' }
+];
 const user = localStorage.getItem('currentUser');
 if (!user) location.replace('my-account.html');
 const $ = id => document.getElementById(id);
-const PRICE = { '30ml': 350, '50ml': 500 };   // ganti sesuai harga Anda
-const read = (k, d) => JSON.parse(localStorage.getItem(k) || JSON.stringify(d));
-const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-const cartKey = 'cart_' + user, orderKey = 'orders_' + user;
-// contoh isi awal; ganti nama file gambar sesuai milik Anda
-let cart = read(cartKey, [
-  { name: 'MORNING DEW', img: 'morning-dew.jpg', size: '30ml', qty: 1 },
-  { name: 'QUIET WOODS', img: 'quiet-woods.jpg', size: '30ml', qty: 1 },
-  { name: 'SLOW MOMENT', img: 'slow-moment.jpg', size: '30ml', qty: 1 }
-]);
-const sum = () => cart.reduce((t, i) => t + PRICE[i.size] * i.qty, 0);
+const read = k => JSON.parse(localStorage.getItem(k) || '[]');
+const cartKey = 'cart_' + user;
+
+let cart = read(cartKey).filter(i => PRODUCTS.some(p => p.name === i.name))
+  .map(i => ({ ...i, img: PRODUCTS.find(p => p.name === i.name).img }));
+if (!cart.length) cart = PRODUCTS.map(p => ({ ...p, qty: 1 }));
+
 function render() {
-  save(cartKey, cart);
-  $('items').innerHTML = cart.map((i, n) => `<div>
-    <img src="${i.img}" alt="${i.name}"><p>${i.name}</p>
-    <select data-n="${n}" data-f="size">${Object.keys(PRICE).map(s => `<option ${s === i.size ? 'selected' : ''}>${s}</option>`).join('')}</select>
-    <input type="number" min="1" value="${i.qty}" data-n="${n}" data-f="qty" aria-label="Quantity">
+  localStorage.setItem(cartKey, JSON.stringify(cart));
+  $('items').innerHTML = cart.map(i => `<div>
+    <img src="${i.img}" alt="${i.name}">
+    <p>${i.name}<br>${i.size} × ${i.qty}</p>
   </div>`).join('') || '<p>Your cart is empty.</p>';
-  $('total').textContent = 'Total: NT$' + sum();
   $('checkout').disabled = !cart.length;
-  $('orders').innerHTML = read(orderKey, []).map(o => `<tr>
+  $('orders').innerHTML = read('orders_' + user).map(o => `<tr>
     <td>${o.no}</td><td>${o.date}</td><td>${o.imgs.map(s => `<img src="${s}" alt="">`).join('')}</td>
     <td>NT$${o.total}</td><td>Confirmed</td><td>Unpaid</td><td>Preparing</td><td>Processing</td></tr>`).join('')
     || '<tr><td colspan="8">No orders yet.</td></tr>';
 }
-$('items').onchange = e => {
-  const { n, f } = e.target.dataset;
-  cart[n][f] = f === 'qty' ? Math.max(1, parseInt(e.target.value) || 1) : e.target.value;
-  render();
-};
 $('clear').onclick = () => { cart = []; render(); };
 $('checkout').onclick = () => { location.href = 'checkout.html'; };
-const IMG = 'morning-dew.jpg';
-document.querySelectorAll('[data-add]').forEach(b => b.onclick = () => {
-  const name = b.dataset.add;
-  const same = cart.find(i => i.name === name && i.size === '30ml');
-  if (same) same.qty++;
-  else cart.push({ name, img: IMG, size: '30ml', qty: 1 });
-  render();
-});
 render();
 </script>
 </body>
