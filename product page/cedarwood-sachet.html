@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap" rel="stylesheet">
+    <title>Cedarwood Scented Sachet - CHAPHANG</title>
+    <style>
+        h1 {
+            font-family: "Fraunces", serif;
+            font-optical-sizing: auto;
+            font-weight: 350;
+            font-style: normal;
+            font-size: 48px;
+            font-variation-settings: "SOFT" 0, "WONK" 0;
+            letter-spacing: 5px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-family: "Fraunces", serif;
+            font-optical-sizing: auto;
+            font-weight: 350;
+            font-style: normal;
+            font-size: 20px;
+            font-variation-settings: "SOFT" 0, "WONK" 0;
+            letter-spacing: 5px;
+            color: #FAF5E9;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid #FAF5E9;
+            margin-bottom: 20px;
+        }
+
+        .hightlight {
+            color: #E8BD59;
+        }
+
+        .exp {
+            font-family: "Fraunces", serif;
+            font-optical-sizing: auto;
+            font-weight: 400;
+            font-style: normal;
+            font-size: 17px;
+            font-variation-settings: "SOFT" 0, "WONK" 0;
+            letter-spacing: 5px;
+        }
+
+        .exp2 {
+            font-family: "Fraunces", serif;
+            font-optical-sizing: auto;
+            font-weight: 350;
+            font-style: normal;
+            font-size: 14px;
+            font-variation-settings: "SOFT" 0, "WONK" 0;
+            letter-spacing: 3px;
+        }
+
+        header {
+            margin: 0;
+            padding: 15px 20px;
+            background-color: #FAF5E9;
+            color: #372C24;
+        }
+
+        header a {
+            color: #372C24;
+            text-decoration: none;
+        }
+
+        header nav {
+            margin: 0;
+            padding: 0;
+            text-align: center;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-direction: row;
+            margin: 0;
+            padding: 0;
+        }
+
+        nav a {
+            display: flex;
+            flex-direction: column;
+            color: #372C24;
+            margin: 0 10px;
+            font-size: 18px;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: #E8BD59;
+        }
+
+        img {
+            padding-top: 80px;
+            padding-left: 80px;
+            width: 450px;
+            height: 450px;
+            object-fit: cover;
+            object-position: center;
+            flex-shrink: 0;
+        }
+
+        .navigater {
+            margin: 30px 50px;
+            font-size: 15px;
+            color: #FAF5E9;
+        }
+
+        .navigater a {
+            color: #FAF5E9;
+            text-decoration: none;
+        }
+
+        .review-navigater {
+            display: block;
+            margin: 30px 50px;
+            font-size: 15px;
+            color: #FAF5E9;
+            text-decoration: none;
+            text-align: right;
+        }
+
+        .product {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            padding-right: 60px;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #200e02;
+            color: #FAF5E9;
+        }
+
+        input[type="radio"] {
+            accent-color: #E8BD59;
+        }
+
+        .addtocart {
+            background-color: #E8BD59;
+            color: #FAF5E9;
+            border: 1px solid #FAF5E9;
+            padding: 15px 90px;
+            font-size: 18px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            cursor: pointer;
+        }
+
+        .pickup-review {
+            margin: 60px;
+            color: #372C24;
+        }
+
+        .review-card {
+            border: 1px solid #C9C0B2;
+            padding: 25px;
+            margin: 20px 0;
+            background-color: #FAF5E9;
+        }
+
+        .review-card h3 {
+            border-bottom: 1px solid #C9C0B2;
+            padding-bottom: 12px;
+            margin-bottom: 15px;
+        }
+
+        .review-card p {
+            line-height: 1.8;
+        }
+
+        .recommend-products {
+            margin: 60px;
+            color: #FAF5E9;
+        }
+
+        .recommend-products h2 {
+            margin-bottom: 20px;
+        }
+
+        .recommend-list {
+            display: flex;
+            gap: 30px;
+        }
+
+        .recommend-item {
+            flex: 1;
+            min-width: 0;
+            text-align: center;
+            padding: 20px 10px 40px;
+            border: 1px solid #FAF5E9;
+        }
+
+        .recommend-img {
+            width: 250px;
+            height: 250px;
+            padding: 0;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+            margin: 0 auto;
+        }
+
+        .recommend-item a.navigater {
+            display: block;
+            margin: 15px 0 10px;
+            text-decoration: none;
+            color: #FAF5E9;
+        }
+
+        .cart-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .quantity {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            width: 120px;
+            height: 50px;
+            border: 1px solid #FAF5E9;
+        }
+
+        .quantity button {
+            border: none;
+            background: none;
+            font-size: 20px;
+            cursor: pointer;
+            color: #FAF5E9;
+            padding: 10px;
+        }
+
+        .quantity span {
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="diy.html" title="Experience">Experience</a>
+            <a href="fragrance.html" title="Fragrance">Fragrance</a>
+            <a href="candles.html" title="Candles">Candles</a>
+            <a href="home-fragrance.html" title="Home Fragrance">Home Fragrance</a>
+        </nav>
+    </header>
+
+    <div class="navigater">
+        <a href="index.html">Home</a>
+        <span> &gt; </span>
+        <a href="home-fragrance.html">Home Fragrance</a>
+        <span> &gt; </span>
+        <a href="cedarwood-sachet.html">Cedarwood Scented Sachet</a>
+    </div>
+
+    <div class="product">
+        <img src="image/p7.png" alt="Cedarwood Scented Sachet">
+        <div>
+            <h1>Cedarwood Scented Sachet</h1>
+            <hr>
+            <p>融合乾燥雪松木、森林苔蘚與淡淡廣藿香，氣味乾淨沉穩且具除臭效果。
+               小巧便攜，適合掛置於衣櫃、抽屜、行李箱或車內，讓衣物與隨身空間隨時保持低調木質清香。</p>
+            <p>Ingredients/</p>
+            <p class="exp"><span class="hightlight">#</span>雪松 Cedarwood&nbsp;&nbsp;&nbsp;&nbsp;<span class="hightlight">#</span>苔蘚 Moss&nbsp;&nbsp;&nbsp;&nbsp;<span class="hightlight">#</span>廣藿香 Patchouli</p>
+            <p>Scent Profile/</p>
+            <p class="exp"><span class="hightlight">✧</span>Grounded&nbsp;&nbsp;/&nbsp;&nbsp;<span class="hightlight">✧</span>Intellectual</p>
+            <p>Size/</p>
+            <div class="layout exp">
+                <label><input type="radio" name="size" value="1 Pack" data-price="180">&nbsp;&nbsp;1 Pack $180&nbsp;&nbsp;</label>
+                <label><input type="radio" name="size" value="2 Packs" data-price="280">&nbsp;&nbsp;2 Packs $280&nbsp;&nbsp;</label>
+            </div>
+            <div class="cart-actions">
+                <div class="quantity">
+                    <button type="button" onclick="changeQuantity(-1)">-</button>
+                    <span id="quantity">1</span>
+                    <button type="button" onclick="changeQuantity(1)">+</button>
+                </div>
+                <button type="button" onclick="addToCart()" class="addtocart">Add to Cart</button>
+            </div>
+        </div>
+    </div>
+
+    <section class="pickup-review">
+        <h2>Pick Up Reviews</h2>
+        <div class="review-card">
+            <h3>Subtle wood scent for my closet</h3>
+            <p>Hangs neatly in my wardrobe and keeps jackets smelling crisp and earthy instead of stuffy.</p>
+        </div>
+        <a href="review.html" class="review-navigater">View All Reviews →</a>
+    </section>
+
+    <section class="recommend-products">
+        <h2>Recommend Products</h2>
+        <div class="recommend-list">
+            <div class="recommend-item">
+                <img class="recommend-img" src="image/p7.png" alt="Peach Blossom &amp; Vanilla Sachet">
+                <a href="peach-vanilla-sachet.html" class="exp navigater">Peach Blossom &amp; Vanilla Sachet</a>
+                <p class="exp2"><span class="hightlight">✧</span>Soft&nbsp;&nbsp;/&nbsp;&nbsp;<span class="hightlight">✧</span>Romantic</p>
+                <p class="exp2">1 Pack $200&nbsp;&nbsp;/&nbsp;&nbsp;2 Packs $320</p>
+            </div>
+            <div class="recommend-item">
+                <img class="recommend-img" src="image/p9.png" alt="Sandalwood Incense Sticks">
+                <a href="sandalwood-incense.html" class="exp navigater">Sandalwood Incense Sticks</a>
+                <p class="exp2"><span class="hightlight">✧</span>Grounded&nbsp;&nbsp;/&nbsp;&nbsp;<span class="hightlight">✧</span>Intellectual</p>
+                <p class="exp2">20 Sticks $320&nbsp;&nbsp;/&nbsp;&nbsp;40 Sticks $450</p>
+            </div>
+            <div class="recommend-item">
+                <img class="recommend-img" src="image/p8.png" alt="Hinoki &amp; Cypress Linen Spray">
+                <a href="hinoki-linen-spray.html" class="exp navigater">Hinoki &amp; Cypress Linen Spray</a>
+                <p class="exp2"><span class="hightlight">✧</span>Fresh&nbsp;&nbsp;/&nbsp;&nbsp;<span class="hightlight">✧</span>Casual</p>
+                <p class="exp2">50ml $380&nbsp;&nbsp;/&nbsp;&nbsp;100ml $550</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        let quantity = 1;
+        function changeQuantity(number) {
+            quantity += number;
+            if (quantity < 1) quantity = 1;
+            document.getElementById("quantity").textContent = quantity;
+        }
+        function addToCart() {
+            const selected = document.querySelector('input[name="size"]:checked');
+            if (!selected) {
+                alert("Please choose your size!");
+                return;
+            }
+            const name = "Cedarwood Scented Sachet";
+            const size = selected.value;
+            const price = Number(selected.dataset.price);
+            let cart = JSON.parse(localStorage.getItem("cart")) || [];
+            cart.push({ name: name, size: size, price: price, qty: quantity });
+            localStorage.setItem("cart", JSON.stringify(cart));
+            alert(name + " (" + size + ", NT$ " + price + ") added to cart!");
+            quantity = 1;
+            document.getElementById("quantity").textContent = quantity;
+        }
+    </script>
+</body>
+</html>
