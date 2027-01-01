@@ -214,10 +214,10 @@ nav a:hover
 .search-panel{
     display: none;
     position: absolute;
-    top:calc(100%,230px);
+    top: 100%;
+    padding: 10px;
     right: 0;
     width: max(100%,230px);
-    padding: auto;
     border:#566044 1px solid;
     background-color: #FAF5E9;
     border-radius: 7px;
