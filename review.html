@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Reviews | CHAPHANG</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #FAF5E9;
+      color: #372C24;
+      font-family: Georgia, serif;
+    }
+
+    header {
+      padding: 25px 6% 15px;
+      border-bottom: 1px solid #C9C0B2;
+    }
+
+    .logo {
+      text-align: center;
+      margin-bottom: 25px;
+    }
+
+    .logo a {
+      color: #372C24;
+      text-decoration: none;
+      font-size: 36px;
+      letter-spacing: 5px;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 35px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #372C24;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      margin-left: auto;
+    }
+
+    .navigater {
+      padding: 25px 6%;
+      font-size: 13px;
+    }
+
+    .navigater a {
+      color: #372C24;
+      text-decoration: none;
+    }
+
+    .navigater span {
+      margin: 0 10px;
+    }
+
+    .page-title {
+      background-color: #E8BD59;
+      text-align: center;
+      padding: 55px 20px;
+    }
+
+    .page-title h1 {
+      font-size: 38px;
+      font-weight: normal;
+      letter-spacing: 4px;
+    }
+
+    .page-title p {
+      margin-top: 15px;
+      font-size: 15px;
+    }
+
+    .reviews {
+      max-width: 900px;
+      margin: 60px auto;
+      padding: 0 25px;
+    }
+
+    .reviews h2 {
+      font-size: 28px;
+      font-weight: normal;
+      margin-bottom: 30px;
+    }
+
+    .review-card {
+      border: 1px solid #C9C0B2;
+      padding: 25px;
+      margin: 20px 0;
+      background-color: #FAF5E9;
+    }
+
+    .product-name {
+      font-size: 13px;
+      color: #566044;
+      letter-spacing: 2px;
+      margin-bottom: 12px;
+    }
+
+    .review-card h3 {
+      border-bottom: 1px solid #C9C0B2;
+      padding-bottom: 12px;
+      margin-bottom: 15px;
+      font-size: 20px;
+      font-weight: normal;
+    }
+
+    .review-card p {
+      line-height: 1.8;
+      font-size: 15px;
+    }
+
+    .back-link {
+      text-align: center;
+      margin: 60px 0;
+    }
+
+    .back-link a {
+      color: #372C24;
+      text-decoration: none;
+      border-bottom: 1px solid #372C24;
+      padding-bottom: 6px;
+    }
+
+
+    @media (max-width: 700px) {
+      nav {
+        gap: 15px;
+      }
+
+      .header-right {
+        margin-left: 0;
+      }
+
+      .page-title h1 {
+        font-size: 28px;
+      }
+
+      .reviews {
+        margin: 40px auto;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">
+      <a href="index.html">CHAPHANG</a>
+    </div>
+
+    <nav>
+      <a href="diy.html">Experience</a>
+      <a href="fragranceHome.html">Fragrance</a>
+      <a href="candles.html">Candles</a>
+      <a href="home-fragrance.html">Home Fragrance</a>
+
+      <div class="header-right">
+        <a href="my-account.html">👤 LOGIN</a>
+        <a href="cart.html" aria-label="Cart">🛒</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="navigater">
+    <a href="index.html">Home</a>
+    <span>&gt;</span>
+    <span>Customer Reviews</span>
+  </div>
+
+  <section class="page-title">
+    <h1>Customer Reviews</h1>
+    <p>看看大家對 CHAPHANG 商品的使用心得</p>
+  </section>
+
+  <section class="reviews">
+    <h2 id="productTitle">商品評價</h2>
+    <div id="reviewList"></div>
+  </section>
+
+  <div class="back-link">
+    <a id="backButton" href="fragranceHome.html">
+      ← 返回商品頁面
+    </a>
+  </div>
+
+  <script>
+    const reviewData = {
+      morningdew: {
+        name: "MORNING DEW",
+        page: "MorningDew.html",
+        reviews: [
+          {
+            title: "清新又舒服的香氣",
+            comment: "剛開始聞到的是淡淡的柑橘香，後面慢慢帶出白茶的清香，整體聞起來很舒服！"
+          },
+          {
+            title: "很適合日常使用",
+            comment: "香味不會太濃，帶有清新的感覺，平常出門前噴一點就很剛好。"
+          },
+          {
+            title: "白茶香真的很喜歡",
+            comment: "很喜歡白茶淡淡的香氣，搭配佛手柑後多了一點清爽感，不會太甜膩。"
+          }
+        ]
+      },
+
+      slowmoment: {
+        name: "SLOW MOMENT",
+        page: "SlowMoment.html",
+        reviews: [
+          {
+            title: "溫柔又放鬆的味道",
+            comment: "香氣很柔和，聞起來有種安靜的感覺。晚上使用特別適合，讓人感覺很放鬆。"
+          },
+          {
+            title: "淡淡的香味很耐聞",
+            comment: "不會有太強烈的香水感，整體很自然。喜歡溫柔香氣的人應該會很喜歡！"
+          }
+        ]
+      },
+
+      quietwoods: {
+        name: "QUIET WOODS",
+        page: "QuietWoods.html",
+        reviews: [
+          {
+            title: "很有大自然的感覺",
+            comment: "木質調的香氣很特別，聞起來沉穩又自然，有種走進森林裡的感覺。"
+          },
+          {
+            title: "喜歡沉穩香氣的人推薦",
+            comment: "和一般甜甜的香水不太一樣，帶有成熟又舒服的氣息，越聞越喜歡。"
+          }
+        ]
+      },
+
+      aromakit: {
+        name: "PERSONAL AROMA KIT",
+        page: "experience.html",
+        reviews: [
+          {
+            title: "自己調香很有趣！",
+            comment: "裡面的香氛精油選擇很多，可以按照自己的喜好調配。第一次自己調香也覺得很有趣！"
+          },
+          {
+            title: "很喜歡自己搭配香氣的過程",
+            comment: "可以嘗試不同的香氣組合，每次調出來的感覺都不太一樣。整個過程很有趣！"
+          }
+        ]
+      },
+
+      morningcitrus: {
+        name: "MORNING CITRUS & HINOKI",
+        page: "product%20page/morning-citrus.html",
+        reviews: [
+          {
+            title: "清新的柑橘木質香",
+            comment: "點燃後可以聞到淡淡的柚子和佛手柑香氣，後面帶有溫暖的檜木味，整體很舒服。"
+          },
+          {
+            title: "很適合放在書房",
+            comment: "香氣清爽又不會太甜，讓房間有種乾淨自在的感覺，很喜歡這種自然的味道。"
+          }
+        ]
+      },
+
+      whiteteadiffuser: {
+        name: "WHITE TEA & CEDAR REED DIFFUSER",
+        page: "product%20page/white-tea-diffuser.html",
+        reviews: [
+          {
+            title: "安靜又舒服的茶香",
+            comment: "白茶的香氣很淡雅，搭配雪松後多了一點溫暖的木質感，放在客廳很適合。"
+          },
+          {
+            title: "很喜歡這種沉穩的味道",
+            comment: "香氣不會太強烈，整體聞起來很自然，讓空間多了一種安定的感覺。"
+          }
+        ]
+      },
+
+      osmanthusdiffuser: {
+        name: "OSMANTHUS & GREEN TEA REED DIFFUSER",
+        page: "product%20page/osmanthus-diffuser.html",
+        reviews: [
+          {
+            title: "桂花香氣很優雅",
+            comment: "桂花和綠茶的搭配很特別，聞起來清新又帶有淡淡的花香，不會太甜膩。"
+          },
+          {
+            title: "很適合放在臥室",
+            comment: "香氣柔和又自然，搭配白麝香後感覺更加溫柔，讓房間很有放鬆的氛圍。"
+          }
+        ]
+      },
+
+      morningmist: {
+        name: "MORNING MIST ROOM SPRAY",
+        page: "product%20page/morning-mist-spray.html",
+        reviews: [
+          {
+            title: "噴完房間變得很清新",
+            comment: "佛手柑和薄荷的香氣很清爽，使用後空間聞起來很舒服，很喜歡這種清新的感覺。"
+          },
+          {
+            title: "早上使用很適合",
+            comment: "尤加利和薄荷的氣息很清新，早上整理房間時使用，感覺整個空間都變得明亮了。"
+          }
+        ]
+      },
+
+      hinokilinen: {
+        name: "HINOKI & CYPRESS LINEN SPRAY",
+        page: "product%20page/hinoki-linen-spray.html",
+        reviews: [
+          {
+            title: "很舒服的木質香氣",
+            comment: "檜木和絲柏的味道很自然，噴在床單上後有種置身日式木屋的感覺。"
+          },
+          {
+            title: "睡前使用很喜歡",
+            comment: "香氣很柔和，不會太濃，淡淡的木質調讓房間感覺更加安靜舒服。"
+          }
+        ]
+      },
+
+      sandalwoodincense: {
+        name: "SANDALWOOD INCENSE STICKS",
+        page: "product%20page/sandalwood-incense.html",
+        reviews: [
+          {
+            title: "沉穩又有層次的香氣",
+            comment: "檀香的味道很溫暖，搭配岩蘭草和乳香後多了一點自然的氣息，整體很有質感。"
+          },
+          {
+            title: "閱讀時很適合",
+            comment: "喜歡這種比較沉穩的木質香，讓空間有種安靜的氛圍，很適合閱讀時使用。"
+          }
+        ]
+      },
+
+      oolongincense: {
+        name: "ROASTED OOLONG INCENSE CONES",
+        page: "product%20page/oolong-incense-cones.html",
+        reviews: [
+          {
+            title: "很特別的烏龍茶香",
+            comment: "焙火烏龍的香氣很有特色，搭配琥珀後帶有溫暖的感覺，和一般香氛不太一樣。"
+          },
+          {
+            title: "很有品茶的氛圍",
+            comment: "香氣圓潤又沉穩，搭配喝茶的時光很適合，整體感覺很有儀式感。"
+          }
+        ]
+      },
+
+      bergamotsage: {
+        name: "BERGAMOT & SAGE FRAGRANCE OIL",
+        page: "product%20page/bergamot-sage-oil.html",
+        reviews: [
+          {
+            title: "清新又自然的草本香",
+            comment: "佛手柑的果香搭配鼠尾草很舒服，聞起來清爽又不會太甜，是很喜歡的味道。"
+          },
+          {
+            title: "很適合放在書桌旁",
+            comment: "香氣輕盈又清新，搭配讀書或工作時使用很適合，讓空間多了一點自然的氣息。"
+          }
+        ]
+      },
+
+      peachvanilla: {
+        name: "PEACH BLOSSOM & VANILLA SACHET",
+        page: "product%20page/peach-vanilla-sachet.html",
+        reviews: [
+          {
+            title: "淡淡的花果香很可愛",
+            comment: "桃花和香草的搭配很溫柔，帶有一點甜甜的香氣，放在衣櫃裡很適合。"
+          },
+          {
+            title: "打開抽屜時很驚喜",
+            comment: "香氣不會太濃，淡淡的花香和蜂蜜味很舒服，每次打開抽屜都能聞到喜歡的味道。"
+          }
+        ]
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const product = params.get("product");
+    const selectedProduct = reviewData[product];
+
+    if (selectedProduct) {
+      document.getElementById("productTitle").textContent =
+        selectedProduct.name + " 顧客評價";
+
+      const reviewList = document.getElementById("reviewList");
+
+      selectedProduct.reviews.forEach(review => {
+        const card = document.createElement("div");
+        card.className = "review-card";
+
+        const productName = document.createElement("div");
+        productName.className = "product-name";
+        productName.textContent = selectedProduct.name;
+
+        const title = document.createElement("h3");
+        title.textContent = review.title;
+
+        const comment = document.createElement("p");
+        comment.textContent = review.comment;
+
+        card.appendChild(productName);
+        card.appendChild(title);
+        card.appendChild(comment);
+
+        reviewList.appendChild(card);
+      });
+
+      document.getElementById("backButton").href =
+        selectedProduct.page;
+
+    } else {
+      document.getElementById("productTitle").textContent =
+        "找不到商品評價";
+
+      document.getElementById("reviewList").textContent =
+        "請從商品頁面的 View All Reviews 進入。";
+
+      document.getElementById("backButton").href =
+        "fragranceHome.html";
+    }
+  </script>
+
+</body>
+</html>
+
