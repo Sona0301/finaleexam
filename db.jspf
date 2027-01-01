@@ -1,0 +1,35 @@
+<%@ page pageEncoding="UTF-8" %>
+
+<%@ page import="java.sql.*" %>
+<%@ page import="java.util.Properties" %>
+<%@ page import="java.io.*" %>
+<%@ page import="java.nio.charset.StandardCharsets" %>
+
+<%!
+    private Connection openDB() throws Exception {
+
+        Class.forName("com.mysql.cj.jdbc.Driver");
+
+        Properties config = new Properties();
+
+        try (InputStream input = getServletContext()
+                .getResourceAsStream("/WEB-INF/db.properties")) {
+
+            if (input == null) {
+                throw new IOException("找不到 db.properties");
+            }
+
+            config.load(new InputStreamReader(
+                input, StandardCharsets.UTF_8
+            ));
+        }
+
+        String url = config.getProperty("url");
+        String username = config.getProperty("username");
+        String password = config.getProperty("password");
+
+        return DriverManager.getConnection(
+            url, username, password
+        );
+    }
+%>
