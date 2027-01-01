@@ -71,7 +71,7 @@ let cart = read(cartKey);
 function render() {
   localStorage.setItem(cartKey, JSON.stringify(cart));
   $('items').innerHTML = cart.map((i, n) => `<tr>
-    <td><img src="fragrance.png" alt="${i.name}"></td>
+    <td><img src="${i.img || 'fragrance.png'}" alt="${i.name}"></td>
     <td>${i.name}</td><td>${i.size}</td><td>NT$${i.price}</td>
     <td class="qty">
       <button data-n="${n}" data-step="-1" aria-label="Less">−</button>
