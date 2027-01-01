@@ -44,33 +44,16 @@ td button{padding:6px 10px;margin:2px}
     <button class="right" id="checkout">Checkout</button>
   </div>
 </div>
-
 <div class="box">
   <h2>Order History</h2>
   <table>
     <thead><tr><th>Order No.</th><th>Date</th><th>Items</th><th>Total</th><th>Order</th><th>Payment</th><th>Shipping</th><th>Status</th></tr></thead>
     <tbody id="orders"></tbody>
   </table>
-  <div class="actions">
-    <button id="clearHistory">Clear order history</button>
-  </div>
+  <div class="actions"><button id="clearHistory">Clear order history</button></div>
 </div>
 </main>
 <script>
-const PRODUCTS = [
-  { name: 'FRAGRANCE', img: 'image/4.png', size: '30ml' },
-  { name: 'CANDLE', img: 'image/c3.jpg', size: '200g' },
-  { name: 'HOME FRAGRANCE', img: 'cart2.jpeg', size: '100ml' }
-];
-const PRICE = { '30ml': 350, '50ml': 500, '200g': 450, '100ml': 400 };
-const OLD = {
-  'morning-dew.jpg': 'image/4.png',
-  'quiet-woods.jpg': 'image/c3.jpg',
-  'slow-moment.jpg': 'cart2.jpeg',
-  'fragrance.jpg': 'image/4.png',
-  'candle.jpg': 'image/c3.jpg',
-  'home-fragrance.jpg': 'cart2.jpeg'
-};
 const STATES = {
   pay:    ['Confirmed', 'Unpaid', 'Preparing', [['Pay', 'ship'], ['Cancel', 'cancel']]],
   ship:   ['Confirmed', 'Paid', 'Shipped', [['Received', 'done']]],
@@ -82,21 +65,22 @@ const user = localStorage.getItem('currentUser');
 if (!user) location.replace('my-account.html');
 const $ = id => document.getElementById(id);
 const read = k => JSON.parse(localStorage.getItem(k) || '[]');
-const cartKey = 'cart_' + user, orderKey = 'orders_' + user;
-let cart=read(cartKey);
+const cartKey = 'chapang_cart', orderKey = 'orders_' + user;
+let cart = read(cartKey);
+
 function render() {
   localStorage.setItem(cartKey, JSON.stringify(cart));
   $('items').innerHTML = cart.map((i, n) => `<tr>
-    <td><img src="${i.img}" alt="${i.name}"></td>
-    <td>${i.name}</td><td>${i.size}</td><td>NT$${PRICE[i.size]}</td>
+    <td><img src="fragrance.png" alt="${i.name}"></td>
+    <td>${i.name}</td><td>${i.size}</td><td>NT$${i.price}</td>
     <td class="qty">
       <button data-n="${n}" data-step="-1" aria-label="Less">−</button>
       ${i.qty}
       <button data-n="${n}" data-step="1" aria-label="More">+</button>
     </td>
-    <td>NT$${PRICE[i.size] * i.qty}</td>
+    <td>NT$${i.price * i.qty}</td>
   </tr>`).join('') || '<tr><td colspan="6">Your cart is empty.</td></tr>';
-  $('total').textContent = 'Total: NT$' + cart.reduce((t, i) => t + PRICE[i.size] * i.qty, 0);
+  $('total').textContent = 'Total: NT$' + cart.reduce((t, i) => t + i.price * i.qty, 0);
   $('checkout').disabled = !cart.length;
 
   const orders = read(orderKey);
@@ -104,7 +88,7 @@ function render() {
     const [order, payment, shipping, buttons] = STATES[o.state || 'pay'];
     return `<tr>
       <td>${o.no}</td><td>${o.date}</td>
-      <td>${o.imgs.map(s => `<img src="${OLD[s] || s}" alt="">`).join('')}</td>
+      <td>${o.imgs.map(s => `<img src="${s}" alt="">`).join('')}</td>
       <td>NT$${o.total}</td><td>${order}</td><td>${payment}</td><td>${shipping}</td>
       <td>${buttons.map(([label, to]) => `<button data-no="${o.no}" data-to="${to}">${label}</button>`).join('') || order}</td>
     </tr>`;
