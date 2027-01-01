@@ -21,9 +21,9 @@
   .actions { display: flex; justify-content: space-between; margin-top: 12px; }
   table { width: 100%; border-collapse: collapse; }
   th, td { padding: 10px; border-bottom: 1px solid #e3d9c6; text-align: left; }
- .products { display: flex; flex-wrap: wrap; gap: 12px; }
-.item { width: 150px; text-align: center; }
-.item img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; }
+  .products { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
+  .item { width: 200px; text-align: center; }
+  .item img { width: 100%; height: 200px; object-fit: contain; }
 </style>
 </head>
 <body>
@@ -67,23 +67,25 @@
     <div class="box">
       <h2>Shopping Cart</h2>
       <div class="products">
-  <div class="item">
-    <img src="image/morningdew.jpg" alt="Morning Dew">
-    <p>Morning Dew<br>NT$590</p>
-    <button data-name="Morning Dew" data-price="590">Add Product</button>
-  </div>
-  <div class="item">
-    <img src="image/quietwoods.jpg" alt="Quiet Woods">
-    <p>Quiet Woods<br>NT$590</p>
-    <button data-name="Quiet Woods" data-price="590">Add Product</button>
-  </div>
-  <div class="item">
-    <img src="image/slowmoment.jpg" alt="Slow Moment">
-    <p>Slow Moment<br>NT$590</p>
-    <button data-name="Slow Moment" data-price="590">Add Product</button>
-  </div>
-</div>
-      <button id="add">Add Product</button>
+        <div class="item">
+          <img src="fragrance.png" alt="Morning Dew">
+          <p>MORNING DEW</p>
+          <select><option value="350">30ml</option><option value="550">50ml</option></select>
+          <button data-name="MORNING DEW">Add Product</button>
+        </div>
+        <div class="item">
+          <img src="fragrance.png" alt="Quiet Woods">
+          <p>QUIET WOODS</p>
+          <select><option value="400">30ml</option><option value="600">50ml</option></select>
+          <button data-name="QUIET WOODS">Add Product</button>
+        </div>
+        <div class="item">
+          <img src="fragrance.png" alt="Slow Moment">
+          <p>SLOW MOMENT</p>
+          <select><option value="400">30ml</option><option value="600">50ml</option></select>
+          <button data-name="SLOW MOMENT">Add Product</button>
+        </div>
+      </div>
       <div id="cart"></div>
       <div class="actions">
         <button id="clear">Clear Cart</button>
@@ -98,16 +100,25 @@
 const $ = (id) => document.getElementById(id);
 const read = (k, d) => JSON.parse(localStorage.getItem(k)) ?? d;
 const write = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-const say = (text) => $("msg").textContent = text;
+const say = (message) => $("msg").textContent = message;
 const me = () => read("chapang_session", null);
-const mine = (key) => read(key, {})[me().email] || [];
-const saveMine = (key, value) => write(key, { ...read(key, {}), [me().email]: value });
+const cart = () => { const c = read("chapang_cart", []); return Array.isArray(c) ? c : []; };
+const myOrders = () => read("chapang_orders", {})[me().email] || [];
 const sum = (items) => items.reduce((t, i) => t + i.qty * i.price, 0);
-const text = (items) => items.map(i => `${i.name} x ${i.qty} = NT$${i.qty * i.price}`);
+const describe = (i) => `${i.name} ${i.size || ""} x ${i.qty} = NT$${i.qty * i.price}`;
+
+// buang data keranjang format lama supaya Add to Cart tidak error
+if (!Array.isArray(read("chapang_cart", []))) localStorage.removeItem("chapang_cart");
 
 async function hash(value) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+}
+
+function addLine(parent, message) {
+  const p = document.createElement("p");
+  p.textContent = message;
+  parent.append(p);
 }
 
 function showPage(id) {
@@ -116,33 +127,40 @@ function showPage(id) {
 }
 
 function tab(id) {
-  $("tabOrders").classList.toggle("active", id === "tabOrders");
-  $("tabProfile").classList.toggle("active", id === "tabProfile");
+  ["tabOrders", "tabProfile"].forEach(t => $(t).classList.toggle("active", t === id));
 }
 
 function showCart() {
-  const items = mine("chapang_cart");
+  const items = cart();
   $("cart").textContent = "";
-  const lines = items.length ? [...text(items), "Total: NT$" + sum(items)] : ["Your cart is empty."];
-  lines.forEach(line => {
-    const p = document.createElement("p");
-    p.textContent = line;
-    $("cart").append(p);
-  });
+  if (!items.length) return addLine($("cart"), "Your cart is empty.");
+  items.forEach(i => addLine($("cart"), describe(i)));
+  addLine($("cart"), "Total: NT$" + sum(items));
 }
 
 function showOrders() {
   tab("tabOrders");
-  const orders = [...mine("chapang_orders")].reverse();
   $("panel").innerHTML = `<table>
-    <thead><tr><th>Order No.</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th></tr></thead>
+    <thead><tr><th>Order No.</th><th>Date</th><th>Total</th><th>Status</th><th></th></tr></thead>
     <tbody id="rows"></tbody></table>`;
+  const orders = [...myOrders()].reverse();
   if (!orders.length) $("rows").insertRow().insertCell().textContent = "No orders yet.";
+
   orders.forEach(o => {
     const row = $("rows").insertRow();
-    [o.date.replace(/\D/g, ""), new Date(o.date).toLocaleDateString("en-CA"),
-     text(o.items).join(", "), "NT$" + sum(o.items), "Completed"]
+    [o.date.replace(/\D/g, ""), new Date(o.date).toLocaleDateString("en-CA"), "NT$" + sum(o.items), "Completed"]
       .forEach(value => row.insertCell().textContent = value);
+
+    const detail = $("rows").insertRow();
+    detail.hidden = true;
+    const cell = detail.insertCell();
+    cell.colSpan = 5;
+    o.items.forEach(i => addLine(cell, describe(i)));
+
+    const view = document.createElement("button");
+    view.textContent = "View";
+    view.onclick = () => detail.hidden = !detail.hidden;
+    row.insertCell().append(view);
   });
 }
 
@@ -184,31 +202,36 @@ document.querySelectorAll("form").forEach(form => form.onsubmit = async (e) => {
   }
   write("chapang_users", users);
   write("chapang_session", { name: users[email].name, email });
+  form.reset();
   openAccount();
 });
 
 document.querySelectorAll("[data-name]").forEach(btn => btn.onclick = () => {
   const name = btn.dataset.name;
-  const items = mine("chapang_cart");
-  const found = items.find(i => i.name === name);
+  const option = btn.parentElement.querySelector("select").selectedOptions[0];
+  const size = option.text;
+  const items = cart();
+  const found = items.find(i => i.name === name && i.size === size);
   if (found) found.qty++;
-  else items.push({ name, qty: 1, price: Number(btn.dataset.price) });
-  saveMine("chapang_cart", items);
+  else items.push({ name, size, price: Number(option.value), qty: 1 });
+  write("chapang_cart", items);
   say("");
   showCart();
 });
 
 $("clear").onclick = () => {
-  saveMine("chapang_cart", []);
+  write("chapang_cart", []);
   say("");
   showCart();
 };
 
 $("checkout").onclick = () => {
-  const items = mine("chapang_cart");
+  const items = cart();
   if (!items.length) return say("Your cart is empty.");
-  saveMine("chapang_orders", [...mine("chapang_orders"), { date: new Date().toISOString(), items }]);
-  saveMine("chapang_cart", []);
+  const all = read("chapang_orders", {});
+  all[me().email] = [...myOrders(), { date: new Date().toISOString(), items }];
+  write("chapang_orders", all);
+  write("chapang_cart", []);
   showOrders();
   showCart();
   say("Checkout successful!");
