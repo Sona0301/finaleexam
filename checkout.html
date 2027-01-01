@@ -54,14 +54,7 @@ button:disabled{opacity:.5}
   </div>
 </form>
 </main>
-
-<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
 <script>
-
-const SERVICE_ID = 'chapang';
-const TEMPLATE_ID = 'TEMPLATE_ID';
-const PUBLIC_KEY = 'PUBLIC_KEY';
-
 const PRICE = { '30ml': 350, '50ml': 500 };
 const $ = id => document.getElementById(id);
 const read = (k, d) => JSON.parse(localStorage.getItem(k) || JSON.stringify(d));
