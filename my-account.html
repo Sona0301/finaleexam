@@ -21,6 +21,9 @@
   .actions { display: flex; justify-content: space-between; margin-top: 12px; }
   table { width: 100%; border-collapse: collapse; }
   th, td { padding: 10px; border-bottom: 1px solid #e3d9c6; text-align: left; }
+ .products { display: flex; flex-wrap: wrap; gap: 12px; }
+.item { width: 150px; text-align: center; }
+.item img { width: 100%; height: 150px; object-fit: cover; border-radius: 8px; }
 </style>
 </head>
 <body>
@@ -63,11 +66,23 @@
 
     <div class="box">
       <h2>Shopping Cart</h2>
-      <select id="product">
-        <option value="590">Morning Dew</option>
-        <option value="590">Quiet Woods</option>
-        <option value="590">Slow Moment</option>
-      </select>
+      <div class="products">
+  <div class="item">
+    <img src="image/morningdew.jpg" alt="Morning Dew">
+    <p>Morning Dew<br>NT$590</p>
+    <button data-name="Morning Dew" data-price="590">Add Product</button>
+  </div>
+  <div class="item">
+    <img src="image/quietwoods.jpg" alt="Quiet Woods">
+    <p>Quiet Woods<br>NT$590</p>
+    <button data-name="Quiet Woods" data-price="590">Add Product</button>
+  </div>
+  <div class="item">
+    <img src="image/slowmoment.jpg" alt="Slow Moment">
+    <p>Slow Moment<br>NT$590</p>
+    <button data-name="Slow Moment" data-price="590">Add Product</button>
+  </div>
+</div>
       <button id="add">Add Product</button>
       <div id="cart"></div>
       <div class="actions">
@@ -172,16 +187,16 @@ document.querySelectorAll("form").forEach(form => form.onsubmit = async (e) => {
   openAccount();
 });
 
-$("add").onclick = () => {
-  const name = $("product").selectedOptions[0].text;
+document.querySelectorAll("[data-name]").forEach(btn => btn.onclick = () => {
+  const name = btn.dataset.name;
   const items = mine("chapang_cart");
   const found = items.find(i => i.name === name);
   if (found) found.qty++;
-  else items.push({ name, qty: 1, price: Number($("product").value) });
+  else items.push({ name, qty: 1, price: Number(btn.dataset.price) });
   saveMine("chapang_cart", items);
   say("");
   showCart();
-};
+});
 
 $("clear").onclick = () => {
   saveMine("chapang_cart", []);
