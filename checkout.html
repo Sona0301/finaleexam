@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>checkout</title>
+<title>Checkout</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Georgia,"Noto Serif TC",serif;background:#f5ead6;color:#2b1a17}
@@ -14,9 +14,11 @@ main{max-width:700px;margin:30px auto;padding:0 16px}
 .item{display:flex;gap:12px;align-items:center;border-bottom:1px solid #e6d8ba;padding:10px 0}
 .item img{width:64px;height:64px;object-fit:cover}
 .item b{margin-left:auto;white-space:nowrap}
-input,select{width:100%;padding:10px;margin:6px 0 14px;border:1px solid #bba880;background:#fffdf7;font:inherit}
+input,select{display:block;width:100%;padding:10px;margin:6px 0 14px;border:1px solid #bba880;background:#fffdf7;font:inherit}
 .actions{display:flex;justify-content:space-between;gap:10px}
 button,.btn{background:#c9a233;border:0;border-radius:4px;padding:12px 22px;font:inherit;color:#2b1a17;cursor:pointer;text-decoration:none}
+button:disabled{opacity:.5}
+.center{text-align:center}
 </style>
 </head>
 <body>
@@ -40,27 +42,35 @@ button,.btn{background:#c9a233;border:0;border-radius:4px;padding:12px 22px;font
     <label>Address / store name<input id="address" required></label>
     <h2>Payment</h2>
     <label>Method<select id="pay">
-      <option>Cash on delivery</option>
       <option>Bank transfer</option>
+      <option>Cash on delivery</option>
       <option>Credit card</option>
     </select></label>
     <h3 id="total"></h3>
     <div class="actions">
       <a class="btn" href="cart.html">Back to cart</a>
-      <button>Place order</button>
+      <button id="order">Place order</button>
     </div>
   </div>
 </form>
 </main>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4.4.1/dist/email.min.js"></script>
 <script>
+
+const SERVICE_ID = 'chapang';
+const TEMPLATE_ID = 'TEMPLATE_ID';
+const PUBLIC_KEY = 'PUBLIC_KEY';
+
+const PRICE = { '30ml': 350, '50ml': 500 };
+const $ = id => document.getElementById(id);
+const read = (k, d) => JSON.parse(localStorage.getItem(k) || JSON.stringify(d));
+
 const user = localStorage.getItem('currentUser');
-const read = k => JSON.parse(localStorage.getItem(k) || '[]');
-const cart = read('cart_' + user);
+const cart = read('cart_' + user, []);
 if (!user) location.replace('my-account.html');
 else if (!cart.length) location.replace('cart.html');
 
-const $ = id => document.getElementById(id);
-const PRICE = { '30ml': 350, '50ml': 500 };   // samakan dengan cart.html
 const subtotal = cart.reduce((t, i) => t + PRICE[i.size] * i.qty, 0);
 const total = () => subtotal + Number($('ship').value);
 
@@ -69,22 +79,36 @@ $('items').innerHTML = cart.map(i => `<div class="item">
   <span>${i.name}<br>${i.size} × ${i.qty}</span>
   <b>NT$${PRICE[i.size] * i.qty}</b>
 </div>`).join('');
+
+const profile = read('users', {})[user] || {};
 $('email').value = user || '';
+$('name').value = profile.name || '';
+$('phone').value = profile.phone || '';
+$('address').value = profile.address || '';
 
 function showTotal() {
   $('total').textContent = `Subtotal NT$${subtotal} + Shipping NT$${$('ship').value} = NT$${total()}`;
 }
 $('ship').onchange = showTotal;
 showTotal();
-
 $('form').onsubmit = e => {
   e.preventDefault();
   const d = new Date(), date = d.toLocaleDateString('en-CA');
-  const orders = read('orders_' + user);
-  orders.unshift({ no: date.replaceAll('-', '') + String(d.getTime()).slice(-9), date, total: total(), imgs: cart.map(i => i.img) });
+  const no = date.replaceAll('-', '') + String(d.getTime()).slice(-9);
+  const orders = read('orders_' + user, []);
+  orders.unshift({ no, date, total: total(), imgs: cart.map(i => i.img) });
   localStorage.setItem('orders_' + user, JSON.stringify(orders));
   localStorage.setItem('cart_' + user, '[]');
-  location.href = 'cart.html';
+
+  const note = 'Your order has been received.';
+
+  document.querySelector('main').innerHTML = `<div class="box center">
+    <h2>Order successful</h2>
+    <p>${note}</p>
+    <p><a class="btn" href="cart.html">View my order</a></p>
+    <h3>Thank you!</h3>
+  </div>`;
+  window.scrollTo(0, 0);
 };
 </script>
 </body>
