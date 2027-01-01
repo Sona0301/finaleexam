@@ -83,11 +83,7 @@ if (!user) location.replace('my-account.html');
 const $ = id => document.getElementById(id);
 const read = k => JSON.parse(localStorage.getItem(k) || '[]');
 const cartKey = 'cart_' + user, orderKey = 'orders_' + user;
-
-let cart = read(cartKey).filter(i => PRODUCTS.some(p => p.name === i.name))
-  .map(i => ({ ...i, img: PRODUCTS.find(p => p.name === i.name).img }));
-if (!cart.length) cart = PRODUCTS.map(p => ({ ...p, qty: 1 }));
-
+let cart=read(cartKey);
 function render() {
   localStorage.setItem(cartKey, JSON.stringify(cart));
   $('items').innerHTML = cart.map((i, n) => `<tr>
