@@ -1,7 +1,0 @@
-<%@ page pageEncoding="UTF-8" %>
-<nav aria-label="網站導覽"><a class="brand" href="index.jsp">CHAPHANG</a>
-<a href="products.jsp">全部商品</a><a href="cart.jsp">購物車</a>
-<a href="orderHistory.jsp">我的訂單</a><a href="board.jsp">留言板</a>
-<a href="contactUs.jsp">聯絡我們</a><a href="member.jsp">會員中心</a>
-<% if("admin".equals(session.getAttribute("role"))&& session.getAttribute("member_id")!=null){ %>
-<a href="adminProducts.jsp">商品管理</a><a href="adminOrders.jsp">訂單管理</a><% } %></nav>

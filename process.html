@@ -1,1 +1,25 @@
-<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=orderHistory.jsp"><title>CHAPHANG</title></head><body><a href="orderHistory.jsp">前往 CHAPHANG</a></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Orders</title>
+<link rel="stylesheet" href="member.css">
+</head>
+<body>
+<nav><a href="cart.html">Cart</a> <a href="my-account.html">My Account</a> <a href="process.html">My Orders</a></nav>
+<main class="card">
+<h1>My Orders</h1>
+<div id="list"></div>
+<p id="msg" role="status"></p>
+</main>
+<script src="member.js"></script>
+<script>
+if (requireLogin()) {
+  const orders = myOrders().reverse();
+  orders.forEach((o) => addRow($("list"), `${o.id} (${o.date})`, `${o.total} NTD`, `order.html?id=${o.id}`));
+  if (!orders.length) say("No orders yet. Add items in your cart to start.");
+}
+</script>
+</body>
+</html>
