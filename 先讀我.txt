@@ -1,0 +1,31 @@
+CHAPHANG　｜　Ａ＋Ｂ＋Ｃ本機彩排版
+
+一、原本就有 chaphangAB 的電腦
+
+1. 停止 Tomcat。保留原本的 chaphangAB 資料夾。新版沿用 chaphang_ab_test，兩個網站會看到同一份測試庫存和會員資料。如要保留原狀，先用 Workbench 匯出備份。
+2. 解壓縮後，用 MySQL Workbench 開啟 05_ABC_test.sql，連上自己的 Local MySQL，整份執行。不要再跑舊的 A、B、C SQL。若中途有紅色錯誤，先檢查 Output 第一個錯誤。
+   這份檔案只處理 chaphang_ab_test，會補上購物車、訂單欄位及其他所需資料表，並加長訂單明細的品名欄位以保存容量。空商品表才會匯入示範商品，已有商品只補三款香水缺少的濃度。
+   最末結果應顯示 chaphang_ab_test，預設有 19 筆規格、16 款商品、6 筆有濃度的香水規格。自行增刪過商品時數字會不同。
+3. 只將 chaphangABC 資料夾複製到 Tomcat 的 webapps 下。確認能找到 webapps/chaphangABC/index.jsp。SQL 和這份說明留在網站資料夾外。
+4. 將原本 webapps/chaphangAB/WEB-INF/db.properties 複製到 webapps/chaphangABC/WEB-INF/。確認 url 包含 /chaphang_ab_test，帳號密碼正確。檔案只留在自己電腦，分享時請排除。
+5. 啟動 Tomcat，開啟 http://localhost:8080/chaphangABC/index.jsp 。若連接埠不同，請改成自己的。GitHub Pages 只能展示靜態內容。
+6. 原本的 ab_demo_admin 可用原密碼登入，已是 admin 請跳過 06。一般會員可以自行註冊，密碼需 8 至 128 字元。舊瀏覽器暫存帳號不會自動加入 MySQL。
+
+二、第一次安裝的組員
+
+使用已裝好 MySQL Connector/J 的 Tomcat 和本機 MySQL。先照上面第 2、3 步操作。沒有 db.properties 時，把 WEB-INF/db.properties.example 複製成同層的 db.properties，用文字編輯器改為自己的 MySQL 帳密，副檔名不可多出 .txt。若出現找不到 com.mysql.cj.jdbc.Driver，請確認 Tomcat 的 lib 已有 MySQL Connector/J，再重啟 Tomcat。
+若需要管理員，僅限自己的空白測試庫，先親自註冊 ab_demo_admin，確認它是唯一帳號，再執行 06_optional_admin.sql，登出重登。已有其他會員時這個腳本會跳過。各台電腦資料分開，沒有共用密碼。
+
+三、彩排順序
+
+□ 登入後，在首頁搜尋 Slow Moment。也可進「全部商品」選 Eau de Parfum (15-20%)，預設會顯示 1 款、2 筆規格。
+□ 加入 30 ml 一瓶及 50 ml 兩瓶。修改數量後要按「更新」。結帳時只勾 50 ml，輸入測試用收件資料。預設 600 × 2 ＋ 運費 60 ＋ 手續費 10 ＝ NT$ 1,270。這是模擬付款，送出會在測試庫建單並扣庫存。
+□ 查看「我的訂單」和「購物車」。50 ml 庫存應少 2，30 ml 留在購物車。可在 Workbench 執行 07_check_only.sql 核對。最後一個結果的四張表都應使用 InnoDB。
+□ 用一般會員確認看不到其他會員的訂單，直接進 adminProducts.jsp 或 adminOrders.jsp 會被拒絕。管理員可在會員中心管理訂單、變更狀態及維護商品。新增一筆獨立測試規格再修改、刪除。已有訂單等關聯資料的商品改用下架。
+□ 留言板連發兩則中文留言，確認帳號及新到舊排序。首頁和 NEWS 頁均可訂閱電子報。用新的無痕視窗測訪客計數，同一個 Session 重新整理不應重複加一。
+
+四、整合範圍
+
+保留 B 版首頁與會員流程，商品分類及商品詳細頁改由 products.jsp 動態顯示。舊靜態購物連結會跳到對應的新頁面。A、B、C 透過 WEB-INF/jspf/db.jspf 使用 openDB()。會員登入共用 member_id、username、role。
+這包供本機測試，未附真實連線密碼、驅動程式或編譯檔。商品評論頁沿用 C 的讀取功能，中文留言請進留言板。組員介紹與心得、正式 Word 說明文件另由小組準備。
+已抽出 JSP 內的 Java 程式碼編譯，以模擬請求和 SQLite 測試主要流程，並做 JavaScript 模擬檢查。請在展示用電腦以 Tomcat 和 MySQL 實測。

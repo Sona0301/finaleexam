@@ -1,0 +1,31 @@
+<%@ page pageEncoding="UTF-8" %>
+<%!
+private static class BasketRow {
+ int id,qty,stock;String title;BigDecimal price;boolean active;
+ BigDecimal cost(){return price.multiply(BigDecimal.valueOf(qty));}
+ boolean available(){return active && qty>0 && stock>=qty && price.signum()>0;}
+}
+private List<BasketRow> readCart(Connection con,int user,Set<Integer> ids,boolean lock)throws SQLException {
+ String sql="SELECT p.product_id,p.product_name,p.capacity,p.price,p.stock,p.is_active,c.quantity FROM cart c JOIN products p ON p.product_id=c.product_id WHERE c.member_id=? ";
+ if(ids!=null)sql+="AND c.product_id IN ("+String.join(",",Collections.nCopies(ids.size(),"?"))+") ";
+ sql+="ORDER BY p.product_id"+(lock?" FOR UPDATE":"");
+ List<BasketRow> rows=new ArrayList<>();
+ try(PreparedStatement ps=con.prepareStatement(sql)){
+  ps.setInt(1,user);int k=2;
+  if(ids!=null)for(int id:ids)ps.setInt(k++,id);
+  try(ResultSet rs=ps.executeQuery()){
+   while(rs.next()){
+    BasketRow r=new BasketRow();r.id=rs.getInt(1);r.title=rs.getString(2);
+    String ml=rs.getString(3);if(ml!=null)r.title+=" · "+ml+" ml";
+    r.price=rs.getBigDecimal(4);r.stock=rs.getInt(5);r.active=rs.getInt(6)==1;r.qty=rs.getInt(7);rows.add(r);
+   }
+  }
+ }
+ return rows;
+}
+String basketVersion(List<BasketRow> rows){
+ StringBuilder v=new StringBuilder();
+ for(BasketRow r:rows)v.append(r.id).append(':').append(r.qty).append(':').append(r.price.toPlainString()).append(':').append(r.title.length()).append(':').append(r.title).append(';');
+ return v.toString();
+}
+%>

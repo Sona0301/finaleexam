@@ -1,0 +1,134 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif
+}
+body {
+    background-color: #f4f2ed;
+    color: #1f2421;
+    padding: 36px 20px;
+}
+.cart-card{
+    max-width: 920px;
+    margin: 0 auto;
+    background-color: #fcfbf8;
+    border: 1px solid #e6e2d8;
+    border-radius: 16px;
+    padding: 32px 36px 28px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+
+}
+.cart-title{
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #1d221f;
+    padding-bottom: 16px;
+    border-bottom: 2px solid #3c5a4b;
+}
+.cart-list{
+    display: flex;
+    flex-direction: column;
+}
+.cart-product{
+   display: flex;
+   align-products: center;
+   justify-content: space-between;
+   gap: 20px;
+   padding: 22px 4px;
+   border-bottom: 1px solid #e7e4dc; 
+}
+.product-details{
+    flex: 1;
+}
+.product-name{
+    font-size: 1rem;
+    font-weight: 700;
+    color: #1f2421;
+    margin-botton: 4px;
+}
+.prooduct-desc{
+    font-size: 0.9rem;
+    color: #6b706c;
+}
+.qty-pill{
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 112px;
+    padding: 6px 14px;
+    border: 1px solid #d5d2ca;
+    border-radius: 999px;
+    background-color: #ffffff;
+    color: #2c312e;
+    font-size: 0.9rem;
+}
+.qty-btn{
+    border: none;
+    background: transparent;
+    color: #4f5451;
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px 4px;
+}
+.qty-btn:hover{
+    color: #1f2421;
+}
+.qty-ccount{
+    font-weight: 500px;
+    min-width: 20px;
+    text-align: center;
+}
+.product-price{
+    min-width: 88px;
+    text-align: right;
+    font-size:  1rem;
+    font-weight: 700;
+    color: #1f2421;
+    white-space: nowrap;
+}
+.car-actions{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 26px;
+    gap: 12px;
+}
+.btn-clear{
+    padding: 11px 22px;
+    border: 1px solid #d5d2ca;
+    border-radius: 8px;
+    background-color: #ffffff;
+    color: #1f2421;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-clear:hover{
+    background-color: #f4f2ed;
+}
+.btn-next{
+    padding: 11px 24px;
+    border: none;
+    border-radius: 8px;
+    background-color: #3c5a4b;
+    color: #ffffff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+.btn-next:hover{
+    background-color: #314b3e;
+}
+@media (max-width: 600px){
+    .cart-card{
+        padding: 22px 18px;
+    }
+    .cart-product{
+        flex-wrap: wrap;
+    }
+}
+.product-details{
+    flex: 1 1 100%;
+}
