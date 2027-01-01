@@ -2,11 +2,12 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Home Fragrance - CHAPHANG</title>
+  <title>Fragrance - CHAPHANG</title>
   <link rel="stylesheet" href="candle.css">
 </head>
 <body>
 
+<<<<<<< HEAD
   <header>
     <h1><a href="index.html">CHAPHANG</a></h1>
     <div class="nav-bar">
@@ -19,96 +20,341 @@
       <div class="icons">
         <a href="my-account.html">👤</a>
         <a href="cart.html">🛒</a>
+=======
+<header>
+  <h1><a href="index.html">CHAPHANG</a></h1>
+  <div class="nav-bar">
+    <nav>
+      <a href="experience.html">Experience</a>
+      <a href="fragranceHome.html" class="active">Fragrance</a>
+      <a href="candles.html">Candles</a>
+      <a href="home-fragrance.html">Home Fragrance</a>
+    </nav>
+    <div class="icons">
+      <a href="my-account.html">👤</a>
+      <a href="cart.html">🛒</a>
+    </div>
+  </div>
+</header>
+
+<div class="banner">
+  <h2>Fragrance</h2>
+  <p>Home / Fragrance</p>
+</div>
+
+<main class="container">
+
+  <aside class="sidebar">
+    <h3>Filter</h3>
+
+    <div class="filter-box">
+      <h4>Aroma Styles</h4>
+      <label>
+        <input type="checkbox" name="aroma" value="soft">
+        Soft &amp; Romantic
+      </label>
+      <label>
+        <input type="checkbox" name="aroma" value="fresh">
+        Fresh &amp; Casual
+      </label>
+      <label>
+        <input type="checkbox" name="aroma" value="grounded">
+        Grounded &amp; Intellectual
+      </label>
+    </div>
+
+    <div class="filter-box">
+      <h4>Price</h4>
+      <label>
+        <input type="radio" name="price" value="low">
+        Low - High
+      </label>
+      <label>
+        <input type="radio" name="price" value="high">
+        High - Low
+      </label>
+      <label>
+        <input type="radio" name="price" value="custom">
+        Custom
+      </label>
+
+      <div class="min-max">
+        <input type="number" id="minPrice" placeholder="min">
+        <input type="number" id="maxPrice" placeholder="max">
+      </div>
+
+      <button class="apply-btn" onclick="applyFilter()">Apply</button>
+      <button onclick="resetFilters()" style="width: 100%; padding: 8px; margin-top: 8px; background: none; border: 1px solid #DFD8CE; cursor: pointer;">Reset</button>
+    </div>
+  </aside>
+
+  <section class="products">
+
+    <!-- Recommended Fragrance -->
+    <div class="rec-section" id="recSection">
+      <div class="rec-header">
+        <div class="rec-title">
+          <h3>Recommended Fragrance</h3>
+          <button class="arrow-btn" onclick="moveSlide(-1)">&lt;</button>
+          <button class="arrow-btn" onclick="moveSlide(1)">&gt;</button>
+        </div>
+        <div class="dots">
+          <span class="dot active" onclick="goToSlide(0)"></span>
+          <span class="dot" onclick="goToSlide(1)"></span>
+          <span class="dot" onclick="goToSlide(2)"></span>
+        </div>
+      </div>
+
+      <div class="rec-track" id="recTrack">
+
+        <div class="slide">
+          <a href="SlowMoment.html" class="slide-img-link">
+            <img src="fragrance.png" alt="Slow Moment">
+            <span class="view-label">View Details</span>
+          </a>
+          <div class="slide-info">
+            <h4>Slow Moment</h4>
+            <p class="desc">A soft and romantic fragrance for a peaceful moment.</p>
+            <p class="slide-price">From NT$ 400.00</p>
+            <button onclick="location.href='SlowMoment.html'">
+              View Product
+            </button>
+          </div>
+        </div>
+
+        <div class="slide">
+          <a href="MorningDew.html" class="slide-img-link">
+            <img src="fragrance.png" alt="Morning Dew">
+            <span class="view-label">View Details</span>
+          </a>
+          <div class="slide-info">
+            <h4>Morning Dew</h4>
+            <p class="desc">A fresh fragrance inspired by the morning air.</p>
+            <p class="slide-price">From NT$ 350.00</p>
+            <button onclick="location.href='MorningDew.html'">
+              View Product
+            </button>
+          </div>
+        </div>
+
+        <div class="slide">
+          <a href="QuietWoods.html" class="slide-img-link">
+            <img src="fragrance.png" alt="Quiet Woods">
+            <span class="view-label">View Details</span>
+          </a>
+          <div class="slide-info">
+            <h4>Quiet Woods</h4>
+            <p class="desc">A calm fragrance inspired by nature and trees.</p>
+            <p class="slide-price">From NT$ 450.00</p>
+            <button onclick="location.href='QuietWoods.html'">
+              View Product
+            </button>
+          </div>
+        </div>
+
+>>>>>>> af1c718 (Update product page and filter section)
       </div>
     </div>
-  </header>
 
-  <div class="banner">
-    <h2>Fragrance</h2>
-    <p>Home / fragrance</p>
+    <div class="search-box">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search"
+        oninput="applyFilter()"
+      >
+    </div>
+
+    <div class="grid" id="productGrid">
+
+      <div class="card" data-aroma="soft" data-price="400">
+        <a href="SlowMoment.html" class="card-img-link">
+          <img src="fragrance.png" alt="Slow Moment">
+          <span class="view-label">View Details</span>
+        </a>
+        <div class="card-info">
+          <div>
+            <h4>
+              <a href="SlowMoment.html" class="product-link">
+                Slow Moment
+              </a>
+            </h4>
+            <p>30ml NT$ 400.00</p>
+            <p>50ml NT$ 600.00</p>
+          </div>
+          <button onclick="location.href='SlowMoment.html'">
+            View Product
+          </button>
+        </div>
+      </div>
+
+      <div class="card" data-aroma="fresh" data-price="350">
+        <a href="MorningDew.html" class="card-img-link">
+          <img src="fragrance.png" alt="Morning Dew">
+          <span class="view-label">View Details</span>
+        </a>
+        <div class="card-info">
+          <div>
+            <h4>
+              <a href="MorningDew.html" class="product-link">
+                Morning Dew
+              </a>
+            </h4>
+            <p>30ml NT$ 350.00</p>
+            <p>50ml NT$ 550.00</p>
+          </div>
+          <button onclick="location.href='MorningDew.html'">
+            View Product
+          </button>
+        </div>
+      </div>
+
+      <div class="card" data-aroma="grounded" data-price="450">
+        <a href="QuietWoods.html" class="card-img-link">
+          <img src="fragrance.png" alt="Quiet Woods">
+          <span class="view-label">View Details</span>
+        </a>
+        <div class="card-info">
+          <div>
+            <h4>
+              <a href="QuietWoods.html" class="product-link">
+                Quiet Woods
+              </a>
+            </h4>
+            <p>30ml NT$ 450.00</p>
+            <p>50ml NT$ 650.00</p>
+          </div>
+          <button onclick="location.href='QuietWoods.html'">
+            View Product
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</main>
+
+<footer>
+  <h1>CHAPHANG</h1>
+
+  <h4>About Us</h4>
+  <div class="line"></div>
+  <div class="f1">
+    <p>Discover the beauty of tea-inspired fragrances.</p>
   </div>
 
-  <main class="container">
-    
-    <!-- Left Filter -->
-    <aside class="sidebar">
-      <h3>Filter</h3>
+  <h2>Information</h2>
+  <div class="line2"></div>
 
-      <div class="filter-box">
-        <h4>Categories</h4>
-        <label><input type="checkbox"> Eau de Parfum</label>
-        <label><input type="checkbox"> Body Mist</label>
-        <label><input type="checkbox"> Parfum</label>
-        <label><input type="checkbox"> Fragrance Oils</label>
-        <label><input type="checkbox"> Scented Sachets</label>
-      </div>
+  <div class="follow">Follow Us</div>
+  <div class="line3"></div>
 
-      <div class="filter-box">
-        <h4>Aroma Styles</h4>
-        <label><input type="checkbox"> Soft &amp; Romantic</label>
-        <label><input type="checkbox"> Fresh &amp; Casual</label>
-        <label><input type="checkbox"> Grounded &amp; Intellectual</label>
-      </div>
+  <div class="contact">Contact Us</div>
+  <div class="line4"></div>
+</footer>
 
-      <div class="filter-box">
-        <h4>Price</h4>
-        <label><input type="radio" name="price"> Low - High</label>
-        <label><input type="radio" name="price"> High - Low</label>
-        <label><input type="radio" name="price"> Custom</label>
-        <div class="min-max">
-          <input type="number" placeholder="min">
-          <input type="number" placeholder="max">
-        </div>
-        <button class="apply-btn">Apply</button>
-      </div>
-    </aside>
+<script>
+function applyFilter() {
+  const products = Array.from(document.querySelectorAll(".card"));
+  const selectedAromas = Array.from(
+    document.querySelectorAll('input[name="aroma"]:checked')
+  ).map(input => input.value);
 
-    <!-- Right Products -->
-    <section class="products">
-      <div class="search-box">
-        <input type="text" placeholder="Search">
-      </div>
+  const searchText = document.getElementById("searchInput")
+    .value.toLowerCase();
 
-      <div class="grid">
-        <div class="card" onclick="location.href='SlowMoment.html'">
-          <img src="fragrance.png" alt="Slow Monent">
-          <div class="card-info">
-            <div>
-              <h4>Slow Moment</h4>
-              <p>30ml NT$ 400.00</p>
-              <p>50ml NT$ 600.00</p>
-            </div>
-            <button>View Product</button>
-          </div>
-        </div>
+  const priceType = document.querySelector('input[name="price"]:checked');
 
-        <div class="card" onclick="location.href='MorningDew.html'">
-          <img src="fragrance.png" alt="Morning Dew">
-          <div class="card-info">
-            <div>
-              <h4>Morning Dew</h4>
-              <p>30ml NT$ 350.00</p>
-              <p>50ml NT$ 550.00</p>
-            </div>
-            <button>View Product</button>
-          </div>
-        </div>
+  const minPrice = document.getElementById("minPrice").value;
+  const maxPrice = document.getElementById("maxPrice").value;
 
-        <div class="card" onclick="location.href='QuietWoods.html'">
-          <img src="fragrance.png" alt="Quiet Woods">
-          <div class="card-info">
-            <div>
-              <h4>Quiet Woods</h4>
-              <p>30ml NT$ 450.00</p>
-              <p>50ml NT$ 650.00</p>
-            </div>
-            <button>View Product</button>
-          </div>
-        </div>
-      </div>
-    </section>
+  products.forEach(product => {
+    const aroma = product.dataset.aroma;
+    const price = Number(product.dataset.price);
+    const name = product.querySelector("h4").textContent.toLowerCase();
 
-  </main>
+    const aromaMatch =
+      selectedAromas.length === 0 || selectedAromas.includes(aroma);
+
+    const searchMatch = name.includes(searchText);
+
+    let priceMatch = true;
+
+    if (priceType && priceType.value === "custom") {
+      if (minPrice !== "") {
+        priceMatch = priceMatch && price >= Number(minPrice);
+      }
+      if (maxPrice !== "") {
+        priceMatch = priceMatch && price <= Number(maxPrice);
+      }
+    }
+
+    product.style.display =
+      aromaMatch && searchMatch && priceMatch ? "" : "none";
+  });
+
+  if (priceType && priceType.value !== "custom") {
+    products.sort((a, b) => {
+      const priceA = Number(a.dataset.price);
+      const priceB = Number(b.dataset.price);
+
+      return priceType.value === "low"
+        ? priceA - priceB
+        : priceB - priceA;
+    });
+
+    const grid = document.getElementById("productGrid");
+    products.forEach(product => grid.appendChild(product));
+  }
+}
+
+var current = 0;
+
+function moveSlide(step) {
+  goToSlide(current + step);
+}
+
+function goToSlide(n) {
+  var slides = document.querySelectorAll("#recTrack .slide");
+  var dots = document.querySelectorAll("#recSection .dot");
+
+  current = n;
+
+  if (current >= slides.length) {
+    current = 0;
+  }
+
+  if (current < 0) {
+    current = slides.length - 1;
+  }
+
+  document.getElementById("recTrack").scrollLeft =
+    current * (slides[0].offsetWidth + 20);
+
+  for (var i = 0; i < dots.length; i++) {
+    dots[i].className = "dot";
+  }
+
+  dots[current].className = "dot active";
+}
+
+
+function resetFilters() {
+   document.querySelectorAll('input[name="aroma"]').forEach(input => {
+      input.checked = input.value === "all";
+   });
+
+   var priceButtons = document.getElementsByName("price");
+   for (var i = 0; i < priceButtons.length; i++) {
+      priceButtons[i].checked = false;
+   }
+
+   document.getElementById("minPrice").value = "";
+   document.getElementById("maxPrice").value = "";
+   document.getElementById("searchInput").value = "";
+      applyFilter();
+}
+</script>
 
 </body>
 </html>
