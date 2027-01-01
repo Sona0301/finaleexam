@@ -84,13 +84,8 @@ $('items').onchange = e => {
   render();
 };
 $('clear').onclick = () => { cart = []; render(); };
-$('checkout').onclick = () => {
-  const d = new Date(), date = d.toLocaleDateString('en-CA');
-  const orders = read(orderKey, []);
-  orders.unshift({ no: date.replaceAll('-', '') + String(d.getTime()).slice(-9), date, total: sum(), imgs: cart.map(i => i.img) });
-  save(orderKey, orders);
-  cart = []; render();
-};
+$('checkout').onclick = () => { location.href = 'checkout.html'; };
+
 render();
 </script>
 </body>
