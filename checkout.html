@@ -17,7 +17,6 @@ main{max-width:700px;margin:30px auto;padding:0 16px}
 input,select{display:block;width:100%;padding:10px;margin:6px 0 14px;border:1px solid #bba880;background:#fffdf7;font:inherit}
 .actions{display:flex;justify-content:space-between;gap:10px}
 button,.btn{background:#c9a233;border:0;border-radius:4px;padding:12px 22px;font:inherit;color:#2b1a17;cursor:pointer;text-decoration:none}
-button:disabled{opacity:.5}
 .center{text-align:center}
 </style>
 </head>
@@ -46,63 +45,3 @@ button:disabled{opacity:.5}
       <option>Cash on delivery</option>
       <option>Credit card</option>
     </select></label>
-    <h3 id="total"></h3>
-    <div class="actions">
-      <a class="btn" href="cart.html">Back to cart</a>
-      <button id="order">Place order</button>
-    </div>
-  </div>
-</form>
-</main>
-<script>
-const PRICE = { '30ml': 350, '50ml': 500, '200g': 450, '100ml': 400 };
-const $ = id => document.getElementById(id);
-const read = (k, d) => JSON.parse(localStorage.getItem(k) || JSON.stringify(d));
-
-const user = localStorage.getItem('currentUser');
-const cart = read('cart_' + user, []);
-if (!user) location.replace('my-account.html');
-else if (!cart.length) location.replace('cart.html');
-
-const subtotal = cart.reduce((t, i) => t + PRICE[i.size] * i.qty, 0);
-const total = () => subtotal + Number($('ship').value);
-
-$('items').innerHTML = cart.map(i => `<div class="item">
-  <img src="${i.img}" alt="${i.name}">
-  <span>${i.name}<br>${i.size} × ${i.qty}</span>
-  <b>NT$${PRICE[i.size] * i.qty}</b>
-</div>`).join('');
-
-const profile = read('users', {})[user] || {};
-$('email').value = user || '';
-$('name').value = profile.name || '';
-$('phone').value = profile.phone || '';
-$('address').value = profile.address || '';
-
-function showTotal() {
-  $('total').textContent = `Subtotal NT$${subtotal} + Shipping NT$${$('ship').value} = NT$${total()}`;
-}
-$('ship').onchange = showTotal;
-showTotal();
-$('form').onsubmit = e => {
-  e.preventDefault();
-  const d = new Date(), date = d.toLocaleDateString('en-CA');
-  const no = date.replaceAll('-', '') + String(d.getTime()).slice(-9);
-  const orders = read('orders_' + user, []);
-  orders.unshift({ no, date, total: total(), imgs: cart.map(i => i.img) });
-  localStorage.setItem('orders_' + user, JSON.stringify(orders));
-  localStorage.setItem('cart_' + user, '[]');
-
-  const note = 'Your order has been received.';
-
-  document.querySelector('main').innerHTML = `<div class="box center">
-    <h2>Order successful</h2>
-    <p>${note}</p>
-    <p><a class="btn" href="cart.html">View my order</a></p>
-    <h3>Thank you!</h3>
-  </div>`;
-  window.scrollTo(0, 0);
-};
-</script>
-</body>
-</html>
