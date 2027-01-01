@@ -11,22 +11,18 @@ header{text-align:center;padding:18px;border-bottom:1px solid #d9c7a3;background
 header h1{margin:0;letter-spacing:6px;font-weight:400}
 nav a{margin:0 10px;color:#2b1a17;text-decoration:none}
 main{max-width:1100px;margin:30px auto;padding:0 12px}
-.box{background:#fffaf0;padding:20px}
+.box{background:#fffaf0;padding:20px;margin-bottom:20px}
 button,.btn{background:#c9a233;border:0;border-radius:4px;padding:12px 22px;font:inherit;color:#2b1a17;cursor:pointer;text-decoration:none}
 button:disabled{opacity:.5}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{padding:8px 4px;border-bottom:1px solid #e6d8ba;text-align:left;vertical-align:middle}
-td:first-child{word-break:break-all}
 td img{width:32px;height:32px;object-fit:cover;margin:1px}
+#items img{width:64px;height:64px}
 td button{padding:6px 10px;margin:2px}
-.items{display:flex;flex-wrap:wrap;justify-content:center;gap:24px;text-align:center;margin:24px 0}
-.items > div{width:200px}
-.items img{width:100%;aspect-ratio:1;object-fit:cover}
-.qty{display:flex;justify-content:center;align-items:center;gap:14px}
-.qty button{width:36px;height:36px;padding:0;font-size:20px}
-.actions{display:flex;flex-wrap:wrap;gap:10px}
+.qty{white-space:nowrap}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .actions .right{margin-left:auto}
-@media (max-width:600px){table{font-size:10px}th,td{padding:6px 2px}td img{width:20px;height:20px}}
+@media (max-width:600px){table{font-size:10px}th,td{padding:6px 2px}td img{width:20px;height:20px}#items img{width:36px;height:36px}td button{padding:4px 6px}}
 </style>
 </head>
 <body>
@@ -38,14 +34,25 @@ td button{padding:6px 10px;margin:2px}
 <div class="box">
   <h2>My Shopping Cart</h2>
   <table>
-    <thead><tr><th>Order No.</th><th>Date</th><th>Items</th><th>Total</th><th>Order</th><th>Payment</th><th>Shipping</th><th>Status</th></tr></thead>
-    <tbody id="orders"></tbody>
+    <thead><tr><th>Item</th><th>Product</th><th>Size</th><th>Price</th><th>Quantity</th><th>Total</th></tr></thead>
+    <tbody id="items"></tbody>
   </table>
-  <div class="items" id="items"></div>
+  <h3 id="total"></h3>
   <div class="actions">
     <a class="btn" href="MorningDew.html">Back to shop</a>
     <button id="clear">Clear cart</button>
     <button class="right" id="checkout">Checkout</button>
+  </div>
+</div>
+
+<div class="box">
+  <h2>Order History</h2>
+  <table>
+    <thead><tr><th>Order No.</th><th>Date</th><th>Items</th><th>Total</th><th>Order</th><th>Payment</th><th>Shipping</th><th>Status</th></tr></thead>
+    <tbody id="orders"></tbody>
+  </table>
+  <div class="actions">
+    <button id="clearHistory">Clear order history</button>
   </div>
 </div>
 </main>
@@ -55,6 +62,7 @@ const PRODUCTS = [
   { name: 'CANDLE', img: 'image/c3.jpg', size: '200g' },
   { name: 'HOME FRAGRANCE', img: 'cart2.jpeg', size: '100ml' }
 ];
+const PRICE = { '30ml': 350, '50ml': 500, '200g': 450, '100ml': 400 };
 const OLD = {
   'morning-dew.jpg': 'image/4.png',
   'quiet-woods.jpg': 'image/c3.jpg',
@@ -63,7 +71,6 @@ const OLD = {
   'candle.jpg': 'image/c3.jpg',
   'home-fragrance.jpg': 'cart2.jpeg'
 };
-// Order, Payment, Shipping, tombol
 const STATES = {
   pay:    ['Confirmed', 'Unpaid', 'Preparing', [['Pay', 'ship'], ['Cancel', 'cancel']]],
   ship:   ['Confirmed', 'Paid', 'Shipped', [['Received', 'done']]],
@@ -83,18 +90,21 @@ if (!cart.length) cart = PRODUCTS.map(p => ({ ...p, qty: 1 }));
 
 function render() {
   localStorage.setItem(cartKey, JSON.stringify(cart));
-  $('items').innerHTML = cart.map((i, n) => `<div>
-    <img src="${i.img}" alt="${i.name}">
-    <p>${i.name}<br>${i.size}</p>
-    <div class="qty">
+  $('items').innerHTML = cart.map((i, n) => `<tr>
+    <td><img src="${i.img}" alt="${i.name}"></td>
+    <td>${i.name}</td><td>${i.size}</td><td>NT$${PRICE[i.size]}</td>
+    <td class="qty">
       <button data-n="${n}" data-step="-1" aria-label="Less">−</button>
-      <span>${i.qty}</span>
+      ${i.qty}
       <button data-n="${n}" data-step="1" aria-label="More">+</button>
-    </div>
-  </div>`).join('') || '<p>Your cart is empty.</p>';
+    </td>
+    <td>NT$${PRICE[i.size] * i.qty}</td>
+  </tr>`).join('') || '<tr><td colspan="6">Your cart is empty.</td></tr>';
+  $('total').textContent = 'Total: NT$' + cart.reduce((t, i) => t + PRICE[i.size] * i.qty, 0);
   $('checkout').disabled = !cart.length;
 
-  $('orders').innerHTML = read(orderKey).map(o => {
+  const orders = read(orderKey);
+  $('orders').innerHTML = orders.map(o => {
     const [order, payment, shipping, buttons] = STATES[o.state || 'pay'];
     return `<tr>
       <td>${o.no}</td><td>${o.date}</td>
@@ -103,6 +113,7 @@ function render() {
       <td>${buttons.map(([label, to]) => `<button data-no="${o.no}" data-to="${to}">${label}</button>`).join('') || order}</td>
     </tr>`;
   }).join('') || '<tr><td colspan="8">No orders yet.</td></tr>';
+  $('clearHistory').disabled = !orders.length;
 }
 
 $('items').onclick = e => {
@@ -117,6 +128,11 @@ $('orders').onclick = e => {
   const orders = read(orderKey);
   orders.find(o => o.no === no).state = to;
   localStorage.setItem(orderKey, JSON.stringify(orders));
+  render();
+};
+$('clearHistory').onclick = () => {
+  if (!confirm('Delete all order history?')) return;
+  localStorage.removeItem(orderKey);
   render();
 };
 $('clear').onclick = () => { cart = []; render(); };
