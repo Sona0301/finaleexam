@@ -2,248 +2,69 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>my-account</title>
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; font-family: Georgia, serif; background: #FAF5E9; color: #372C24; }
-  nav { display: flex; justify-content: space-between; padding: 18px; border-bottom: 1px solid #e3d9c6; }
-  a { color: #8a5a2b; }
-  nav a { color: #372C24; text-decoration: none; }
-  main { max-width: 900px; margin: auto; padding: 24px 16px; }
-  form { max-width: 340px; margin: auto; }
-  input, select { display: block; width: 100%; margin: 4px 0 12px; padding: 9px; font: inherit; }
-  button { padding: 9px 20px; font: inherit; color: #372C24; background: #E8BD59; border: 0; border-radius: 4px; cursor: pointer; }
-  .tabs { display: flex; margin-top: 14px; }
-  .tabs button { flex: 1; background: #eee6d6; border-radius: 0; }
-  .tabs button.active { background: #fff; font-weight: bold; }
-  .box { background: #fff; padding: 16px; overflow-x: auto; margin-bottom: 16px; }
-  .actions { display: flex; justify-content: space-between; margin-top: 12px; }
-  table { width: 100%; border-collapse: collapse; }
-  th, td { padding: 10px; border-bottom: 1px solid #e3d9c6; text-align: left; }
-  .products { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; }
-  .item { width: 200px; text-align: center; }
-  .item img { width: 100%; height: 200px; object-fit: contain; }
+*{box-sizing:border-box}
+body{margin:0;font-family:Georgia,"Noto Serif TC",serif;background:#f5ead6;color:#2b1a17}
+header{text-align:center;padding:18px;border-bottom:1px solid #d9c7a3;background:#efe0c3}
+header h1{margin:0;letter-spacing:6px;font-weight:400}
+nav a{margin:0 10px;color:#2b1a17;text-decoration:none}
+main{max-width:900px;margin:30px auto;padding:0 16px}
+.box{background:#fffaf0;padding:24px;margin-bottom:20px}
+.narrow{max-width:420px;margin:auto}
+input{width:100%;padding:10px;margin:6px 0 14px;border:1px solid #bba880;background:#fffdf7;font:inherit}
+button{background:#c9a233;border:0;border-radius:4px;padding:12px 22px;font:inherit;color:#2b1a17;cursor:pointer}
+.link{background:none;padding:0;text-decoration:underline}
 </style>
 </head>
 <body>
-<nav><a href="index.html">CHAPHANG</a><a href="my-account.html">🛒</a></nav>
-<main>
-  <form id="login">
-    <h1>Member Login</h1>
-    <label>Email<input name="email" type="email" required></label>
-    <label>Password<input name="password" type="password" required></label>
-    <button>Login</button>
-    <p>Not a member? <a href="#" data-go="register">Register</a></p>
-    <p><a href="#" data-go="reset">Forgot password?</a></p>
+<header>
+  <h1>CHAPHANG</h1>
+  <nav><a href="MorningDew.html">Fragrance</a><a href="my-account.html">👤 Login</a><a href="cart.html">🛒</a></nav>
+</header>
+<main><div class="box narrow">
+  <h2 id="title">Member Login</h2>
+  <form id="form">
+    <label>Email<input type="email" id="email" required></label>
+    <label>Password<input type="password" id="password" minlength="6" required></label>
+    <button id="submit">Login</button>
   </form>
-
-  <form id="register" hidden>
-    <h1>Register</h1>
-    <label>Full Name<input name="fullname" required></label>
-    <label>Email<input name="email" type="email" required></label>
-    <label>Phone<input name="phone" type="tel" required></label>
-    <label>Password<input name="password" type="password" required></label>
-    <label>Address<input name="address" required></label>
-    <button>Create Account</button>
-    <p>Already a member? <a href="#" data-go="login">Login</a></p>
-  </form>
-
-  <form id="reset" hidden>
-    <h1>Reset Password</h1>
-    <label>Registered Email<input name="email" type="email" required></label>
-    <label>New Password<input name="password" type="password" required></label>
-    <button>Save and Login</button>
-    <p><a href="#" data-go="login">Back to Login</a></p>
-  </form>
-
-  <section id="account" hidden>
-    <a href="#" id="logout">Log out</a>
-    <div class="tabs">
-      <button id="tabOrders">Orders</button><button id="tabProfile">Profile</button>
-    </div>
-    <div class="box" id="panel"></div>
-
-    <div class="box">
-      <h2>Shopping Cart</h2>
-      <div class="products">
-        <div class="item">
-          <img src="fragrance.png" alt="Morning Dew">
-          <p>MORNING DEW</p>
-          <select><option value="350">30ml</option><option value="550">50ml</option></select>
-          <button data-name="MORNING DEW">Add Product</button>
-        </div>
-        <div class="item">
-          <img src="fragrance.png" alt="Quiet Woods">
-          <p>QUIET WOODS</p>
-          <select><option value="400">30ml</option><option value="600">50ml</option></select>
-          <button data-name="QUIET WOODS">Add Product</button>
-        </div>
-        <div class="item">
-          <img src="fragrance.png" alt="Slow Moment">
-          <p>SLOW MOMENT</p>
-          <select><option value="400">30ml</option><option value="600">50ml</option></select>
-          <button data-name="SLOW MOMENT">Add Product</button>
-        </div>
-      </div>
-      <div id="cart"></div>
-      <div class="actions">
-        <button id="clear">Clear Cart</button>
-        <button id="checkout">Checkout</button>
-      </div>
-    </div>
-  </section>
-  <p id="msg" role="status"></p>
-</main>
-
+  <p><span id="ask">Not a member?</span> <button class="link" id="switch">Register</button></p>
+  <p id="msg" role="alert"></p>
+</div></main>
 <script>
-const $ = (id) => document.getElementById(id);
-const read = (k, d) => JSON.parse(localStorage.getItem(k)) ?? d;
-const write = (k, v) => localStorage.setItem(k, JSON.stringify(v));
-const say = (message) => $("msg").textContent = message;
-const me = () => read("chapang_session", null);
-const cart = () => { const c = read("chapang_cart", []); return Array.isArray(c) ? c : []; };
-const myOrders = () => read("chapang_orders", {})[me().email] || [];
-const sum = (items) => items.reduce((t, i) => t + i.qty * i.price, 0);
-const describe = (i) => `${i.name} ${i.size || ""} x ${i.qty} = NT$${i.qty * i.price}`;
-
-if (!Array.isArray(read("chapang_cart", []))) localStorage.removeItem("chapang_cart");
-
-async function hash(value) {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
-  return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
+const $ = id => document.getElementById(id);
+let register = false;
+$('switch').onclick = () => {
+  register = !register;
+  $('title').textContent = register ? 'Register' : 'Member Login';
+  $('submit').textContent = register ? 'Register' : 'Login';
+  $('ask').textContent = register ? 'Already a member?' : 'Not a member?';
+  $('switch').textContent = register ? 'Login' : 'Register';
+  $('msg').textContent = '';
+};
+async function hash(text) {
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, '0')).join('');
 }
-
-function addLine(parent, message) {
-  const p = document.createElement("p");
-  p.textContent = message;
-  parent.append(p);
-}
-
-function showPage(id) {
-  ["login", "register", "reset", "account"].forEach(p => $(p).hidden = p !== id);
-  say("");
-}
-
-function tab(id) {
-  ["tabOrders", "tabProfile"].forEach(t => $(t).classList.toggle("active", t === id));
-}
-
-function showCart() {
-  const items = cart();
-  $("cart").textContent = "";
-  if (!items.length) return addLine($("cart"), "Your cart is empty.");
-  items.forEach(i => addLine($("cart"), describe(i)));
-  addLine($("cart"), "Total: NT$" + sum(items));
-}
-
-function showOrders() {
-  tab("tabOrders");
-  $("panel").innerHTML = `<table>
-    <thead><tr><th>Order No.</th><th>Date</th><th>Total</th><th>Order</th><th>Payment</th><th>Shipping</th><th></th></tr></thead>
-    <tbody id="rows"></tbody></table>`;
-  const orders = [...myOrders()].reverse();
-  if (!orders.length) $("rows").insertRow().insertCell().textContent = "No orders yet.";
-
-  orders.forEach(o => {
-    // simulasi status pengiriman berdasarkan umur pesanan
-    const minutes = (Date.now() - new Date(o.date)) / 60000;
-    const shipping = minutes < 1 ? "Preparing" : minutes < 2 ? "Shipped" : "Arrived";
-    const payment = o.payment === "Credit Card" ? "Paid" : "Unpaid";
-
-    const row = $("rows").insertRow();
-    [o.date.replace(/\D/g, ""), new Date(o.date).toLocaleDateString("en-CA"), "NT$" + sum(o.items), "Confirmed", payment, shipping]
-      .forEach(value => row.insertCell().textContent = value);
-
-    const detail = $("rows").insertRow();
-    detail.hidden = true;
-    const cell = detail.insertCell();
-    cell.colSpan = 7;
-    o.items.forEach(i => addLine(cell, describe(i)));
-    if (o.payment) addLine(cell, `${o.fullname} | ${o.phone} | ${o.address} | ${o.payment}`);
-
-    const view = document.createElement("button");
-    view.textContent = "View";
-    view.onclick = () => detail.hidden = !detail.hidden;
-    row.insertCell().append(view);
-  });
-}
-
-function showProfile() {
-  tab("tabProfile");
-  const u = read("chapang_users", {})[me().email];
-  $("panel").textContent = [u.name, u.email, u.phone, u.address].filter(Boolean).join(" | ");
-}
-
-function openAccount() {
-  if (!me()) return;
-  showPage("account");
-  showOrders();
-  showCart();
-}
-
-document.querySelectorAll("[data-go]").forEach(link => link.onclick = (e) => {
+$('form').onsubmit = async e => {
   e.preventDefault();
-  showPage(link.dataset.go);
-});
-
-document.querySelectorAll("form").forEach(form => form.onsubmit = async (e) => {
-  e.preventDefault();
-  const f = form.elements;
-  const email = f.email.value.trim().toLowerCase();
-  const pass = await hash(email + f.password.value);
-  const users = read("chapang_users", {});
-  const user = users[email];
-
-  if (form.id === "login") {
-    if (!user) return say("This email is not registered in this browser.");
-    if (user.pass !== pass) return say("Wrong password. Click Forgot password.");
-  } else if (form.id === "register") {
-    if (user) return say("This email is already registered.");
-    users[email] = { name: f.fullname.value.trim(), email, pass, phone: f.phone.value, address: f.address.value };
+  const email = $('email').value.trim().toLowerCase();
+  const pass = await hash($('password').value);
+  const users = JSON.parse(localStorage.getItem('users') || '{}');
+  if (register) {
+    if (users[email]) return $('msg').textContent = 'Email already registered. Please log in.';
+    users[email] = pass;
+    localStorage.setItem('users', JSON.stringify(users));
+    $('switch').click();
+    $('msg').textContent = 'Registered. Please log in.';
   } else {
-    if (!user) return say("This email is not registered in this browser.");
-    user.pass = pass;
+    if (users[email] !== pass) return $('msg').textContent = 'Wrong email or password.';
+    localStorage.setItem('currentUser', email);
+    location.href = 'cart.html';
   }
-  write("chapang_users", users);
-  write("chapang_session", { name: users[email].name, email });
-  form.reset();
-  openAccount();
-});
-
-document.querySelectorAll("[data-name]").forEach(btn => btn.onclick = () => {
-  const name = btn.dataset.name;
-  const option = btn.parentElement.querySelector("select").selectedOptions[0];
-  const size = option.text;
-  const items = cart();
-  const found = items.find(i => i.name === name && i.size === size);
-  if (found) found.qty++;
-  else items.push({ name, size, price: Number(option.value), qty: 1 });
-  write("chapang_cart", items);
-  say("");
-  showCart();
-});
-
-$("clear").onclick = () => {
-  write("chapang_cart", []);
-  say("");
-  showCart();
 };
-
-$("checkout").onclick = () => {
-  if (!cart().length) return say("Your cart is empty.");
-  location.href = "checkout.html";
-};
-
-$("tabOrders").onclick = showOrders;
-$("tabProfile").onclick = showProfile;
-$("logout").onclick = (e) => {
-  e.preventDefault();
-  localStorage.removeItem("chapang_session");
-  location.reload();
-};
-
-openAccount();
 </script>
 </body>
 </html>
