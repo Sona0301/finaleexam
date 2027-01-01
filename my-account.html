@@ -191,4 +191,20 @@ $("logout").onclick = (e) => {
 openAccount();
 </script>
 </body>
+ <button onclick="buy('Morning Dew', 590)">Buy Now</button>
+
+<script>
+function buy(name, price) {
+  const user = JSON.parse(localStorage.getItem("chapang_session"));
+  if (!user) { location.href = "my-account.html"; return; }
+
+  const all = JSON.parse(localStorage.getItem("chapang_orders")) || {};
+  (all[user.email] ??= []).push({
+    date: new Date().toISOString(),
+    items: [{ name, qty: 1, price }]
+  });
+  localStorage.setItem("chapang_orders", JSON.stringify(all));
+  alert("Order saved!");
+}
+</script>
 </html>
