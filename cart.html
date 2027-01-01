@@ -41,6 +41,12 @@ td img{width:44px;height:44px;object-fit:cover;margin-right:4px}
 <div class="box">
   <h2>Shopping Cart</h2>
   <div class="items" id="items"></div>
+
+  <p>Add product:
+    <button data-add="MORNING DEW">+ Morning Dew</button>
+    <button data-add="QUIET WOODS">+ Quiet Woods</button>
+    <button data-add="SLOW MOMENT">+ Slow Moment</button>
+  </p>        
   <h3 id="total"></h3>
   <div class="actions">
     <a class="btn" href="MorningDew.html">Back to shop</a>
@@ -85,7 +91,14 @@ $('items').onchange = e => {
 };
 $('clear').onclick = () => { cart = []; render(); };
 $('checkout').onclick = () => { location.href = 'checkout.html'; };
-
+const IMG = 'morning-dew.jpg';
+document.querySelectorAll('[data-add]').forEach(b => b.onclick = () => {
+  const name = b.dataset.add;
+  const same = cart.find(i => i.name === name && i.size === '30ml');
+  if (same) same.qty++;
+  else cart.push({ name, img: IMG, size: '30ml', qty: 1 });
+  render();
+});
 render();
 </script>
 </body>
