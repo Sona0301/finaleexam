@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -12,16 +12,15 @@
   nav a { color: #372C24; text-decoration: none; }
   main { max-width: 900px; margin: auto; padding: 24px 16px; }
   form { max-width: 340px; margin: auto; }
-  input { display: block; width: 100%; margin: 4px 0 12px; padding: 9px; font: inherit; }
+  input, select { display: block; width: 100%; margin: 4px 0 12px; padding: 9px; font: inherit; }
   button { padding: 9px 20px; font: inherit; color: #372C24; background: #E8BD59; border: 0; border-radius: 4px; cursor: pointer; }
-  .banner { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 14px 0; padding: 14px; border: 1px solid #e3d9c6; background: #fff; }
-  .tabs { display: flex; overflow-x: auto; }
-  .tabs button { flex: 1; background: #eee6d6; border-radius: 0; white-space: nowrap; }
+  .tabs { display: flex; margin-top: 14px; }
+  .tabs button { flex: 1; background: #eee6d6; border-radius: 0; }
   .tabs button.active { background: #fff; font-weight: bold; }
-  .panel { background: #fff; padding: 16px; overflow-x: auto; }
+  .box { background: #fff; padding: 16px; overflow-x: auto; margin-bottom: 16px; }
+  .actions { display: flex; justify-content: space-between; margin-top: 12px; }
   table { width: 100%; border-collapse: collapse; }
   th, td { padding: 10px; border-bottom: 1px solid #e3d9c6; text-align: left; }
-  .note { text-align: center; font-size: 13px; }
 </style>
 </head>
 <body>
@@ -37,12 +36,12 @@
   </form>
 
   <form id="register" hidden>
-   <h1>Register</h1>
+    <h1>Register</h1>
     <label>Full Name<input name="fullname" required></label>
     <label>Email<input name="email" type="email" required></label>
-    <label>Phone<input name="phone" type="phone" required></label
+    <label>Phone<input name="phone" type="tel" required></label>
     <label>Password<input name="password" type="password" required></label>
-    <label>Addres<input name="addres" type="addres" required></label>
+    <label>Address<input name="address" required></label>
     <button>Create Account</button>
     <p>Already a member? <a href="#" data-go="login">Login</a></p>
   </form>
@@ -57,15 +56,25 @@
 
   <section id="account" hidden>
     <a href="#" id="logout">Log out</a>
-    <div class="banner">
-      <div><b>Your review is waiting</b><br>Tell us about your last purchase.</div>
-      <button id="review">Review</button>
-    </div>
     <div class="tabs">
-      <button>Profile</button><button>Store Credit</button><button>Coupons</button>
-      <button>Messages</button><button class="active">Orders</button><button>Wishlist</button>
+      <button id="tabOrders">Orders</button><button id="tabProfile">Profile</button>
     </div>
-    <div class="panel" id="panel"></div>
+    <div class="box" id="panel"></div>
+
+    <div class="box">
+      <h2>Shopping Cart</h2>
+      <select id="product">
+        <option value="590">Morning Dew</option>
+        <option value="590">Quiet Woods</option>
+        <option value="590">Slow Moment</option>
+      </select>
+      <button id="add">Add Product</button>
+      <div id="cart"></div>
+      <div class="actions">
+        <button id="clear">Clear Cart</button>
+        <button id="checkout">Checkout</button>
+      </div>
+    </div>
   </section>
   <p id="msg" role="status"></p>
 </main>
@@ -75,10 +84,14 @@ const $ = (id) => document.getElementById(id);
 const read = (k, d) => JSON.parse(localStorage.getItem(k)) ?? d;
 const write = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 const say = (text) => $("msg").textContent = text;
-const day = (d) => new Date(d).toLocaleDateString("en-CA");
+const me = () => read("chapang_session", null);
+const mine = (key) => read(key, {})[me().email] || [];
+const saveMine = (key, value) => write(key, { ...read(key, {}), [me().email]: value });
+const sum = (items) => items.reduce((t, i) => t + i.qty * i.price, 0);
+const text = (items) => items.map(i => `${i.name} x ${i.qty} = NT$${i.qty * i.price}`);
 
-async function hash(text) {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+async function hash(value) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
@@ -87,60 +100,48 @@ function showPage(id) {
   say("");
 }
 
-function showOrders() {
-  const user = read("chapang_session", null);
-  const limit = new Date();
-  limit.setFullYear(limit.getFullYear() - 2);
-  const orders = (read("chapang_orders", {})[user.email] || [])
-    .filter(o => new Date(o.date) >= limit).reverse();
+function tab(id) {
+  $("tabOrders").classList.toggle("active", id === "tabOrders");
+  $("tabProfile").classList.toggle("active", id === "tabProfile");
+}
 
-  $("panel").innerHTML = `<table>
-    <thead><tr><th>Order No.</th><th>Order Date</th><th>Total</th><th>Status</th><th></th></tr></thead>
-    <tbody id="rows"></tbody></table>
-    <p class="note">Only orders from the last 2 years are shown.</p>
-    <button id="sample">Add sample order (test)</button>`;
-
-  if (!orders.length) $("rows").insertRow().insertCell().textContent = "No orders yet.";
-
-  orders.forEach(o => {
-    const total = o.items.reduce((sum, i) => sum + i.qty * i.price, 0);
-    const row = $("rows").insertRow();
-    [o.date.replace(/\D/g, ""), day(o.date), "NT$" + total.toLocaleString(), "Completed " + day(o.date)]
-      .forEach(text => row.insertCell().textContent = text);
-
-    const detail = $("rows").insertRow();
-    detail.hidden = true;
-    const cell = detail.insertCell();
-    cell.colSpan = 5;
-    o.items.forEach(i => {
-      const p = document.createElement("p");
-      p.textContent = `${i.name} | Qty: ${i.qty} | Price: NT$${i.price} | Subtotal: NT$${i.qty * i.price}`;
-      cell.append(p);
-    });
-
-    const btn = document.createElement("button");
-    btn.textContent = "View";
-    btn.onclick = () => detail.hidden = !detail.hidden;
-    row.insertCell().append(btn);
+function showCart() {
+  const items = mine("chapang_cart");
+  $("cart").textContent = "";
+  const lines = items.length ? [...text(items), "Total: NT$" + sum(items)] : ["Your cart is empty."];
+  lines.forEach(line => {
+    const p = document.createElement("p");
+    p.textContent = line;
+    $("cart").append(p);
   });
+}
 
-  $("sample").onclick = () => {
-    const all = read("chapang_orders", {});
-    (all[user.email] ??= []).push({ date: new Date().toISOString(), items: [{ name: "Sample product", qty: 2, price: 590 }] });
-    write("chapang_orders", all);
-    showOrders();
-  };
+function showOrders() {
+  tab("tabOrders");
+  const orders = [...mine("chapang_orders")].reverse();
+  $("panel").innerHTML = `<table>
+    <thead><tr><th>Order No.</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th></tr></thead>
+    <tbody id="rows"></tbody></table>`;
+  if (!orders.length) $("rows").insertRow().insertCell().textContent = "No orders yet.";
+  orders.forEach(o => {
+    const row = $("rows").insertRow();
+    [o.date.replace(/\D/g, ""), new Date(o.date).toLocaleDateString("en-CA"),
+     text(o.items).join(", "), "NT$" + sum(o.items), "Completed"]
+      .forEach(value => row.insertCell().textContent = value);
+  });
+}
+
+function showProfile() {
+  tab("tabProfile");
+  const u = read("chapang_users", {})[me().email];
+  $("panel").textContent = [u.name, u.email, u.phone, u.address].filter(Boolean).join(" | ");
 }
 
 function openAccount() {
-  if (!read("chapang_session", null)) return;
+  if (!me()) return;
   showPage("account");
   showOrders();
-}
-
-function start(u) {
-  write("chapang_session", { name: u.name, email: u.email });
-  openAccount();
+  showCart();
 }
 
 document.querySelectorAll("[data-go]").forEach(link => link.onclick = (e) => {
@@ -159,29 +160,47 @@ document.querySelectorAll("form").forEach(form => form.onsubmit = async (e) => {
   if (form.id === "login") {
     if (!user) return say("This email is not registered in this browser.");
     if (user.pass !== pass) return say("Wrong password. Click Forgot password.");
-    return start(user);
-  }
-  if (form.id === "register") {
+  } else if (form.id === "register") {
     if (user) return say("This email is already registered.");
-    users[email] = { name: f.fullname.value.trim(), email, pass };
+    users[email] = { name: f.fullname.value.trim(), email, pass, phone: f.phone.value, address: f.address.value };
   } else {
     if (!user) return say("This email is not registered in this browser.");
     user.pass = pass;
   }
   write("chapang_users", users);
-  start(users[email]);
+  write("chapang_session", { name: users[email].name, email });
+  openAccount();
 });
 
-const tabs = document.querySelectorAll(".tabs button");
-tabs.forEach(tab => tab.onclick = () => {
-  tabs.forEach(t => t.classList.toggle("active", t === tab));
-  const name = tab.textContent;
-  if (name === "Orders") return showOrders();
-  const user = read("chapang_session", {});
-  $("panel").textContent = name === "Profile" ? `${user.name} (${user.email})` : "No " + name.toLowerCase() + " yet.";
-});
+$("add").onclick = () => {
+  const name = $("product").selectedOptions[0].text;
+  const items = mine("chapang_cart");
+  const found = items.find(i => i.name === name);
+  if (found) found.qty++;
+  else items.push({ name, qty: 1, price: Number($("product").value) });
+  saveMine("chapang_cart", items);
+  say("");
+  showCart();
+};
 
-$("review").onclick = () => alert("Thank you for your review!");
+$("clear").onclick = () => {
+  saveMine("chapang_cart", []);
+  say("");
+  showCart();
+};
+
+$("checkout").onclick = () => {
+  const items = mine("chapang_cart");
+  if (!items.length) return say("Your cart is empty.");
+  saveMine("chapang_orders", [...mine("chapang_orders"), { date: new Date().toISOString(), items }]);
+  saveMine("chapang_cart", []);
+  showOrders();
+  showCart();
+  say("Checkout successful!");
+};
+
+$("tabOrders").onclick = showOrders;
+$("tabProfile").onclick = showProfile;
 $("logout").onclick = (e) => {
   e.preventDefault();
   localStorage.removeItem("chapang_session");
@@ -191,20 +210,4 @@ $("logout").onclick = (e) => {
 openAccount();
 </script>
 </body>
- <button onclick="buy('Morning Dew', 590)">Buy Now</button>
-
-<script>
-function buy(name, price) {
-  const user = JSON.parse(localStorage.getItem("chapang_session"));
-  if (!user) { location.href = "my-account.html"; return; }
-
-  const all = JSON.parse(localStorage.getItem("chapang_orders")) || {};
-  (all[user.email] ??= []).push({
-    date: new Date().toISOString(),
-    items: [{ name, qty: 1, price }]
-  });
-  localStorage.setItem("chapang_orders", JSON.stringify(all));
-  alert("Order saved!");
-}
-</script>
 </html>
