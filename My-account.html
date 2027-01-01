@@ -6,80 +6,97 @@
 <title>My-account</title>
 <style>
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: Georgia, serif; background: #200e02; color: #FAF5E9; }
-  nav { display: flex; justify-content: space-between; padding: 18px; background: #FAF5E9; }
-  nav a { color: #372C24; text-decoration: none; }
-  main { max-width: 360px; margin: auto; padding: 24px; }
-  input { display: block; width: 100%; margin: 4px 0 12px; padding: 9px; font: inherit; }
-  button { width: 100%; padding: 10px; font: inherit; color: #200e02; background: #E8BD59; border: 0; cursor: pointer; }
-  a { color: #E8BD59; }
+  body { margin: 0; padding: 24px 16px; font: 15px/1.5 system-ui, sans-serif; color: #3b332d; background: #f7f4ef; }
+  main { max-width: 360px; margin: auto; padding: 24px; background: #fff; border-radius: 12px; }
+  input, button { display: block; width: 100%; margin-bottom: 12px; padding: 10px; font: inherit; border: 1px solid #d6cdc2; border-radius: 8px; }
+  button { background: #6f4e37; color: #fff; cursor: pointer; }
+  #msg { color: #b00020; }
 </style>
 </head>
 <body>
-<nav><a href="index.html">CHAPHANG</a><a href="cart.html">🛒</a></nav>
+  <header>
+    <a href="test-home.html">My Shop</a>
+    <nav>
+      <a href="My-account.html">👤 LOGIN</a>
+      <a href="My-account.html">🛒</a>
+    </nav>
+  </header>
 <main>
-  <form id="login">
-    <h1>Member Login</h1>
-    <label>Email<input name="email" type="email" required></label>
-    <label>Password<input name="password" type="password" required></label>
-    <button>Login</button>
-    <p>Not a member? <a href="#" id="toRegister">Register</a></p>
-  </form>
+  <section id="guest">
+    <h2>Log in / Register</h2>
+    <form id="f">
+      <input id="name" placeholder="Full name (register only)">
+      <input id="email" type="email" placeholder="Email" required>
+      <input id="password" type="password" placeholder="Password" minlength="6" required>
+      <button value="login">Login</button>
+      <button value="register">Register</button>
+    </form>
+    <p id="msg"></p>
+  </section>
 
-  <form id="register" hidden>
-    <h1>Register</h1>
-    <label>Full Name<input name="fullname" required></label>
-    <label>Email<input name="email" type="email" required></label>
-    <label>Password<input name="password" type="password" required></label>
-    <button>Create Account</button>
-    <p>Already a member? <a href="#" id="toLogin">Login</a></p>
-  </form>
-  <p id="msg" role="status"></p>
+  <section id="member" hidden>
+    <h2>Purchase History</h2>
+    <p id="hello"></p>
+    <div id="list"></div>
+    <button id="logout">Log out</button>
+  </section>
 </main>
 
 <script>
 const $ = (id) => document.getElementById(id);
-const users = () => JSON.parse(localStorage.getItem("chapang_users")) || {};
+const read = (k, d) => JSON.parse(localStorage.getItem(k)) ?? d;
+const write = (k, v) => localStorage.setItem(k, JSON.stringify(v));
 
 async function hash(text) {
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   return [...new Uint8Array(buf)].map(b => b.toString(16).padStart(2, "0")).join("");
 }
 
-function start(u) {
-  localStorage.setItem("chapang_session", JSON.stringify({ name: u.name, email: u.email }));
-  location.href = "cart.html";
+function show() {
+  const user = read("chapang_session", null);
+  $("guest").hidden = !!user;
+  $("member").hidden = !user;
+  if (!user) return;
+
+  $("hello").textContent = "Hello, " + user.name;
+  const orders = read("chapang_orders", {})[user.email] || [];
+  $("list").textContent = orders.length ? "" : "You have no purchases yet.";
+  orders.forEach(o => o.items.forEach(i => {
+    const p = document.createElement("p");
+    p.textContent = `${new Date(o.date).toLocaleDateString()} - ${i.name} x ${i.qty} = NT$${i.qty * i.price}`;
+    $("list").append(p);
+  }));
 }
 
-function swap(showRegister) {
-  $("register").hidden = !showRegister;
-  $("login").hidden = showRegister;
-  $("msg").textContent = "";
-}
-$("toRegister").onclick = (e) => { e.preventDefault(); swap(true); };
-$("toLogin").onclick = (e) => { e.preventDefault(); swap(false); };
-
-$("register").onsubmit = async (e) => {
+$("f").onsubmit = async (e) => {
   e.preventDefault();
-  const f = e.target.elements;
-  const email = f.email.value.trim().toLowerCase();
-  const all = users();
-  if (all[email]) return $("msg").textContent = "This email is already registered.";
-  all[email] = { name: f.fullname.value.trim(), email, pass: await hash(email + f.password.value) };
-  localStorage.setItem("chapang_users", JSON.stringify(all));
-  start(all[email]);
-};
+  const action = e.submitter.value;
+  const name = $("name").value.trim();
+  const email = $("email").value.trim().toLowerCase();
+  const users = read("chapang_users", {});
+  const pass = await hash(email + $("password").value);
 
-$("login").onsubmit = async (e) => {
-  e.preventDefault();
-  const f = e.target.elements;
-  const email = f.email.value.trim().toLowerCase();
-  const u = users()[email];
-  if (!u || u.pass !== await hash(email + f.password.value))
+  if (action === "register") {
+    if (!name) return $("msg").textContent = "Please enter your name.";
+    if (users[email]) return $("msg").textContent = "This email is already registered.";
+    users[email] = { name, email, pass };
+    write("chapang_users", users);
+  } else if (users[email]?.pass !== pass) {
     return $("msg").textContent = "Wrong email or password.";
-  start(u);
+  }
+
+  write("chapang_session", { name: users[email].name, email });
+  $("f").reset();
+  $("msg").textContent = "";
+  show();
 };
+
+$("logout").onclick = () => {
+  localStorage.removeItem("chapang_session");
+  show();
+};
+
+show();
 </script>
 </body>
 </html>
-  
