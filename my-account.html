@@ -107,7 +107,6 @@ const myOrders = () => read("chapang_orders", {})[me().email] || [];
 const sum = (items) => items.reduce((t, i) => t + i.qty * i.price, 0);
 const describe = (i) => `${i.name} ${i.size || ""} x ${i.qty} = NT$${i.qty * i.price}`;
 
-// buang data keranjang format lama supaya Add to Cart tidak error
 if (!Array.isArray(read("chapang_cart", []))) localStorage.removeItem("chapang_cart");
 
 async function hash(value) {
@@ -141,21 +140,27 @@ function showCart() {
 function showOrders() {
   tab("tabOrders");
   $("panel").innerHTML = `<table>
-    <thead><tr><th>Order No.</th><th>Date</th><th>Total</th><th>Status</th><th></th></tr></thead>
+    <thead><tr><th>Order No.</th><th>Date</th><th>Total</th><th>Order</th><th>Payment</th><th>Shipping</th><th></th></tr></thead>
     <tbody id="rows"></tbody></table>`;
   const orders = [...myOrders()].reverse();
   if (!orders.length) $("rows").insertRow().insertCell().textContent = "No orders yet.";
 
   orders.forEach(o => {
+    // simulasi status pengiriman berdasarkan umur pesanan
+    const minutes = (Date.now() - new Date(o.date)) / 60000;
+    const shipping = minutes < 1 ? "Preparing" : minutes < 2 ? "Shipped" : "Arrived";
+    const payment = o.payment === "Credit Card" ? "Paid" : "Unpaid";
+
     const row = $("rows").insertRow();
-    [o.date.replace(/\D/g, ""), new Date(o.date).toLocaleDateString("en-CA"), "NT$" + sum(o.items), "Completed"]
+    [o.date.replace(/\D/g, ""), new Date(o.date).toLocaleDateString("en-CA"), "NT$" + sum(o.items), "Confirmed", payment, shipping]
       .forEach(value => row.insertCell().textContent = value);
 
     const detail = $("rows").insertRow();
     detail.hidden = true;
     const cell = detail.insertCell();
-    cell.colSpan = 5;
+    cell.colSpan = 7;
     o.items.forEach(i => addLine(cell, describe(i)));
+    if (o.payment) addLine(cell, `${o.fullname} | ${o.phone} | ${o.address} | ${o.payment}`);
 
     const view = document.createElement("button");
     view.textContent = "View";
@@ -226,15 +231,8 @@ $("clear").onclick = () => {
 };
 
 $("checkout").onclick = () => {
-  const items = cart();
-  if (!items.length) return say("Your cart is empty.");
-  const all = read("chapang_orders", {});
-  all[me().email] = [...myOrders(), { date: new Date().toISOString(), items }];
-  write("chapang_orders", all);
-  write("chapang_cart", []);
-  showOrders();
-  showCart();
-  say("Checkout successful!");
+  if (!cart().length) return say("Your cart is empty.");
+  location.href = "checkout.html";
 };
 
 $("tabOrders").onclick = showOrders;
