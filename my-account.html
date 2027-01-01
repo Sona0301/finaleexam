@@ -10,12 +10,12 @@ body{margin:0;font-family:Georgia,"Noto Serif TC",serif;background:#f5ead6;color
 header{text-align:center;padding:18px;border-bottom:1px solid #d9c7a3;background:#efe0c3}
 header h1{margin:0;letter-spacing:6px;font-weight:400}
 nav a{margin:0 10px;color:#2b1a17;text-decoration:none}
-main{max-width:900px;margin:30px auto;padding:0 16px}
-.box{background:#fffaf0;padding:24px;margin-bottom:20px}
-.narrow{max-width:420px;margin:auto}
-input{width:100%;padding:10px;margin:6px 0 14px;border:1px solid #bba880;background:#fffdf7;font:inherit}
+main{max-width:420px;margin:30px auto;padding:0 16px}
+.box{background:#fffaf0;padding:24px}
+input,textarea{display:block;width:100%;padding:10px;margin:6px 0 14px;border:1px solid #bba880;background:#fffdf7;font:inherit}
 button{background:#c9a233;border:0;border-radius:4px;padding:12px 22px;font:inherit;color:#2b1a17;cursor:pointer}
 .link{background:none;padding:0;text-decoration:underline}
+[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -23,47 +23,96 @@ button{background:#c9a233;border:0;border-radius:4px;padding:12px 22px;font:inhe
   <h1>CHAPHANG</h1>
   <nav><a href="MorningDew.html">Fragrance</a><a href="my-account.html">👤 Login</a><a href="cart.html">🛒</a></nav>
 </header>
-<main><div class="box narrow">
-  <h2 id="title">Member Login</h2>
-  <form id="form">
-    <label>Email<input type="email" id="email" required></label>
-    <label>Password<input type="password" id="password" minlength="6" required></label>
-    <button id="submit">Login</button>
-  </form>
-  <p><span id="ask">Not a member?</span> <button class="link" id="switch">Register</button></p>
+<main><div class="box">
+
+  <section id="login">
+    <h2>Member Login</h2>
+    <form id="loginForm">
+      <label>Email<input type="email" name="email" required></label>
+      <label>Password<input type="password" name="password" required></label>
+      <button>Login</button>
+    </form>
+    <p>Not a member? <button class="link" data-go="register">Register</button></p>
+    <p><button class="link" data-go="forgot">Forgot email?</button></p>
+  </section>
+
+  <section id="register" hidden>
+    <h2>Register</h2>
+    <form id="registerForm">
+      <label>Name<input name="name" required></label>
+      <label>Birthday<input type="date" name="birthday" required></label>
+      <label>Email<input type="email" name="email" required></label>
+      <label>Phone number<input type="tel" name="phone" required></label>
+      <label>Address<textarea name="address" rows="3" required></textarea></label>
+      <label>Password<input type="password" name="password" minlength="6" required></label>
+      <button>Register</button>
+    </form>
+    <p>Already a member? <button class="link" data-go="login">Login</button></p>
+  </section>
+
+  <section id="forgot" hidden>
+    <h2>Forgot Email</h2>
+    <form id="forgotForm">
+      <label>Phone number<input type="tel" name="phone" required></label>
+      <label>Birthday<input type="date" name="birthday" required></label>
+      <button>Find my email</button>
+    </form>
+    <p><button class="link" data-go="login">Back to login</button></p>
+  </section>
+
   <p id="msg" role="alert"></p>
 </div></main>
 <script>
 const $ = id => document.getElementById(id);
-let register = false;
-$('switch').onclick = () => {
-  register = !register;
-  $('title').textContent = register ? 'Register' : 'Member Login';
-  $('submit').textContent = register ? 'Register' : 'Login';
-  $('ask').textContent = register ? 'Already a member?' : 'Not a member?';
-  $('switch').textContent = register ? 'Login' : 'Register';
+const getUsers = () => JSON.parse(localStorage.getItem('users') || '{}');
+const clean = email => email.trim().toLowerCase();
+
+function show(page) {
+  ['login', 'register', 'forgot'].forEach(id => $(id).hidden = id !== page);
   $('msg').textContent = '';
-};
+}
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => show(b.dataset.go));
+
 async function hash(text) {
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return Array.from(new Uint8Array(b), x => x.toString(16).padStart(2, '0')).join('');
 }
-$('form').onsubmit = async e => {
+
+$('registerForm').onsubmit = async e => {
   e.preventDefault();
-  const email = $('email').value.trim().toLowerCase();
-  const pass = await hash($('password').value);
-  const users = JSON.parse(localStorage.getItem('users') || '{}');
-  if (register) {
-    if (users[email]) return $('msg').textContent = 'Email already registered. Please log in.';
-    users[email] = pass;
-    localStorage.setItem('users', JSON.stringify(users));
-    $('switch').click();
-    $('msg').textContent = 'Registered. Please log in.';
-  } else {
-    if (users[email] !== pass) return $('msg').textContent = 'Wrong email or password.';
-    localStorage.setItem('currentUser', email);
-    location.href = 'cart.html';
-  }
+  const form = e.target;
+  const data = Object.fromEntries(new FormData(form));
+  const email = clean(data.email);
+  const users = getUsers();
+  if (users[email]) return $('msg').textContent = 'Email already registered. Please log in.';
+  users[email] = {
+    name: data.name, birthday: data.birthday, phone: data.phone.trim(),
+    address: data.address, pass: await hash(data.password)
+  };
+  localStorage.setItem('users', JSON.stringify(users));
+  form.reset();
+  show('login');
+  $('msg').textContent = 'Registered. Please log in.';
+};
+
+$('loginForm').onsubmit = async e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target));
+  const email = clean(data.email);
+  const user = getUsers()[email];
+  const pass = await hash(data.password);
+  if (!user || (user.pass || user) !== pass) return $('msg').textContent = 'Wrong email or password.';
+  localStorage.setItem('currentUser', email);
+  location.href = 'cart.html';
+};
+
+$('forgotForm').onsubmit = e => {
+  e.preventDefault();
+  const data = Object.fromEntries(new FormData(e.target));
+  const found = Object.entries(getUsers())
+    .filter(([, u]) => u.phone === data.phone.trim() && u.birthday === data.birthday)
+    .map(([email]) => email);
+  $('msg').textContent = found.length ? 'Your email: ' + found.join(', ') : 'No account matches that data.';
 };
 </script>
 </body>
