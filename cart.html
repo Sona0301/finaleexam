@@ -5,82 +5,68 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Cart</title>
 <style>
-  * { box-sizing: border-box; }
-  body { margin: 0; min-height: 100vh; display: flex; flex-direction: column;
-    font: 15px/1.5 "Segoe UI", system-ui, sans-serif; color: #3b332d; background: #f7f4ef; }
-  main { width: 100%; max-width: 1000px; margin: 0 auto; padding: 20px; flex: 1; }
-  a { color: #6f4e37; }
-  .tabs { display: flex; overflow-x: auto; margin-top: 16px; }
-  .tabs button { flex: 1; padding: 12px; white-space: nowrap; font: inherit; color: inherit;
-    background: #ece6dd; border: 1px solid #e0d8cd; cursor: pointer; }
-  .tabs button.active { background: #fff; border-bottom-color: #fff; font-weight: 600; }
-  .panel { background: #fff; border: 1px solid #e0d8cd; padding: 16px; overflow-x: auto; }
+  body { margin: 0; font-family: Georgia, serif; background: #200e02; color: #FAF5E9; }
+  nav { display: flex; justify-content: space-between; padding: 18px; background: #FAF5E9; }
+  nav a { color: #372C24; text-decoration: none; }
+  main { max-width: 800px; margin: auto; padding: 20px; overflow-x: auto; }
   table { width: 100%; border-collapse: collapse; text-align: left; }
-  th, td { padding: 10px; border-bottom: 1px solid #eee7de; }
-  .empty { text-align: center; padding: 32px; color: #85786d; }
-  footer { padding: 16px; text-align: center; color: #fff; background: #6f4e37; }
+  th, td { padding: 10px; border-bottom: 1px solid #FAF5E9; }
+  button, .btn { display: inline-block; padding: 10px 22px; font: inherit; color: #200e02; background: #E8BD59; border: 0; cursor: pointer; text-decoration: none; }
 </style>
 </head>
 <body>
-<main>
-  <a href="login.html" id="logout">Log out</a>
-  <h1>My Account</h1>
-  <div class="tabs">
-    <button data-tab="profile">Profile</button>
-    <button data-tab="credit">Store Credit</button>
-    <button data-tab="coupons">Coupons</button>
-    <button data-tab="messages">Messages</button>
-    <button data-tab="cart" class="active">Cart</button>
-    <button data-tab="wishlist">Wishlist</button>
-  </div>
-  <div class="panel" id="panel"></div>
-</main>
-<footer>Thank you for shopping with us</footer>
+<nav><a href="index.html">CHAPHANG</a><a href="my-account.html">👤</a></nav>
+<main id="page"></main>
 
 <script>
-let user = null;
-try { user = JSON.parse(localStorage.getItem("chapang_session")); } catch {}
-if (!user) location.href = "login.html";
+const read = (k, d) => JSON.parse(localStorage.getItem(k)) ?? d;
+const save = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+const page = document.getElementById("page");
+const user = read("chapang_session", null);
+let cart = read("chapang_cart", []);
+const total = () => cart.reduce((t, i) => t + i.price * i.qty, 0);
 
-const panel = document.getElementById("panel");
-const emptyText = {
-  credit: "You have no store credit.",
-  coupons: "You have no coupons.",
-  messages: "You have no messages.",
-  wishlist: "Your wishlist is empty."
-};
-
-function show(tab) {
-  if (tab === "cart") {
-    panel.innerHTML = `<table>
-      <tr><th>Order No.</th><th>Order Date</th><th>Total</th><th>Status</th></tr>
-      <tr><td colspan="4" class="empty">Your cart is empty.</td></tr>
-    </table>`;
-  } else if (tab === "profile") {
-    panel.innerHTML = "<table></table>";
-    const rows = { "Full Name": user?.name, "Date of Birth": user?.birthDate,
-      "Phone": user?.phone, "Email": user?.email, "Address": user?.address };
-    for (const [label, value] of Object.entries(rows)) {
-      const tr = panel.firstChild.insertRow();
-      tr.insertCell().textContent = label;
-      tr.insertCell().textContent = value || "-";
-    }
-  } else {
-    panel.innerHTML = `<p class="empty">${emptyText[tab]}</p>`;
+function render() {
+  if (!user) {
+    page.innerHTML = `<h1>Members only</h1>
+      <p>Please register or log in to see your purchase history.</p>
+      <a class="btn" href="my-account.html">Login / Register</a>`;
+    return;
   }
+  const history = read("chapang_orders", {})[user.email] || [];
+  const items = cart.length
+    ? cart.map(i => `<p>${i.name} (${i.size}) × ${i.qty}: NTD ${i.price * i.qty}</p>`).join("")
+      + `<p><b>Total: NTD ${total()}</b></p><button id="checkout">Checkout</button>`
+    : `<p>Your cart is empty.</p><a class="btn" href="fragranceHome.html">Start Shopping</a>`;
+  const rows = history.length
+    ? history.map(o => `<tr><td>${o.no}</td><td>${o.date}</td><td>${o.item}</td><td>NTD ${o.total}</td><td>Completed</td></tr>`).join("")
+    : `<tr><td colspan="5">No purchases yet.</td></tr>`;
+  page.innerHTML = `<h1>Your Cart</h1>${items}
+    <h2>Purchase History</h2>
+    <table><tr><th>Order No.</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th></tr>${rows}</table>
+    <p><button id="logout">Log out</button></p>`;
 }
 
-document.querySelectorAll(".tabs button").forEach((b) => {
-  b.onclick = () => {
-    document.querySelector(".tabs .active").classList.remove("active");
-    b.classList.add("active");
-    show(b.dataset.tab);
-  };
-});
+page.onclick = (e) => {
+  if (e.target.id === "checkout") {
+    const orders = read("chapang_orders", {});
+    (orders[user.email] ||= []).push({
+      no: Date.now(),
+      date: new Date().toLocaleDateString("en-CA"),
+      item: cart.map(i => `${i.name} ${i.size} × ${i.qty}`).join(", "),
+      total: total()
+    });
+    save("chapang_orders", orders);
+    cart = [];
+    save("chapang_cart", cart);
+    render();
+  } else if (e.target.id === "logout") {
+    localStorage.removeItem("chapang_session");
+    location.href = "my-account.html";
+  }
+};
 
-document.getElementById("logout").onclick = () => localStorage.removeItem("chapang_session");
-
-show("cart");
+render();
 </script>
 </body>
 </html>
