@@ -454,8 +454,26 @@
     }
 
     function addToCart(name, price) {
-      alert(name + " (NT$ " + price + ") has been added to your cart!");
-    }
+  let cart = JSON.parse(localStorage.getItem("chapang_cart")) || [];
+  const size = "Standard";
+
+  const existingItem = cart.find(
+    item => item.name === name && item.size === size
+  );
+  if (existingItem) {
+    existingItem.qty += 1;
+  } else {
+    cart.push({
+      name: name,
+      size: size,
+      price: price,
+      qty: 1
+    });
+  }
+
+  localStorage.setItem("chapang_cart", JSON.stringify(cart));
+  alert(name + " (NT$ " + price + ") has been added to your cart!");
+}
   </script>
 
 </body>
